@@ -1,0 +1,54 @@
+<section class="chapter" id="slr" data-title="1 · Simple Linear Regression" data-time="20 min">
+  <h2>1 — Simple Linear Regression</h2>
+  <p class="lead">One input, one continuous output, one straight line. It is the foundation for gradient descent, regularisation and the whole regression half of the paper.</p>
+
+  <div class="callout exam"><strong>Exam pattern:</strong> “Find the least-squares line and predict …” appears in 4 of the last 5 papers. Method marks are for the table and the formulas, not just the final number.</div>
+
+  <h3>1.1 The model</h3>
+  <div class="formula">
+    Hypothesis: ŷ = θ₀ + θ₁x<br>
+    Residual: eᵢ = yᵢ − ŷᵢ<br>
+    RSS = Σ eᵢ² &nbsp;&nbsp; MSE = (1/m) Σ eᵢ² &nbsp;&nbsp; RMSE = √MSE<br>
+    OLS slope: θ₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²<br>
+    Intercept: θ₀ = ȳ − θ₁x̄<br>
+    Normal equation (general): θ̂ = (XᵀX)⁻¹Xᵀy
+  </div>
+  <p>OLS chooses the line that minimises the sum of squared vertical distances. The design matrix <code>X</code> includes a leading column of ones for the intercept. If <code>XᵀX</code> is singular (redundant features, p+1 &gt; m), use a pseudoinverse or regularisation.</p>
+
+  <h3>1.2 Worked PYQ — 2021 Q3</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> proficiency x = [95, 85, 80, 70, 60]; language y = [85, 95, 70, 65, 70].</p>
+    <div class="formula">
+      x̄ = 390/5 = 78 &nbsp;&nbsp; ȳ = 385/5 = 77<br>
+      Σ(xᵢ−x̄)(yᵢ−ȳ) = 470 &nbsp;&nbsp; Σ(xᵢ−x̄)² = 730<br>
+      θ₁ = 470/730 = 0.6438 &nbsp;&nbsp; θ₀ = 77 − 0.6438(78) = 26.7808
+    </div>
+    <p><strong>Line:</strong> ŷ = 26.78 + 0.64x. <strong>Prediction at x = 80:</strong> 26.7808 + 0.6438(80) = <strong>78.29</strong>.</p>
+    <p><strong>SSE:</strong> predictions are 87.95, 81.51, 78.29, 71.85, 65.41; squared errors sum to <strong>327.40</strong>.</p>
+    <div class="answer">ŷ = 26.78 + 0.64x; SSE ≈ 327.40; predicted language score ≈ 78.29.</div>
+  </div>
+
+  <h3>1.3 Evaluation</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Read it as</th></tr></thead>
+    <tbody>
+      <tr><td>MSE</td><td><code>(1/m)Σ(y−ŷ)²</code></td><td>Average squared error; punishes big misses</td></tr>
+      <tr><td>RMSE</td><td><code>√MSE</code></td><td>Error in the target’s units</td></tr>
+      <tr><td>MAE</td><td><code>(1/m)Σ|y−ŷ|</code></td><td>Average absolute error; robust to outliers</td></tr>
+      <tr><td>R²</td><td><code>1 − RSS/TSS</code></td><td>Fraction of variance explained; can be negative on test data</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 Viva answers</h3>
+  <details class="qa star"><summary>Why squared error rather than absolute error?</summary><div class="ans">Squaring is differentiable everywhere, gives a closed-form normal equation, and penalises large errors more. The cost is sensitivity to outliers, which is why MAE is preferred when outliers matter.</div></details>
+  <details class="qa"><summary>What does R² = 0.82 mean?</summary><div class="ans">The model explains 82% of the variance in y relative to predicting the mean. It does not mean 82% accuracy, and a high R² does not prove the functional form is correct.</div></details>
+  <details class="qa"><summary>What are the assumptions of linear regression?</summary><div class="ans">Linearity in parameters, independent errors, roughly constant error variance, and no severe multicollinearity. OLS is also sensitive to outliers and to extrapolation beyond the observed x-range.</div></details>
+  <details class="qa"><summary>What does multicollinearity do?</summary><div class="ans">It makes coefficient estimates unstable and inflates standard errors; XᵀX can become near-singular. Prediction may still be fine, but individual coefficients cannot be interpreted reliably. Drop, combine, use PCA, or use ridge.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> using raw <code>Σxy/Σx²</code> without centring. That only gives the slope when the intercept is forced through zero. Centre x and y, or use the normal equation with a column of ones.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the OLS slope and intercept formulas, then redo the 2021 calculation on paper. Check only after you finish. If the slope is off, check whether you centred the data.</p>
+  </div>
+</section>

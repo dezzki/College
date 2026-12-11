@@ -1,0 +1,58 @@
+<section class="chapter" id="tree" data-title="4 · Decision Tree" data-time="20 min">
+  <h2>4 — Decision Tree</h2>
+  <p class="lead">A tree is a sequence of if–else questions that partitions the feature space. The examiner wants the split criterion, the recursive algorithm, and one information-gain calculation.</p>
+
+  <h3>4.1 Split criteria</h3>
+  <div class="formula">
+    Entropy: H(S) = −Σ_c p_c log₂ p_c<br>
+    Gini impurity: Gini(S) = 1 − Σ_c p_c²<br>
+    Information gain: IG = H(parent) − Σ_k (n_k/n) H(child_k)
+  </div>
+  <p><strong>Entropy:</strong> 0 for a pure node, 1 bit for a balanced binary node. <strong>Gini:</strong> the probability of misclassifying a random point if it is labelled by the node’s class distribution; cheaper than entropy because it has no logarithm. Both are impurity measures; lower is purer.</p>
+
+  <h3>4.2 The algorithm</h3>
+  <ol class="steps">
+    <li>Start with all training examples at the root.</li>
+    <li>For every candidate feature (and threshold, for numeric features), compute the weighted child impurity.</li>
+    <li>Choose the split with maximum information gain, or minimum weighted Gini.</li>
+    <li>Split and recurse on each child.</li>
+    <li>Stop when the node is pure, too small, at maximum depth, or no split improves impurity.</li>
+    <li>Prune or limit depth to control overfitting.</li>
+  </ol>
+  <p><strong>ID3</strong> uses information gain and categorical features. <strong>CART</strong> uses Gini and binary splits for classification (squared error for regression). <strong>Pre-pruning</strong> stops early (max_depth, min_samples_leaf); <strong>post-pruning</strong> removes branches that do not improve validation performance.</p>
+
+  <h3>4.3 Worked PYQ — 2023 Q1(e)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 10 rows; class “No” = 4, “Yes” = 6. Split on A2: Hot (rows 1,2,3,7,10 → No 3, Yes 2) and Cool (rows 4,5,6,8,9 → No 1, Yes 4).</p>
+    <div class="formula">
+      H(parent) = −0.4 log₂0.4 − 0.6 log₂0.6 = 0.9710<br>
+      H(Hot) = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.9710<br>
+      H(Cool) = −0.2 log₂0.2 − 0.8 log₂0.8 = 0.7219<br>
+      Weighted = (5/10)(0.9710) + (5/10)(0.7219) = 0.8464<br>
+      IG(A2) = 0.9710 − 0.8464 = <strong>0.1245 bits</strong>
+    </div>
+    <div class="answer">Information gain of A2 is ≈ 0.1245 bits. Choose the feature with the largest gain at that node.</div>
+  </div>
+
+  <h3>4.4 Strengths, limits, fixes</h3>
+  <table>
+    <thead><tr><th>Strengths</th><th>Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Interpretable rules; no scaling needed; captures nonlinear boundaries and interactions; handles mixed data</td><td>Unstable; overfits; biased toward features with many levels; only axis-aligned splits; a small data change can produce a different tree</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Fixes for overfitting:</strong> limit depth, require a minimum number of samples per leaf, prune, or use an ensemble (random forest, boosting).</p>
+
+  <h3>4.5 Viva answers</h3>
+  <details class="qa star"><summary>Entropy vs Gini — which do you use?</summary><div class="ans">Both measure impurity and usually give similar trees. Entropy uses logarithms and is the basis of information gain (ID3); Gini is cheaper and is the default in CART. Neither is universally better.</div></details>
+  <details class="qa"><summary>Why do trees not need feature scaling?</summary><div class="ans">A split compares values within one feature (“x ≤ t”). Monotonic rescaling changes the threshold value but not the ordering or the partition, so the tree is unchanged.</div></details>
+  <details class="qa"><summary>How do you prevent a decision tree from overfitting?</summary><div class="ans">Pre-prune with max depth, minimum samples per leaf, or minimum impurity decrease; post-prune by removing branches that do not improve validation error; or ensemble many trees.</div></details>
+  <details class="qa"><summary>Why are trees called unstable?</summary><div class="ans">A small change in the training data can change the first split, which changes the entire subtree. Ensembling averages this variance away.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> averaging child entropies without the <code>n_k/n</code> weights. A 9-row child and a 1-row child do not contribute equally. Always weight by the fraction of samples.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write entropy, Gini and information gain. Recompute the A2 split. Then say aloud the five-step tree algorithm and two ways to prune.</p>
+  </div>
+</section>

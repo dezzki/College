@@ -1,0 +1,108 @@
+<section class="chapter" id="u3" data-title="Unit 3 · Regression" data-time="45 min">
+  <h2>Unit 3 — Regression</h2>
+  <p class="lead">Regression is the most formula-heavy unit and the easiest place to earn marks quickly. Every year the paper asks for a least-squares line and a gradient-descent step. Learn the mechanics, not just the names.</p>
+
+  <h3>3.1 Simple and multiple linear regression</h3>
+  <div class="formula">
+    Simple: ŷ = θ₀ + θ₁x<br>
+    Multiple: ŷ = θ₀ + θ₁x₁ + … + θₚxₚ = Xθ<br>
+    Residual: eᵢ = yᵢ − ŷᵢ<br>
+    RSS / SSE = Σᵢ eᵢ² &nbsp;&nbsp; MSE = (1/m) Σᵢ eᵢ²
+  </div>
+  <p>The model is linear <strong>in the parameters</strong>, not necessarily in the inputs. It estimates θ by minimising the sum of squared residuals (ordinary least squares, OLS). The design matrix <code>X</code> has a leading column of ones for the intercept.</p>
+  <p><strong>Assumptions to mention:</strong> linearity in parameters, independent errors, roughly constant error variance (homoscedasticity), and no severe multicollinearity. OLS is sensitive to outliers because errors are squared.</p>
+
+  <h3>3.2 The normal equation</h3>
+  <div class="formula">θ̂ = (XᵀX)⁻¹ Xᵀy</div>
+  <p><strong>Derivation in one line:</strong> set the gradient of RSS with respect to θ to zero: <code>∂/∂θ (y−Xθ)ᵀ(y−Xθ) = −2Xᵀ(y−Xθ) = 0</code>, so <code>XᵀXθ = Xᵀy</code>, giving the equation above.</p>
+  <ul>
+    <li><strong>Cost:</strong> inverting a (p+1)×(p+1) matrix is O(p³); expensive when p is large.</li>
+    <li><strong>Fails</strong> when <code>XᵀX</code> is singular — redundant features, perfect collinearity, or p+1 &gt; m (more parameters than rows). Fix: drop features, use a pseudoinverse, or regularise.</li>
+    <li><strong>No learning rate, no iterations</strong> — it is a closed-form solution.</li>
+  </ul>
+
+  <h3>3.3 Gradient descent</h3>
+  <p>Gradient descent minimises a cost by repeatedly stepping in the direction opposite the gradient. For the common cost <code>J = (1/2m) Σ(ŷᵢ − yᵢ)²</code>:</p>
+  <div class="formula">
+    θⱼ ← θⱼ − α · (1/m) Σᵢ (ŷᵢ − yᵢ) xᵢⱼ &nbsp;&nbsp;(xᵢ₀ = 1)<br>
+    Vector form: θ ← θ − α · (1/m) Xᵀ(Xθ − y)
+  </div>
+  <ol class="steps">
+    <li>Initialise θ (often zeros).</li>
+    <li>Compute predictions ŷ = Xθ and errors e = ŷ − y.</li>
+    <li>Compute every gradient <code>gⱼ = (1/m) Σ eᵢ xᵢⱼ</code>.</li>
+    <li>Update <strong>all</strong> parameters <strong>simultaneously</strong>: <code>θⱼ ← θⱼ − α gⱼ</code>.</li>
+    <li>Repeat until the cost stabilises or the iteration limit is reached.</li>
+  </ol>
+  <p><strong>Simultaneous update</strong> is the classic mark-loser: compute all gradients from the old θ, then update. If you update θ₀ first and use the new θ₀ to compute the θ₁ gradient, you are doing coordinate-wise descent, not gradient descent.</p>
+
+  <table>
+    <thead><tr><th>Variant</th><th>Each step uses</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>Batch GD</td><td>All m examples</td><td>Stable direction, expensive per step</td></tr>
+      <tr><td>Stochastic GD</td><td>One example</td><td>Cheap, noisy, can escape shallow minima</td></tr>
+      <tr><td>Mini-batch GD</td><td>A small batch</td><td>Practical compromise; vectorised</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout exam">
+    <h4>Learning-rate diagnosis (a repeat PYQ)</h4>
+    <p><strong>α too small:</strong> convergence is extremely slow; the cost decreases but takes many iterations. <strong>α too large:</strong> the cost oscillates or diverges — each step overshoots the minimum. <strong>Fix:</strong> scale features, tune α (e.g. 0.001–0.1), use an adaptive optimiser.</p>
+  </div>
+
+  <h3>3.4 Polynomial regression</h3>
+  <p>Add powers and interactions: <code>ŷ = θ₀ + θ₁x + θ₂x² + …</code>. It is <strong>nonlinear in x but linear in θ</strong>, so the same OLS/GD machinery applies after feature expansion. High degree increases variance and overfitting risk; use validation, regularisation, or a lower degree. A polynomial of degree m−1 can fit m points exactly — a useful demonstration of overfitting.</p>
+
+  <h3>3.5 Overfitting and the bias–variance trade-off</h3>
+  <table>
+    <thead><tr><th></th><th>High bias (underfit)</th><th>High variance (overfit)</th></tr></thead>
+    <tbody>
+      <tr><td>Training error</td><td>High</td><td>Very low</td></tr>
+      <tr><td>Test error</td><td>High</td><td>High</td></tr>
+      <tr><td>Model</td><td>Too simple</td><td>Too complex / too many features</td></tr>
+      <tr><td>Fixes</td><td>More capacity, better features, less regularisation</td><td>More data, simpler model, regularisation, pruning, dropout, CV</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">E[(y − ŷ)²] = Bias² + Variance + Irreducible noise</div>
+
+  <h3>3.6 Regularisation: Ridge and Lasso</h3>
+  <div class="formula">
+    Ridge (L2): J = RSS + λ Σⱼ θⱼ²<br>
+    Lasso (L1): J = RSS + λ Σⱼ |θⱼ|<br>
+    Elastic net: RSS + λ₁ Σ|θⱼ| + λ₂ Σθⱼ²
+  </div>
+  <ul>
+    <li><strong>Ridge</strong> shrinks coefficients smoothly toward zero but rarely makes them exactly zero → good when many features each contribute a little; handles multicollinearity.</li>
+    <li><strong>Lasso</strong> can set coefficients exactly to zero → automatic feature selection; good when only a few features matter.</li>
+    <li><strong>λ = 0</strong> → no penalty, ordinary least squares. <strong>λ very large</strong> → coefficients shrink toward zero, model underfits (high bias).</li>
+    <li><strong>Do not penalise the intercept</strong> — it is not a slope and penalising it biases the mean prediction.</li>
+    <li><strong>Scale features first</strong> so the penalty is comparable across coefficients.</li>
+  </ul>
+  <p><strong>Why L1 gives exact zeros (intuition):</strong> the L1 constraint region is a diamond with corners on the axes; the RSS contour touches it at a corner, where some coefficients are zero. The L2 constraint is a circle, so the touch point is generally off-axis.</p>
+
+  <h3>3.7 Regression metrics</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Properties</th></tr></thead>
+    <tbody>
+      <tr><td>MSE</td><td><code>(1/m) Σ(yᵢ−ŷᵢ)²</code></td><td>Punishes large errors heavily; units squared</td></tr>
+      <tr><td>RMSE</td><td><code>√MSE</code></td><td>Same units as y; still outlier-sensitive</td></tr>
+      <tr><td>MAE</td><td><code>(1/m) Σ|yᵢ−ŷᵢ|</code></td><td>More robust to outliers; less smooth</td></tr>
+      <tr><td>R²</td><td><code>1 − RSS/TSS</code>, TSS = Σ(yᵢ−ȳ)²</td><td>Fraction of variance explained; can be negative on test data</td></tr>
+      <tr><td>Adjusted R²</td><td><code>1 − (1−R²)(m−1)/(m−p−1)</code></td><td>Penalises useless predictors; R² alone never falls when you add features</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Interpretation:</strong> R² = 0.82 means the model explains 82% of the variance in the target relative to predicting the mean. It does <em>not</em> mean 82% accuracy, and it says nothing about whether the functional form is correct.</p>
+
+  <h3>3.8 Multicollinearity</h3>
+  <p>Two or more predictors are highly correlated, so their individual coefficients become unstable and their standard errors inflate; <code>XᵀX</code> can become near-singular. The model may still predict well, but you cannot interpret “the effect of x₁ holding x₂ constant”. Fixes: drop one feature, combine them, use PCA, or use ridge.</p>
+
+  <details class="qa star"><summary>Why not use linear regression for classification?</summary><div class="ans">Its output is unbounded, so it can predict values outside [0,1] and cannot be read as a probability. Squared error also treats a confident wrong prediction too gently. Logistic regression maps a linear score through the sigmoid and optimises cross-entropy.</div></details>
+  <details class="qa"><summary>Normal equation vs gradient descent — when do you use which?</summary><div class="ans">Normal equation: closed form, no tuning, but O(p³) and fails if XᵀX is singular. GD: scales to large p/m, needs a learning rate and iterations, and works with any differentiable loss.</div></details>
+  <details class="qa"><summary>Does adding features always improve R²?</summary><div class="ans">Ordinary R² cannot decrease when you add a feature to the same training data, even if the feature is noise, because OLS can set its coefficient to zero. Use adjusted R² or test error.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 10 minutes</h4>
+    <p>Close the page. Write: (1) the RSS/MSE formulas; (2) the normal equation and one line on when it fails; (3) one full GD update with the simultaneous-update warning; (4) ridge vs lasso in a two-column table; (5) the effect of λ = 0 and λ → ∞.</p>
+    <p>Then do one GD iteration on the data in <a href="#numericals">Worked #3</a> without looking at the solution.</p>
+  </div>
+</section>

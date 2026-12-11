@@ -1,0 +1,3092 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ML · High-Yield 4-Hour Sprint — DSC-17</title>
+<script>
+  /* Set the saved theme before first paint. */
+  try {
+    var savedTheme = JSON.parse(localStorage.getItem('mlv_theme') || 'null');
+    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  } catch (err) {}
+</script>
+<style>
+  /* ============================================================
+     TOKENS
+     ============================================================ */
+  :root {
+    --paper: #f6f1e7;
+    --card: #fffdf8;
+    --ink: #1b1917;
+    --muted: #6b6257;
+    --line: #e2d9c8;
+    --accent: #0f766e;
+    --accent-strong: #0b5f59;
+    --accent-ink: #0b5f59;
+    --accent-soft: #e2f0ed;
+    --accent2: #b45309;
+    --accent2-soft: #f7ead9;
+    --danger: #b91c1c;
+    --danger-soft: #fbe9e6;
+    --on-accent: #ffffff;
+    --stripe: rgba(27, 25, 23, 0.028);
+    --thead-bg: #1b1917;
+    --thead-ink: #f6f1e7;
+    --seg-study: #93c2bb;
+    --seg-setup: #dcb183;
+    --seg-break: #d8d0c2;
+    --code-bg: #14120f;
+    --sidebar: #1b1917;
+    --sidebar-soft: #221f1b;
+    --sidebar-ink: #f6f1e7;
+    --sidebar-muted: #a99f90;
+    --sidebar-line: #37312a;
+    --sidebar-accent: #2dd4bf;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(27, 25, 23, 0.05);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --paper: #14120f;
+    --card: #1f1c18;
+    --ink: #f3ece0;
+    --muted: #b9ad9b;
+    --line: #3a342b;
+    --accent: #4fd1c5;
+    --accent-strong: #7ee7dc;
+    --accent-ink: #8ff0e4;
+    --accent-soft: #12312d;
+    --accent2: #e9a45e;
+    --accent2-soft: #3a2a18;
+    --danger: #f87171;
+    --danger-soft: #3a1d1c;
+    --on-accent: #082f2b;
+    --stripe: rgba(255, 255, 255, 0.026);
+    --thead-bg: #2c2822;
+    --thead-ink: #f3ece0;
+    --seg-study: #27615a;
+    --seg-setup: #6f4d28;
+    --seg-break: #332e27;
+    --code-bg: #0b0a09;
+    --sidebar: #0b0a09;
+    --sidebar-soft: #141210;
+    --sidebar-ink: #f3ece0;
+    --sidebar-muted: #a99f90;
+    --sidebar-line: #2c2822;
+    --sidebar-accent: #2dd4bf;
+    --shadow: none;
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    display: flex;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgba(15, 118, 110, 0.22); }
+  :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  button, input, select, textarea { font: inherit; }
+  button { color: inherit; }
+  a { color: var(--accent); }
+  [hidden] { display: none !important; }
+
+  .skip-link {
+    position: fixed;
+    top: -60px;
+    left: 14px;
+    z-index: 200;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 12px;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  #sidebar {
+    width: 274px;
+    flex: 0 0 274px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    overflow-y: auto;
+    padding: 22px 18px 26px;
+    background: var(--sidebar);
+    color: var(--sidebar-ink);
+    border-right: 1px solid var(--sidebar-line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--sidebar-line) transparent;
+  }
+  #sidebar::-webkit-scrollbar { width: 8px; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--sidebar-line); border-radius: 8px; }
+
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--sidebar-line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--sidebar-accent);
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.045em;
+  }
+  .brand-sub {
+    margin-top: 4px;
+    color: var(--sidebar-muted);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .sidebar-close {
+    display: none;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--sidebar-muted);
+    font-family: var(--sans);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .progress-block {
+    padding: 12px;
+    border: 1px solid var(--sidebar-line);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .progress-label {
+    color: var(--sidebar-muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .progress-count {
+    color: var(--sidebar-ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .progress-bar {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--sidebar-line);
+  }
+  .progress-bar > i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--sidebar-accent);
+    transition: width 0.35s ease;
+  }
+
+  .nav-group { display: flex; flex-direction: column; gap: 2px; }
+  .nav-title {
+    margin: 0 0 6px 10px;
+    color: var(--sidebar-muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    padding: 6.5px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 8px 8px 0;
+    color: var(--sidebar-muted);
+    font-size: 13px;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .nav a:hover { color: #ffffff; background: rgba(255, 255, 255, 0.055); }
+  .nav a.active {
+    border-left-color: var(--sidebar-accent);
+    background: rgba(45, 212, 191, 0.12);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .chapters { display: flex; flex-direction: column; gap: 4px; }
+  .chapter-list { margin: 0; padding: 0; list-style: none; }
+  .chap-row { margin: 0; }
+  .chap-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    color: var(--sidebar-muted);
+    font-size: 11.75px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .chap-label:hover { color: var(--sidebar-ink); background: rgba(255, 255, 255, 0.04); }
+  .chap-label input {
+    width: 13px;
+    height: 13px;
+    margin: 2px 0 0;
+    flex: none;
+    accent-color: var(--sidebar-accent);
+    cursor: pointer;
+  }
+  .chap-label:has(input:checked) span { color: var(--sidebar-accent); }
+  .chapters-empty {
+    margin: 0;
+    padding: 4px 9px;
+    color: var(--sidebar-muted);
+    font-size: 11px;
+    font-style: italic;
+  }
+
+  .sidebar-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--sidebar-line);
+  }
+  .side-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--sidebar-line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sidebar-ink);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .side-btn:hover { background: rgba(255, 255, 255, 0.05); border-color: #4a4238; }
+  .side-btn.danger:hover { border-color: #7f1d1d; color: #fca5a5; }
+  .side-btn .shortcut {
+    color: var(--sidebar-muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 400;
+  }
+
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(15, 13, 11, 0.6);
+  }
+
+  /* ============================================================
+     TOPBAR
+     ============================================================ */
+  #main-wrap { flex: 1; min-width: 0; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 26px;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  .topbar-title { min-width: 170px; margin-right: auto; }
+  .topbar-title .kicker {
+    display: block;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .topbar-title h1 {
+    margin: 2px 0 0;
+    font-family: var(--serif);
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+  }
+
+  .session {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 7px 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .session-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .session.running .session-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+  .session-meta { display: flex; flex-direction: column; line-height: 1.05; }
+  .session-meta > span {
+    color: var(--muted);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .session-time {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .session-actions { display: flex; gap: 5px; }
+
+  .topbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn.sm { padding: 5px 9px; font-size: 11.5px; }
+  .btn.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn.primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+  .btn.ghost { background: transparent; }
+  .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+  .btn[disabled]:hover { border-color: var(--line); color: var(--ink); }
+
+  .hamburger {
+    display: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    cursor: pointer;
+  }
+  .hamburger span {
+    display: block;
+    width: 15px;
+    height: 1.5px;
+    margin: 3px auto;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* ============================================================
+     TIMERBAR
+     ============================================================ */
+  .timerbar {
+    display: grid;
+    grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 26px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .block-card {
+    position: relative;
+    min-width: 0;
+    padding: 15px 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .block-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px -1px auto;
+    height: 3px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--accent);
+  }
+  .block-card[data-type="setup"]::before { background: var(--accent2); }
+  .block-card[data-type="break"]::before { background: var(--line); }
+  .block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .phase {
+    display: inline-block;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+  }
+  .phase.setup { color: var(--accent2); background: var(--accent2-soft); border-color: rgba(180, 83, 9, 0.24); }
+  .phase.study { color: var(--accent-ink); background: var(--accent-soft); border-color: rgba(15, 118, 110, 0.24); }
+  .phase.break { color: var(--muted); background: var(--stripe); border-color: var(--line); }
+  .block-count {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .block-title {
+    margin: 9px 0 7px;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    min-height: 21px;
+  }
+  .block-clock {
+    font-family: var(--mono);
+    font-size: 38px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .block-progress {
+    height: 4px;
+    margin: 12px 0 13px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line);
+  }
+  .block-progress > i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.3s linear;
+  }
+  .block-card[data-type="setup"] .block-progress > i { background: var(--accent2); }
+  .block-card[data-type="break"] .block-progress > i { background: var(--muted); }
+  .block-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+
+  .auto {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: auto;
+    padding: 3px 1px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .auto-track {
+    position: relative;
+    width: 30px;
+    height: 17px;
+    flex: none;
+    border-radius: 999px;
+    background: var(--line);
+    transition: background 0.15s ease;
+  }
+  .auto-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease;
+  }
+  .auto[aria-checked="true"] .auto-track { background: var(--accent); }
+  .auto[aria-checked="true"] .auto-knob { transform: translateX(13px); }
+
+  .schedule-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 14px 16px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .schedule-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .schedule-head strong {
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .schedule-now {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .schedule-scroll { min-width: 0; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+  .schedule-strip {
+    position: relative;
+    display: flex;
+    gap: 3px;
+    height: 46px;
+    min-width: 540px;
+  }
+  .seg {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: var(--line);
+    opacity: 0.9;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .seg.setup { background: var(--seg-setup); }
+  .seg.study { background: var(--seg-study); }
+  .seg.break { background: var(--seg-break); }
+  .seg:hover { opacity: 1; transform: translateY(-2px); }
+  .seg.active { outline: 2px solid var(--accent); outline-offset: 1px; opacity: 1; }
+  .seg.now { box-shadow: inset 0 0 0 2px var(--accent2); }
+  .seg.now::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+    left: 4px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent2);
+  }
+  .now-dot {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    z-index: 4;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent2);
+    pointer-events: none;
+    transition: left 0.3s linear;
+  }
+  .now-dot::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.18);
+  }
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    min-width: 540px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+  }
+  .schedule-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; }
+  .legend .study { background: var(--seg-study); }
+  .legend .setup { background: var(--seg-setup); }
+  .legend .break { background: var(--seg-break); }
+  .schedule-hint { color: var(--muted); font-size: 9.5px; }
+
+  /* ============================================================
+     CONTENT
+     ============================================================ */
+  main#content {
+    width: 100%;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 28px 34px 76px;
+  }
+  main#content section[id],
+  main#content [id]:not(.seg) { scroll-margin-top: 86px; }
+
+  main#content > section:not(.chapter) {
+    margin: 0 0 22px;
+    padding: 26px 30px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .chapter {
+    position: relative;
+    margin: 0 0 22px;
+    padding: 30px 34px 28px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .chapter[data-done="true"] { box-shadow: inset 3px 0 0 var(--accent), var(--shadow); }
+  .chapter > :first-child { margin-top: 0; }
+  .chapter > :last-child { margin-bottom: 0; }
+
+  main h1, main h2, main h3, main h4 {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  main h1 { margin: 0 0 14px; font-size: 34px; line-height: 1.15; }
+  main h2 {
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 27px;
+    line-height: 1.2;
+  }
+  main h3 { margin: 25px 0 10px; font-size: 20px; line-height: 1.3; }
+  main h4 { margin: 18px 0 7px; font-size: 15.5px; line-height: 1.35; letter-spacing: 0; }
+
+  main p { margin: 0 0 13px; }
+  main a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  main a:hover { color: var(--accent2); }
+  main strong { color: var(--ink); }
+  main small { font-size: 0.85em; }
+
+  main ul, main ol { margin: 0 0 14px; padding-left: 24px; }
+  main li { margin: 4px 0; }
+  main li::marker { color: var(--accent); }
+  main ul ul, main ol ol, main ul ol, main ol ul { margin: 4px 0 4px; }
+
+  main blockquote {
+    margin: 16px 0;
+    padding: 2px 0 2px 16px;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+  }
+
+  main hr { margin: 24px 0; border: 0; border-top: 1px solid var(--line); }
+
+  main table {
+    width: 100%;
+    margin: 16px 0;
+    border: 1px solid var(--line);
+    border-collapse: collapse;
+    font-size: 0.92em;
+    line-height: 1.45;
+  }
+  main thead th {
+    padding: 9px 12px;
+    border: 1px solid var(--thead-bg);
+    background: var(--thead-bg);
+    color: var(--thead-ink);
+    font-family: var(--sans);
+    font-size: 0.77em;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  main tbody td {
+    padding: 9px 12px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  main tbody tr:nth-child(even) { background: var(--stripe); }
+  main tbody tr.setup { background: var(--accent2-soft); }
+  main tbody tr.setup td:first-child { box-shadow: inset 3px 0 0 var(--accent2); }
+  main tbody tr.break { background: var(--stripe); color: var(--muted); }
+  main tbody tr.break td:first-child { box-shadow: inset 3px 0 0 var(--line); }
+  main th, main td { text-align: left; }
+  main td:empty::after { content: "—"; color: var(--muted); }
+
+  .formula {
+    margin: 14px 0;
+    padding: 11px 15px;
+    overflow-x: auto;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.9em;
+    line-height: 1.65;
+    white-space: pre-wrap;
+  }
+  .formula pre {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.94em;
+    line-height: 1.6;
+  }
+
+  .callout {
+    margin: 15px 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--line);
+    border-radius: 0 10px 10px 0;
+    background: var(--paper);
+    font-size: 0.95em;
+  }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout h4:first-child { margin-top: 0; }
+  .callout.tip { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.warn { border-left-color: var(--accent2); background: var(--accent2-soft); }
+  .callout.exam { border-left-color: var(--danger); background: var(--danger-soft); }
+
+  .qa {
+    margin: 9px 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--card);
+  }
+  .qa summary {
+    padding: 11px 15px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .qa summary::marker { color: var(--accent); }
+  .qa summary:hover { background: var(--stripe); }
+  .qa[open] summary { border-bottom: 1px solid var(--line); }
+  .qa .ans { padding: 12px 16px 14px; font-size: 0.96em; }
+  .qa .ans > :last-child { margin-bottom: 0; }
+  .qa.star summary::after { content: " ★"; color: var(--accent2); font-weight: 700; }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+  }
+  .grid2 > * { min-width: 0; }
+  .grid2 > .callout { margin: 0; }
+
+  .pill {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 0.66em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--card);
+    font-family: var(--mono);
+    font-size: 0.8em;
+  }
+
+  .steps {
+    margin: 15px 0;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps > li {
+    position: relative;
+    margin: 11px 0;
+    padding-left: 40px;
+    counter-increment: step;
+  }
+  .steps > li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0.1em;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--sans);
+    font-size: 0.72em;
+    font-weight: 700;
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 15px 0;
+  }
+  .compare > * {
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .compare > * > :first-child { margin-top: 0; }
+  .compare > * > :last-child { margin-bottom: 0; }
+  table.compare { display: table; }
+
+  .lead {
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 1.1em;
+    line-height: 1.62;
+  }
+  .muted { color: var(--muted); }
+
+  .handnote {
+    margin: 15px 0;
+    padding: 12px 16px;
+    border: 1px dashed var(--accent2);
+    border-radius: 10px;
+    background: var(--accent2-soft);
+    font-size: 0.95em;
+  }
+  .handnote > :last-child { margin-bottom: 0; }
+  .handnote h4:first-child { margin-top: 0; }
+
+  .worked {
+    margin: 16px 0;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .worked > :first-child { margin-top: 0; }
+  .worked > :last-child { margin-bottom: 0; }
+
+  .answer {
+    margin: 13px 0;
+    padding: 10px 14px;
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+  .answer > :last-child { margin-bottom: 0; }
+
+  .trap {
+    margin: 12px 0;
+    padding: 8px 12px;
+    border: 1px solid rgba(185, 28, 28, 0.28);
+    border-radius: 8px;
+    background: var(--danger-soft);
+    color: var(--danger);
+    font-size: 0.9em;
+  }
+  .trap > :last-child { margin-bottom: 0; }
+  .trap code { color: inherit; }
+
+  .drill {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    background: transparent;
+  }
+  .drill > :last-child { margin-bottom: 0; }
+
+  .examq {
+    margin: 15px 0;
+    padding: 13px 16px;
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    background: var(--accent2-soft);
+  }
+  .examq > :last-child { margin-bottom: 0; }
+
+  main code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(15, 118, 110, 0.09);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 0.87em;
+  }
+  main pre {
+    margin: 15px 0;
+    padding: 13px 16px;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: var(--code-bg);
+    color: #f6f1e7;
+    font-family: var(--mono);
+    font-size: 0.85em;
+    line-height: 1.55;
+    tab-size: 2;
+  }
+  main pre code { padding: 0; background: transparent; color: inherit; font-size: 1em; }
+
+  main figure { margin: 16px 0; }
+  main figure img { max-width: 100%; height: auto; border-radius: 10px; }
+  main figcaption { margin-top: 6px; color: var(--muted); font-size: 0.86em; font-style: italic; }
+
+  .done-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .done-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .chapter[data-done="true"] .done-btn {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    z-index: 120;
+    max-width: min(90vw, 440px);
+    padding: 11px 19px;
+    transform: translate(-50%, 16px);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============================================================
+     FOCUS MODE
+     ============================================================ */
+  @media (min-width: 901px) {
+    body.focus-mode #sidebar { display: none; }
+    body.focus-mode main#content { max-width: 900px; }
+  }
+
+  /* ============================================================
+     PRINT FRONT MATTER (screen: hidden unless ?pdf=1)
+     ============================================================ */
+  .print-front { display: none; }
+  .print-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 0 40px;
+    color: #1b1917;
+    font-family: var(--serif);
+  }
+  .cover-kicker {
+    margin: 0 0 28px;
+    color: #6b6257;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+  .cover-title-main {
+    margin: 0 0 10px;
+    padding: 0;
+    border: 0;
+    color: #1b1917;
+    font-family: var(--serif);
+    font-size: 40px;
+    line-height: 1.08;
+  }
+  .cover-subtitle {
+    margin: 0 0 16px;
+    color: #0f766e;
+    font-family: var(--serif);
+    font-size: 23px;
+    font-style: italic;
+  }
+  .cover-desc { margin: 0 0 36px; color: #6b6257; font-family: var(--sans); font-size: 13.5px; }
+  .cover-rule { width: 88px; height: 3px; margin: 0 0 20px; background: #b45309; }
+  .cover-date { margin: 0 0 5px; color: #1b1917; font-family: var(--mono); font-size: 11.5px; }
+  .cover-foot { margin: 0; color: #6b6257; font-family: var(--sans); font-size: 10.5px; }
+  .toc-heading {
+    margin: 0 0 16px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #d8d0c2;
+    color: #1b1917;
+    font-family: var(--serif);
+    font-size: 24px;
+  }
+  .toc-list { margin: 0; padding: 0; list-style: none; }
+  .toc-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted #d8d0c2;
+    color: #1b1917;
+    font-size: 13px;
+  }
+  .toc-num { width: 24px; flex: none; color: #b45309; font-family: var(--mono); font-size: 10px; }
+  .toc-title { font-family: var(--serif); }
+  .toc-id { margin-left: auto; color: #8a8073; font-family: var(--mono); font-size: 9.5px; }
+
+  body.pdf-mode {
+    --paper: #ffffff;
+    --card: #ffffff;
+    --ink: #111111;
+    --muted: #55504a;
+    --line: #d8d0c2;
+    --accent: #0f766e;
+    --accent-ink: #0b5f59;
+    --accent-soft: #eef7f5;
+    --accent2: #8a4b08;
+    --accent2-soft: #fdf3e7;
+    --danger: #991b1b;
+    --danger-soft: #fdeceb;
+    --stripe: #f7f4ee;
+    --thead-bg: #1b1917;
+    --thead-ink: #ffffff;
+    --on-accent: #ffffff;
+    display: block;
+    background: #ffffff;
+    color: #111111;
+  }
+  body.pdf-mode #sidebar,
+  body.pdf-mode .topbar,
+  body.pdf-mode .timerbar,
+  body.pdf-mode .toast,
+  body.pdf-mode .overlay,
+  body.pdf-mode .hamburger,
+  body.pdf-mode .done-btn,
+  body.pdf-mode button { display: none !important; }
+  body.pdf-mode .print-front {
+    display: block;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 10px 24px 0;
+    background: #ffffff;
+  }
+  body.pdf-mode .print-cover { min-height: auto; padding: 54px 0 34px; }
+  body.pdf-mode .toc-list { columns: 2; column-gap: 24px; margin-bottom: 26px; }
+  body.pdf-mode .toc-list li { break-inside: avoid; }
+  body.pdf-mode #main-wrap { width: 100%; }
+  body.pdf-mode main#content { max-width: 880px; padding: 26px 24px 70px; }
+  body.pdf-mode .chapter {
+    margin: 0 0 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    break-before: auto;
+  }
+  body.pdf-mode main#content > section:not(.chapter) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  body.pdf-mode details > *:not(summary) { display: block !important; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1180px) {
+    .timerbar { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    body { display: block; }
+    body.nav-open { overflow: hidden; }
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 288px;
+      height: 100%;
+      transform: translateX(-105%);
+      transition: transform 0.24s ease;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+    body.nav-open #sidebar { transform: translateX(0); }
+    body.nav-open .overlay { display: block; }
+    .sidebar-close { display: block; }
+    .hamburger { display: block; }
+
+    .topbar { padding: 9px 14px; gap: 9px; }
+    .topbar-title { min-width: 0; }
+    .topbar-title h1 { font-size: 15.5px; }
+    .session { order: 3; }
+    .topbar-actions { margin-left: auto; }
+    .timerbar { padding: 14px 14px 16px; gap: 12px; }
+    main#content { padding: 18px 14px 60px; }
+    .chapter { padding: 21px 18px 20px; border-radius: 14px; }
+    main h2 { font-size: 23px; }
+    main h3 { font-size: 18.5px; }
+    main h1 { font-size: 28px; }
+    .block-clock { font-size: 34px; }
+    .schedule-strip, .scale { min-width: 520px; }
+    .toast { bottom: 14px; }
+  }
+
+  @media (max-width: 760px) {
+    .grid2, .compare { grid-template-columns: 1fr; }
+    main table { font-size: 0.88em; }
+    main .chapter { overflow-x: auto; }
+  }
+
+  @media (max-width: 520px) {
+    .topbar-actions .btn:not(.hamburger) { font-size: 11px; padding: 6px 8px; }
+    .session { width: 100%; order: 4; justify-content: space-between; }
+    .session-actions { margin-left: auto; }
+    .topbar-title { flex: 1 1 auto; }
+    .block-actions .btn { flex: 1 1 auto; }
+    .auto { width: 100%; margin-left: 0; justify-content: flex-end; }
+    .schedule-foot { gap: 4px; }
+    .schedule-hint { display: none; }
+  }
+
+  /* ============================================================
+     PRINT (A4)
+     ============================================================ */
+  @media print {
+    @page { size: A4; margin: 15mm 14mm 16mm; }
+
+    :root,
+    html[data-theme="dark"] {
+      --paper: #ffffff;
+      --card: #ffffff;
+      --ink: #000000;
+      --muted: #333333;
+      --line: #bbbbbb;
+      --accent: #0f766e;
+      --accent-ink: #0b5f59;
+      --accent-soft: #eef7f5;
+      --accent2: #8a4b08;
+      --accent2-soft: #fdf3e7;
+      --danger: #991b1b;
+      --danger-soft: #fdeceb;
+      --stripe: #f6f6f6;
+      --thead-bg: #1b1917;
+      --thead-ink: #ffffff;
+      --on-accent: #ffffff;
+    }
+
+    html, body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11.5pt;
+      line-height: 1.5;
+    }
+    body { display: block !important; }
+    #sidebar, .topbar, .timerbar, nav, button, .hamburger, .overlay,
+    .toast, .progress-block, .done-btn, .side-btn, .skip-link,
+    .sidebar-foot, .now-dot, .schedule-foot { display: none !important; }
+
+    #main-wrap { width: 100%; }
+    main#content { max-width: none; margin: 0; padding: 0; }
+
+    .print-front { display: block !important; }
+    .print-cover {
+      min-height: 235mm;
+      padding: 0 4mm;
+      break-after: page;
+      page-break-after: always;
+    }
+    .cover-kicker { font-size: 9pt; margin-bottom: 26pt; }
+    .cover-title-main { font-size: 31pt; margin-bottom: 8pt; }
+    .cover-subtitle { font-size: 18pt; margin-bottom: 12pt; }
+    .cover-desc { font-size: 11pt; margin-bottom: 30pt; }
+    .cover-date, .cover-foot { font-size: 9pt; }
+
+    .toc-heading { font-size: 19pt; }
+    .toc-list { columns: 2; column-gap: 12mm; }
+    .toc-list li { break-inside: avoid; page-break-inside: avoid; font-size: 9.5pt; padding: 4pt 0; }
+    .print-toc-wrap { break-after: page; page-break-after: always; }
+
+    .chapter,
+    main#content > section:not(.chapter) {
+      margin: 0 0 16pt;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    section.chapter { break-before: page; page-break-before: always; }
+    section.chapter.chapter-first { break-before: auto !important; page-break-before: auto !important; }
+    main#content > section.chapter:last-of-type { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+    /* ?pdf=1 sets .pdf-mode on screen; restore chapter breaks for the printed PDF */
+    body.pdf-mode section.chapter { break-before: page !important; page-break-before: always !important; }
+    body.pdf-mode section.chapter.chapter-first { break-before: auto !important; page-break-before: auto !important; }
+
+    main h1, main h2, main h3, main h4 { color: #000000 !important; break-after: avoid; page-break-after: avoid; }
+    main h2 { font-size: 17pt; padding-bottom: 5pt; }
+    main h3 { font-size: 12.5pt; margin-top: 13pt; }
+    main h4 { font-size: 11pt; }
+    main p { orphans: 3; widows: 3; }
+    main a { color: #000000; text-decoration: none; }
+
+    table, .callout, .formula, .worked {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    main table.schedule-table { break-inside: auto; page-break-inside: auto; }
+    main table tr { break-inside: avoid; page-break-inside: avoid; }
+    .qa, .answer, .trap, .handnote, .examq, .drill, .steps > li {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    main table { font-size: 9pt; }
+    main thead th {
+      background: #1b1917 !important;
+      color: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .formula, .callout, .answer, .handnote, .worked, .examq, .qa, .trap, .drill, main code {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .formula { font-size: 9pt; }
+    main pre { font-size: 8.5pt; white-space: pre-wrap; }
+    details { break-inside: auto; page-break-inside: auto; }
+    details > *:not(summary) { display: block !important; }
+    .qa summary { list-style: none; }
+    .qa summary::-webkit-details-marker { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<div class="print-front" id="printFront">
+  <section class="print-cover">
+    <p class="cover-kicker">University of Delhi · B.Sc. (Hons.) Computer Science · Semester VI</p>
+    <h1 class="cover-title-main">Machine Learning — High-Yield 10</h1>
+    <p class="cover-subtitle">4-Hour High-Yield Sprint</p>
+    <p class="cover-desc">10 highest-priority topics · worked numerics · viva answers</p>
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-date" id="printDate"></p>
+    <p class="cover-foot">Offline revision cockpit · Print / Save as PDF</p>
+  </section>
+  <section class="print-toc-wrap" aria-label="Contents">
+    <h2 class="toc-heading">Contents</h2>
+    <ol class="toc-list" id="printToc"></ol>
+  </section>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside id="sidebar" aria-label="Study navigation">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">ML</div>
+    <div>
+      <div class="brand-name">ML · VIVA SPRINT</div>
+      <div class="brand-sub">DSC-17 · 4-hour high-yield</div>
+    </div>
+    <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close navigation">×</button>
+  </div>
+
+  <div class="progress-block">
+    <div class="progress-top">
+      <span class="progress-label">Route progress</span>
+      <span class="progress-count" id="progressCount">0/13 done</span>
+    </div>
+    <div class="progress-bar" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0" aria-label="Chapter progress">
+      <i id="progressFill"></i>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Sections">
+    <p class="nav-title">Sections</p>
+    <div class="nav-group">
+      <a href="#overview">Overview</a>
+      <a href="#plan">4-Hour Route</a>
+      <a href="#slr">1 · Simple Linear Regression</a>
+      <a href="#logistic">2 · Logistic Regression</a>
+      <a href="#nb">3 · Naïve Bayes</a>
+      <a href="#tree">4 · Decision Tree</a>
+      <a href="#knn">5 · k-NN</a>
+      <a href="#svm">6 · SVM</a>
+      <a href="#pca">7 · PCA</a>
+      <a href="#kmeans">8 · K-means</a>
+      <a href="#hier">9 · Hierarchical Clustering</a>
+      <a href="#metrics">10 · Classification Metrics</a>
+      <a href="#final">Final Recall</a>
+    </div>
+  </nav>
+
+  <div class="chapters">
+    <p class="nav-title" id="chaptersTitle">Chapters</p>
+    <ul class="chapter-list" id="chapterList" aria-labelledby="chaptersTitle"></ul>
+  </div>
+
+  <div class="sidebar-foot">
+    <button class="side-btn" id="themeToggle" type="button">
+      <span id="themeLabel">Dark mode</span><span class="shortcut">◐</span>
+    </button>
+    <button class="side-btn danger" id="resetProgress" type="button">
+      <span>Reset progress</span><span class="shortcut">clear</span>
+    </button>
+  </div>
+</aside>
+
+<div id="main-wrap">
+  <header class="topbar">
+    <div class="topbar-title">
+      <span class="kicker">Study cockpit</span>
+      <h1>Machine Learning — High-Yield 10</h1>
+    </div>
+
+    <div class="session" id="sessionBox">
+      <span class="session-dot" aria-hidden="true"></span>
+      <div class="session-meta">
+        <span>Session</span>
+        <div class="session-time" id="sessTime" aria-label="Session time remaining">05:00:00</div>
+      </div>
+      <div class="session-actions">
+        <button class="btn sm" id="sessToggle" type="button">Start</button>
+        <button class="btn sm ghost" id="sessReset" type="button">Reset</button>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn" id="printBtn" type="button">Print / Save PDF</button>
+      <button class="btn ghost" id="focusToggle" type="button" aria-pressed="false">Focus</button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="timerbar" aria-label="Block timer and schedule">
+    <div class="block-card" id="blockCard" data-type="setup">
+      <div class="block-head">
+        <span class="phase setup" id="phaseLabel">SETUP</span>
+        <span class="block-count" id="blockCount">Block 1 of 14</span>
+      </div>
+      <div class="block-title" id="blockTitle">Setup + baseline dump</div>
+      <div class="block-clock" id="blockClock" aria-label="Block time remaining">10:00</div>
+      <div class="block-progress" aria-hidden="true"><i id="blockFill"></i></div>
+      <div class="block-actions">
+        <button class="btn sm" id="blockPrev" type="button">Previous</button>
+        <button class="btn sm primary" id="blockToggle" type="button">Start</button>
+        <button class="btn sm" id="blockNext" type="button">Next</button>
+        <button class="auto" id="autoToggle" type="button" role="switch" aria-checked="true">
+          <span class="auto-track" aria-hidden="true"><span class="auto-knob"></span></span>
+          Auto-advance
+        </button>
+      </div>
+    </div>
+
+    <div class="schedule-card">
+      <div class="schedule-head">
+        <strong>Schedule</strong>
+        <span class="schedule-now" id="schedNow">Now 00:00:00 · Setup + baseline dump</span>
+      </div>
+      <div class="schedule-scroll">
+        <div class="schedule-strip" id="scheduleStrip" aria-label="14-block study schedule"></div>
+        <div class="scale" aria-hidden="true">
+          <span>0h</span><span>1h</span><span>2h</span><span>3h</span><span>4h</span>
+        </div>
+      </div>
+      <div class="schedule-foot">
+        <div class="legend" aria-hidden="true">
+          <span><i class="setup"></i>Setup</span>
+          <span><i class="study"></i>Study</span>
+          <span><i class="break"></i>Break</span>
+        </div>
+        <span class="schedule-hint">Click a segment to jump · now marker tracks the session</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="content"><section class="chapter" id="overview" data-title="Overview — The 10 That Matter" data-time="5 min">
+  <h2>Overview — The 10 Topics That Carry the Viva</h2>
+  <p class="lead">Four hours, ten topics, one rule: every topic must be explainable aloud and computable by hand. This is not the full syllabus — it is the 20% that produces most of the marks.</p>
+
+  <div class="grid2">
+    <div class="callout tip">
+      <h4>The 3-mode loop</h4>
+      <p><strong>Read</strong> the topic once. <strong>Close it</strong> and say the definition, formula and steps aloud. <strong>Write</strong> the same thing in your hand-notes from memory.</p>
+      <p>If you cannot do the third step, you recognised it; you did not learn it.</p>
+    </div>
+    <div class="callout exam">
+      <h4>The sentence that answers half the viva</h4>
+      <p>“I fit preprocessing only on the training fold, tune with cross-validation, select the model on a validation metric, and report final performance once on the untouched test set.”</p>
+    </div>
+  </div>
+
+  <h3>Why these ten</h3>
+  <table>
+    <thead><tr><th>Group</th><th>Topics</th><th>What they give you</th></tr></thead>
+    <tbody>
+      <tr><td>Regression core</td><td>Simple linear regression · Logistic regression</td><td>The two ways a linear model is used: continuous prediction and probability.</td></tr>
+      <tr><td>Probabilistic + rule-based</td><td>Naïve Bayes · Decision tree</td><td>Posterior probability and recursive partitioning — two classic classifiers.</td></tr>
+      <tr><td>Instance + margin</td><td>k-NN · SVM</td><td>Distance voting and maximum-margin separation.</td></tr>
+      <tr><td>Unsupervised</td><td>PCA · k-means · Hierarchical clustering</td><td>Compression, flat clustering, nested clustering.</td></tr>
+      <tr><td>Evaluation</td><td>Classification metrics</td><td>The 2×2 table that turns any model into a number.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The route at a glance</h3>
+  <div class="formula">
+    10 min setup → 10 topics × 18–24 min → 4 short breaks → 8 min final recall<br>
+    Each topic: read (8) → say it aloud (4) → hand-write (6) → one viva answer (2)
+  </div>
+
+  <h3>Pass conditions</h3>
+  <ul>
+    <li><strong>Simple LR:</strong> compute the OLS line and predict in under 6 minutes.</li>
+    <li><strong>Logistic:</strong> write the sigmoid, cross-entropy and one update without notes.</li>
+    <li><strong>Naïve Bayes:</strong> classify one row by hand, with priors and conditionals.</li>
+    <li><strong>Tree:</strong> compute parent entropy, weighted child entropy and information gain.</li>
+    <li><strong>k-NN:</strong> produce a distance table and a 3-neighbour vote.</li>
+    <li><strong>SVM:</strong> define support vectors, margin and the role of C.</li>
+    <li><strong>PCA:</strong> recite the six steps and explain why you standardise.</li>
+    <li><strong>k-means:</strong> run one assignment + update iteration.</li>
+    <li><strong>Hierarchical:</strong> complete-linkage distances and a dendrogram cut.</li>
+    <li><strong>Metrics:</strong> build the matrix and compute all seven numbers.</li>
+  </ul>
+
+  <div class="handnote">
+    <h4>✍ First hand-note task — 4 minutes</h4>
+    <p>Before starting, write from memory: the OLS slope formula, the sigmoid, Bayes theorem, entropy, Gini, Euclidean distance, the k-means objective, the SVM margin, precision and recall. Circle every blank. Study only the circles.</p>
+  </div>
+</section>
+
+<section class="chapter" id="plan" data-title="The 4-Hour Route" data-time="5 min">
+  <h2>The 4-Hour Route</h2>
+  <p class="lead">Start the timer when you begin. The app follows this exact schedule: 16 blocks, four breaks, every topic ending in a spoken answer and a handwritten page.</p>
+
+  <table class="schedule-table">
+    <thead><tr><th>Min</th><th>Block</th><th>Read / do</th><th>Hand-note + pass condition</th></tr></thead>
+    <tbody>
+      <tr class="setup"><td>0–10</td><td>Setup + baseline dump</td><td>Blank-page recall; circle gaps.</td><td>You know what you don’t know.</td></tr>
+      <tr><td>10–30</td><td><a href="#slr">1 · Simple Linear Regression</a></td><td>Model, OLS, normal equation, R², MSE; worked 2021 paper.</td><td>Compute a line and a prediction in ≤6 min.</td></tr>
+      <tr><td>30–50</td><td><a href="#logistic">2 · Logistic Regression</a></td><td>Sigmoid, cross-entropy, GD, threshold, multiclass.</td><td>Write the loss and one update with no notes.</td></tr>
+      <tr class="break"><td>50–54</td><td>Break</td><td>Stand, water, no scrolling.</td><td>—</td></tr>
+      <tr><td>54–74</td><td><a href="#nb">3 · Naïve Bayes</a></td><td>Bayes, independence, categorical/Gaussian, Laplace, logs.</td><td>Classify one row by hand in ≤5 min.</td></tr>
+      <tr><td>74–94</td><td><a href="#tree">4 · Decision Tree</a></td><td>Entropy, Gini, info gain, ID3/CART, pruning.</td><td>Compute parent and weighted child entropy.</td></tr>
+      <tr class="break"><td>94–98</td><td>Break</td><td>Look away from the screen.</td><td>—</td></tr>
+      <tr><td>98–116</td><td><a href="#knn">5 · k-NN</a></td><td>Distance table, k, lazy learner, scaling, curse.</td><td>Three-neighbour vote, with distances shown.</td></tr>
+      <tr><td>116–140</td><td><a href="#svm">6 · SVM</a></td><td>Margin, support vectors, hard/soft, C, kernels.</td><td>Explain C and the kernel trick in 60 s.</td></tr>
+      <tr class="break"><td>140–146</td><td>Break</td><td>Walk, stretch.</td><td>—</td></tr>
+      <tr><td>146–166</td><td><a href="#pca">7 · PCA</a></td><td>Six steps, covariance, eigenvalues, variance ratio.</td><td>Recite all six steps aloud.</td></tr>
+      <tr><td>166–186</td><td><a href="#kmeans">8 · K-means</a></td><td>Objective, assignment/update, k-means++, elbow/silhouette.</td><td>One full iteration by hand.</td></tr>
+      <tr class="break"><td>186–190</td><td>Break</td><td>No screen.</td><td>—</td></tr>
+      <tr><td>190–210</td><td><a href="#hier">9 · Hierarchical Clustering</a></td><td>Agglomerative, four linkages, dendrogram.</td><td>Complete-linkage merge table, two merges.</td></tr>
+      <tr><td>210–232</td><td><a href="#metrics">10 · Classification Metrics</a></td><td>Confusion matrix, seven metrics, ROC/AUC, metric choice.</td><td>All metrics correct from a word problem.</td></tr>
+      <tr><td>232–240</td><td><a href="#final">Final recall</a></td><td>One-page comparison table + 10 rapid questions.</td><td>Reproduce the table from memory.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <h4>If you fall behind</h4>
+    <p>Protect these four: <strong>metrics, simple LR, Naïve Bayes, k-means</strong>. They are the most mechanical and the most frequently examined. Compress PCA and hierarchical to definitions + one worked step, and skip the extra viva answers.</p>
+  </div>
+
+  <h3>What “20 minutes” actually means</h3>
+  <div class="formula">
+    8 min read the section, pen down<br>
+    4 min close the page and say the definition + formula + steps aloud<br>
+    6 min write one A4 page from memory<br>
+    2 min answer the starred viva question aloud
+  </div>
+
+  <div class="handnote">
+    <h4>✍ The one-page rule</h4>
+    <p>For every topic, one A4 page: left column = definition + formula; right column = one worked step; bottom = one limitation. If it does not fit on one page, you are copying, not compressing.</p>
+  </div>
+</section>
+
+<section class="chapter" id="slr" data-title="1 · Simple Linear Regression" data-time="20 min">
+  <h2>1 — Simple Linear Regression</h2>
+  <p class="lead">One input, one continuous output, one straight line. It is the foundation for gradient descent, regularisation and the whole regression half of the paper.</p>
+
+  <div class="callout exam"><strong>Exam pattern:</strong> “Find the least-squares line and predict …” appears in 4 of the last 5 papers. Method marks are for the table and the formulas, not just the final number.</div>
+
+  <h3>1.1 The model</h3>
+  <div class="formula">
+    Hypothesis: ŷ = θ₀ + θ₁x<br>
+    Residual: eᵢ = yᵢ − ŷᵢ<br>
+    RSS = Σ eᵢ² &nbsp;&nbsp; MSE = (1/m) Σ eᵢ² &nbsp;&nbsp; RMSE = √MSE<br>
+    OLS slope: θ₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²<br>
+    Intercept: θ₀ = ȳ − θ₁x̄<br>
+    Normal equation (general): θ̂ = (XᵀX)⁻¹Xᵀy
+  </div>
+  <p>OLS chooses the line that minimises the sum of squared vertical distances. The design matrix <code>X</code> includes a leading column of ones for the intercept. If <code>XᵀX</code> is singular (redundant features, p+1 &gt; m), use a pseudoinverse or regularisation.</p>
+
+  <h3>1.2 Worked PYQ — 2021 Q3</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> proficiency x = [95, 85, 80, 70, 60]; language y = [85, 95, 70, 65, 70].</p>
+    <div class="formula">
+      x̄ = 390/5 = 78 &nbsp;&nbsp; ȳ = 385/5 = 77<br>
+      Σ(xᵢ−x̄)(yᵢ−ȳ) = 470 &nbsp;&nbsp; Σ(xᵢ−x̄)² = 730<br>
+      θ₁ = 470/730 = 0.6438 &nbsp;&nbsp; θ₀ = 77 − 0.6438(78) = 26.7808
+    </div>
+    <p><strong>Line:</strong> ŷ = 26.78 + 0.64x. <strong>Prediction at x = 80:</strong> 26.7808 + 0.6438(80) = <strong>78.29</strong>.</p>
+    <p><strong>SSE:</strong> predictions are 87.95, 81.51, 78.29, 71.85, 65.41; squared errors sum to <strong>327.40</strong>.</p>
+    <div class="answer">ŷ = 26.78 + 0.64x; SSE ≈ 327.40; predicted language score ≈ 78.29.</div>
+  </div>
+
+  <h3>1.3 Evaluation</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Read it as</th></tr></thead>
+    <tbody>
+      <tr><td>MSE</td><td><code>(1/m)Σ(y−ŷ)²</code></td><td>Average squared error; punishes big misses</td></tr>
+      <tr><td>RMSE</td><td><code>√MSE</code></td><td>Error in the target’s units</td></tr>
+      <tr><td>MAE</td><td><code>(1/m)Σ|y−ŷ|</code></td><td>Average absolute error; robust to outliers</td></tr>
+      <tr><td>R²</td><td><code>1 − RSS/TSS</code></td><td>Fraction of variance explained; can be negative on test data</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 Viva answers</h3>
+  <details class="qa star"><summary>Why squared error rather than absolute error?</summary><div class="ans">Squaring is differentiable everywhere, gives a closed-form normal equation, and penalises large errors more. The cost is sensitivity to outliers, which is why MAE is preferred when outliers matter.</div></details>
+  <details class="qa"><summary>What does R² = 0.82 mean?</summary><div class="ans">The model explains 82% of the variance in y relative to predicting the mean. It does not mean 82% accuracy, and a high R² does not prove the functional form is correct.</div></details>
+  <details class="qa"><summary>What are the assumptions of linear regression?</summary><div class="ans">Linearity in parameters, independent errors, roughly constant error variance, and no severe multicollinearity. OLS is also sensitive to outliers and to extrapolation beyond the observed x-range.</div></details>
+  <details class="qa"><summary>What does multicollinearity do?</summary><div class="ans">It makes coefficient estimates unstable and inflates standard errors; XᵀX can become near-singular. Prediction may still be fine, but individual coefficients cannot be interpreted reliably. Drop, combine, use PCA, or use ridge.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> using raw <code>Σxy/Σx²</code> without centring. That only gives the slope when the intercept is forced through zero. Centre x and y, or use the normal equation with a column of ones.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the OLS slope and intercept formulas, then redo the 2021 calculation on paper. Check only after you finish. If the slope is off, check whether you centred the data.</p>
+  </div>
+</section>
+
+<section class="chapter" id="logistic" data-title="2 · Logistic Regression" data-time="20 min">
+  <h2>2 — Logistic Regression</h2>
+  <p class="lead">A linear score pushed through a sigmoid to produce a probability. It is the default binary classifier, and the examiner will ask why it is not just linear regression.</p>
+
+  <h3>2.1 The model</h3>
+  <div class="formula">
+    Log-odds: log(p/(1−p)) = θᵀx<br>
+    z = θᵀx &nbsp;&nbsp; σ(z) = 1 / (1 + e⁻ᶻ)<br>
+    P(y=1|x) = σ(θᵀx)<br>
+    Derivative: σ′(z) = σ(z)(1 − σ(z))<br>
+    Binary cross-entropy: J = −(1/m) Σ [y log p + (1−y) log(1−p)]
+  </div>
+  <p><strong>Decision rule:</strong> predict 1 if p ≥ threshold (usually 0.5, equivalent to z ≥ 0). The boundary is linear in x; the sigmoid changes the probability, not the shape of the boundary.</p>
+  <p><strong>Why not linear regression:</strong> linear regression is unbounded, can output values outside [0,1], and its squared-error loss does not model class probabilities. Logistic regression optimises cross-entropy, which is convex for this model and punishes confident wrong probabilities.</p>
+
+  <h3>2.2 Gradient descent</h3>
+  <div class="formula">
+    θⱼ ← θⱼ − α (1/m) Σ (pᵢ − yᵢ) xᵢⱼ &nbsp;&nbsp;(xᵢ₀ = 1)<br>
+    b ← b − α (1/m) Σ (pᵢ − yᵢ)
+  </div>
+  <p>The update looks like linear regression, but <code>p</code> is the sigmoid output. The bias is a parameter and must be updated too.</p>
+
+  <h3>2.3 Worked PYQ — 2021 Q4, one iteration</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> time x₁ = [2.7, 3, 5.9, 7.7], sentences x₂ = [2.5, 3, 2.2, 3.5] (thousands), y = [0, 0, 1, 1]. Initial θ₀ = θ₁ = 0, bias b = 1, α = 0.3, with <code>z = θ₀x₁ + θ₁x₂ + b</code>.</p>
+    <div class="formula">
+      z = 1 for all rows → p = σ(1) = 0.7311<br>
+      p − y = [0.7311, 0.7311, −0.2689, −0.2689]<br>
+      g₀ = 0.1274 &nbsp; g₁ = 0.6220 &nbsp; g_b = 0.2311<br>
+      θ₀ = −0.0382 &nbsp; θ₁ = −0.1866 &nbsp; b = 0.9307
+    </div>
+    <p>After a second iteration the values settle near θ₀ ≈ 0.196, θ₁ ≈ −0.221, b ≈ 0.914. For a 6.2-hour, 3100-sentence article, z = 1.441 and p = 0.809 → predict class 1.</p>
+    <div class="answer">One iteration: θ₀ = −0.038, θ₁ = −0.187, b = 0.931. Two iterations: p ≈ 0.81 for the query → technical.</div>
+  </div>
+
+  <h3>2.4 Multiclass and regularisation</h3>
+  <ul>
+    <li><strong>One-vs-rest:</strong> train K binary classifiers, one per class, and take the highest score.</li>
+    <li><strong>Softmax:</strong> a single model with K outputs, trained with categorical cross-entropy.</li>
+    <li><strong>Regularisation:</strong> add λΣ|θ| (L1) or λΣθ² (L2), excluding the intercept. λ = 0 is unregularised; a very large λ underfits.</li>
+    <li><strong>Imbalance:</strong> use class weights, resampling, or a threshold chosen for the precision/recall trade-off.</li>
+  </ul>
+
+  <h3>2.5 Viva answers</h3>
+  <details class="qa star"><summary>Why the sigmoid?</summary><div class="ans">It maps any real score to (0,1) monotonically, so the output can be interpreted as P(y=1|x). Its derivative σ(1−σ) is convenient for gradient descent. The cost is saturation and vanishing gradients for extreme scores.</div></details>
+  <details class="qa star"><summary>Why cross-entropy instead of MSE?</summary><div class="ans">With the sigmoid, MSE is non-convex in θ and its gradient vanishes when the model is confidently wrong. Cross-entropy is convex for logistic regression and penalises confident errors strongly.</div></details>
+  <details class="qa"><summary>Is the decision boundary linear?</summary><div class="ans">Yes. The prediction depends on z = θᵀx compared with a threshold, so the boundary is the hyperplane z = threshold. The sigmoid changes probabilities, not the boundary shape.</div></details>
+  <details class="qa"><summary>What happens if you set the threshold to 0.3?</summary><div class="ans">Recall usually increases and precision usually decreases: more points are predicted positive. The right threshold depends on the relative cost of false negatives and false positives.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> forgetting to update the bias, or applying the sigmoid after every gradient step. Compute all gradients from the current parameters, update simultaneously, and only then recompute p.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the sigmoid, its derivative, the cross-entropy and the update rule. Then redo the first iteration above with the four rows. Say aloud why linear regression is the wrong tool for classification.</p>
+  </div>
+</section>
+
+<section class="chapter" id="nb" data-title="3 · Naïve Bayes" data-time="20 min">
+  <h2>3 — Naïve Bayes</h2>
+  <p class="lead">A probabilistic classifier built on Bayes theorem plus one strong assumption: features are independent given the class. It is fast, needs little data, and appears in every recent paper as a table-classification question.</p>
+
+  <h3>3.1 The rule</h3>
+  <div class="formula">
+    Bayes: P(C|X) = P(X|C) P(C) / P(X)<br>
+    Naïve assumption: P(X|C) = Πⱼ P(xⱼ|C)<br>
+    Predict: Ĉ = argmax_C P(C) Πⱼ P(xⱼ|C)<br>
+    Laplace smoothing: P(xⱼ|C) = (count + α) / (N_C + α·K)
+  </div>
+  <p><strong>Why “naïve”:</strong> real features correlate (symptoms, words in a sentence), so the independence assumption is false. The classifier still works because the <em>ranking</em> of classes is often preserved even when the probabilities themselves are poorly calibrated.</p>
+  <p><strong>Categorical vs continuous:</strong> count frequencies for categorical features; for continuous features, Gaussian NB estimates a mean and variance per class and uses the Gaussian density. Use log-probabilities to avoid underflow when multiplying many small numbers.</p>
+
+  <h3>3.2 Worked PYQ — 2023 Q7(b)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 10 car records, 5 “Yes” (stolen) and 5 “No”. Classify <em>Color = Red, Origin = Domestic, Type = SUV</em>.</p>
+    <table>
+      <thead><tr><th>Conditional</th><th>Yes</th><th>No</th></tr></thead>
+      <tbody>
+        <tr><td>P(Red | ·)</td><td>3/5 = 0.6</td><td>2/5 = 0.4</td></tr>
+        <tr><td>P(Domestic | ·)</td><td>2/5 = 0.4</td><td>3/5 = 0.6</td></tr>
+        <tr><td>P(SUV | ·)</td><td>1/5 = 0.2</td><td>3/5 = 0.6</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      Score(Yes) = 0.5 × 0.6 × 0.4 × 0.2 = 0.024<br>
+      Score(No) = 0.5 × 0.4 × 0.6 × 0.6 = 0.072
+    </div>
+    <div class="answer">No &gt; Yes, so predict <strong>No (not stolen)</strong>. The denominator P(X) is common and can be omitted for the argmax.</div>
+    <p><strong>With Laplace smoothing</strong> (α=1, 3 categories, N=5): the scores become approximately 0.023 (Yes) and 0.047 (No); the decision is unchanged.</p>
+  </div>
+
+  <h3>3.3 Strengths and limits</h3>
+  <table>
+    <thead><tr><th>Strengths</th><th>Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Very fast; works with small data; handles many features; strong text baseline; probabilistic output</td><td>Independence assumption is usually false; correlated features double-count evidence; probability estimates are miscalibrated; zero counts need smoothing</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Viva answers</h3>
+  <details class="qa star"><summary>What is the basic assumption, and why is it useful?</summary><div class="ans">Features are conditionally independent given the class. This factorises the joint likelihood into one-dimensional conditionals, so the model needs far fewer parameters and much less data — which is why it works well for text and small datasets.</div></details>
+  <details class="qa"><summary>What is the zero-frequency problem?</summary><div class="ans">If a feature value never appears with a class in training, its conditional probability is zero, and the product becomes zero regardless of the other evidence. Laplace smoothing adds a small count to every value so no probability is exactly zero.</div></details>
+  <details class="qa"><summary>When do you use Gaussian NB?</summary><div class="ans">When features are continuous and approximately normal within each class. Estimate the mean and variance per class from training data, then evaluate the Gaussian density for the query. For counts use Multinomial NB; for binary features use Bernoulli NB.</div></details>
+  <details class="qa"><summary>Why use log probabilities?</summary><div class="ans">Multiplying hundreds of small probabilities underflows to zero. Logs turn the product into a sum, which is numerically stable, and the argmax is unchanged because log is monotonic.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> forgetting the prior. The posterior is prior × likelihood, not likelihood alone. Also, do not add smoothing only when a zero appears — decide the smoothing rule before computing.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write Bayes theorem, the independence assumption, and the Laplace formula. Then redo the car table, including priors. Say aloud the difference between categorical and Gaussian NB.</p>
+  </div>
+</section>
+
+<section class="chapter" id="tree" data-title="4 · Decision Tree" data-time="20 min">
+  <h2>4 — Decision Tree</h2>
+  <p class="lead">A tree is a sequence of if–else questions that partitions the feature space. The examiner wants the split criterion, the recursive algorithm, and one information-gain calculation.</p>
+
+  <h3>4.1 Split criteria</h3>
+  <div class="formula">
+    Entropy: H(S) = −Σ_c p_c log₂ p_c<br>
+    Gini impurity: Gini(S) = 1 − Σ_c p_c²<br>
+    Information gain: IG = H(parent) − Σ_k (n_k/n) H(child_k)
+  </div>
+  <p><strong>Entropy:</strong> 0 for a pure node, 1 bit for a balanced binary node. <strong>Gini:</strong> the probability of misclassifying a random point if it is labelled by the node’s class distribution; cheaper than entropy because it has no logarithm. Both are impurity measures; lower is purer.</p>
+
+  <h3>4.2 The algorithm</h3>
+  <ol class="steps">
+    <li>Start with all training examples at the root.</li>
+    <li>For every candidate feature (and threshold, for numeric features), compute the weighted child impurity.</li>
+    <li>Choose the split with maximum information gain, or minimum weighted Gini.</li>
+    <li>Split and recurse on each child.</li>
+    <li>Stop when the node is pure, too small, at maximum depth, or no split improves impurity.</li>
+    <li>Prune or limit depth to control overfitting.</li>
+  </ol>
+  <p><strong>ID3</strong> uses information gain and categorical features. <strong>CART</strong> uses Gini and binary splits for classification (squared error for regression). <strong>Pre-pruning</strong> stops early (max_depth, min_samples_leaf); <strong>post-pruning</strong> removes branches that do not improve validation performance.</p>
+
+  <h3>4.3 Worked PYQ — 2023 Q1(e)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 10 rows; class “No” = 4, “Yes” = 6. Split on A2: Hot (rows 1,2,3,7,10 → No 3, Yes 2) and Cool (rows 4,5,6,8,9 → No 1, Yes 4).</p>
+    <div class="formula">
+      H(parent) = −0.4 log₂0.4 − 0.6 log₂0.6 = 0.9710<br>
+      H(Hot) = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.9710<br>
+      H(Cool) = −0.2 log₂0.2 − 0.8 log₂0.8 = 0.7219<br>
+      Weighted = (5/10)(0.9710) + (5/10)(0.7219) = 0.8464<br>
+      IG(A2) = 0.9710 − 0.8464 = <strong>0.1245 bits</strong>
+    </div>
+    <div class="answer">Information gain of A2 is ≈ 0.1245 bits. Choose the feature with the largest gain at that node.</div>
+  </div>
+
+  <h3>4.4 Strengths, limits, fixes</h3>
+  <table>
+    <thead><tr><th>Strengths</th><th>Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Interpretable rules; no scaling needed; captures nonlinear boundaries and interactions; handles mixed data</td><td>Unstable; overfits; biased toward features with many levels; only axis-aligned splits; a small data change can produce a different tree</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Fixes for overfitting:</strong> limit depth, require a minimum number of samples per leaf, prune, or use an ensemble (random forest, boosting).</p>
+
+  <h3>4.5 Viva answers</h3>
+  <details class="qa star"><summary>Entropy vs Gini — which do you use?</summary><div class="ans">Both measure impurity and usually give similar trees. Entropy uses logarithms and is the basis of information gain (ID3); Gini is cheaper and is the default in CART. Neither is universally better.</div></details>
+  <details class="qa"><summary>Why do trees not need feature scaling?</summary><div class="ans">A split compares values within one feature (“x ≤ t”). Monotonic rescaling changes the threshold value but not the ordering or the partition, so the tree is unchanged.</div></details>
+  <details class="qa"><summary>How do you prevent a decision tree from overfitting?</summary><div class="ans">Pre-prune with max depth, minimum samples per leaf, or minimum impurity decrease; post-prune by removing branches that do not improve validation error; or ensemble many trees.</div></details>
+  <details class="qa"><summary>Why are trees called unstable?</summary><div class="ans">A small change in the training data can change the first split, which changes the entire subtree. Ensembling averages this variance away.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> averaging child entropies without the <code>n_k/n</code> weights. A 9-row child and a 1-row child do not contribute equally. Always weight by the fraction of samples.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write entropy, Gini and information gain. Recompute the A2 split. Then say aloud the five-step tree algorithm and two ways to prune.</p>
+  </div>
+</section>
+
+<section class="chapter" id="knn" data-title="5 · k-Nearest Neighbours" data-time="18 min">
+  <h2>5 — k-Nearest Neighbours (k-NN)</h2>
+  <p class="lead">No training, no parameters — just distances and a vote. It is the simplest classifier to explain and the easiest place to lose marks by forgetting scaling.</p>
+
+  <h3>5.1 The algorithm</h3>
+  <ol class="steps">
+    <li>Store the labelled training set.</li>
+    <li>Choose k and a distance metric.</li>
+    <li>Compute the distance from the query to every training point.</li>
+    <li>Select the k nearest points.</li>
+    <li>Majority vote for classification, or average for regression.</li>
+  </ol>
+  <div class="formula">
+    Euclidean: d(x,z) = √Σⱼ(xⱼ−zⱼ)²<br>
+    Manhattan: d(x,z) = Σⱼ|xⱼ−zⱼ|<br>
+    Cosine: 1 − (x·z)/(‖x‖‖z‖)
+  </div>
+  <p><strong>Lazy learner:</strong> it does almost no work at training time and all the work at prediction time. There is no compact parameter vector; the model <em>is</em> the data.</p>
+
+  <h3>5.2 Choosing k</h3>
+  <ul>
+    <li><strong>Small k:</strong> low bias, high variance; sensitive to noise and outliers.</li>
+    <li><strong>Large k:</strong> smoother boundary, higher bias; can wash out local structure.</li>
+    <li>Use odd k in binary classification to reduce ties. Tune k by cross-validation.</li>
+    <li><strong>Scale features first</strong> — otherwise a feature measured in thousands dominates the distance.</li>
+    <li><strong>Curse of dimensionality:</strong> in high dimensions distances concentrate, so “nearest” becomes unreliable. Reduce dimensions or learn a metric.</li>
+  </ul>
+
+  <h3>5.3 Worked PYQ — 2024 Q1(g)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 8 training rows; query (CGPA 7.6, Assessment 60, Project 7); k = 3; Euclidean distance.</p>
+    <table>
+      <thead><tr><th>Row</th><th>(CGPA, Assess, Project)</th><th>Result</th><th>Distance</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>(6.5, 50, 4)</td><td>Fail</td><td>10.498</td></tr>
+        <tr><td>6</td><td>(8.2, 72, 7)</td><td>Pass</td><td>12.015</td></tr>
+        <tr><td>4</td><td>(6.0, 45, 5)</td><td>Fail</td><td>15.217</td></tr>
+        <tr><td>2</td><td>(8.0, 80, 7)</td><td>Pass</td><td>20.004</td></tr>
+        <tr><td>3</td><td>(8.5, 81, 8)</td><td>Pass</td><td>21.043</td></tr>
+        <tr><td>7</td><td>(5.8, 38, 5)</td><td>Fail</td><td>22.164</td></tr>
+        <tr><td>1</td><td>(9.2, 85, 8)</td><td>Pass</td><td>25.071</td></tr>
+        <tr><td>8</td><td>(8.9, 91, 9)</td><td>Pass</td><td>31.092</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Three nearest:</strong> Fail (10.498), Pass (12.015), Fail (15.217) → 2 Fail, 1 Pass.</p>
+    <div class="answer">Prediction: <strong>Fail</strong>. Note that the large Assessment values dominate — the reason scaling matters.</div>
+  </div>
+
+  <h3>5.4 Viva answers</h3>
+  <details class="qa star"><summary>Why is k-NN called a lazy learner?</summary><div class="ans">It stores the training data and defers computation to prediction time. There is no explicit training phase or parameter vector, so prediction is expensive: O(m·d) per query.</div></details>
+  <details class="qa star"><summary>Why must you scale features for k-NN?</summary><div class="ans">Distance sums squared differences. A feature with a range of thousands contributes far more than a feature in [0,1], so “nearest” is effectively decided by that one feature unless every feature is on a comparable scale.</div></details>
+  <details class="qa"><summary>How does k affect bias and variance?</summary><div class="ans">Small k follows the training data closely: low bias, high variance. Large k averages over more neighbours: higher bias, lower variance. Choose k by cross-validation.</div></details>
+  <details class="qa"><summary>What distance would you use for text?</summary><div class="ans">Cosine distance, because it compares direction rather than magnitude and is robust to document length. Euclidean is common for scaled numeric features; Manhattan is less dominated by a single coordinate.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> interpreting “k = 3” as “all points within distance 3”. It means exactly the three nearest points, however far they are. Also state whether you scaled before computing distances — the neighbour set can change.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 5 minutes</h4>
+    <p>Close the page. Write the algorithm, the Euclidean and Manhattan formulas, and the effect of small vs large k. Then redo the distance table for three rows of the query above.</p>
+  </div>
+</section>
+
+<section class="chapter" id="svm" data-title="6 · Support Vector Machine" data-time="24 min">
+  <h2>6 — Support Vector Machine (SVM)</h2>
+  <p class="lead">SVM chooses the separating hyperplane with the largest margin. Only the closest points — the support vectors — determine it. The viva usually asks what they are, what C does, and how kernels work.</p>
+
+  <h3>6.1 The geometry</h3>
+  <div class="formula">
+    Hyperplane: wᵀx + b = 0<br>
+    Distance from a point to the hyperplane: |wᵀx + b| / ‖w‖<br>
+    Margin band width: 2 / ‖w‖<br>
+    Hard margin: min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1<br>
+    Soft margin: min ½‖w‖² + C Σᵢ ξᵢ, s.t. yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ, ξᵢ ≥ 0
+  </div>
+  <p><strong>Support vectors</strong> are the training points that lie on the margin (or violate it in the soft-margin case). They alone determine <code>w</code> and <code>b</code>; remove a distant point and the boundary does not change.</p>
+  <p><strong>Why maximise the margin:</strong> a wider band gives more room for unseen points and usually lower generalisation error. The solution is determined by the hardest points, not the easy ones.</p>
+
+  <h3>6.2 Hard margin vs soft margin</h3>
+  <table>
+    <thead><tr><th></th><th>Hard margin</th><th>Soft margin</th></tr></thead>
+    <tbody>
+      <tr><td>Assumption</td><td>Data are perfectly separable</td><td>Some violations are allowed</td></tr>
+      <tr><td>Constraints</td><td>All points satisfy yᵢ(wᵀxᵢ+b) ≥ 1</td><td>Slack ξᵢ permits violations</td></tr>
+      <tr><td>Risk</td><td>Overfits noise; no solution if classes overlap</td><td>Trade-off controlled by C</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Role of C:</strong></p>
+  <ul>
+    <li><strong>C large:</strong> violations are expensive → narrower margin, fewer training errors, higher variance.</li>
+    <li><strong>C small:</strong> violations are cheap → wider, smoother margin, more bias.</li>
+  </ul>
+
+  <h3>6.3 Kernels</h3>
+  <div class="formula">
+    Linear: K(x,z) = xᵀz<br>
+    Polynomial: K(x,z) = (xᵀz + c)ᵈ<br>
+    RBF: K(x,z) = exp(−γ‖x−z‖²)
+  </div>
+  <p>A kernel computes the inner product in a higher-dimensional feature space without explicitly mapping the points there — the <strong>kernel trick</strong>. This lets SVM draw nonlinear boundaries while still solving a linear problem in the mapped space. RBF’s γ controls locality: large γ = tighter, more wiggly boundary; small γ = smoother.</p>
+
+  <h3>6.4 A small margin calculation</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> a linear SVM with <code>w = (1, 1)</code>. Then <code>‖w‖ = √2</code>.</p>
+    <div class="formula">
+      Margin width = 2/‖w‖ = 2/√2 = √2 ≈ <strong>1.414</strong><br>
+      Distance from the hyperplane to either supporting line = 1/‖w‖ = 1/√2 ≈ 0.707
+    </div>
+    <div class="answer">The full band is 2/‖w‖ = √2; each support vector sits 1/‖w‖ from the central hyperplane.</div>
+    <p><strong>If asked to identify support vectors from a diagram:</strong> pick the points closest to the boundary on both sides; the margin is the gap between the two lines through them.</p>
+  </div>
+
+  <h3>6.5 Viva answers</h3>
+  <details class="qa star"><summary>What are support vectors and why do they matter?</summary><div class="ans">They are the training points closest to the separating hyperplane, lying on the margin. The hyperplane is determined only by them; other points can be removed without changing the boundary.</div></details>
+  <details class="qa star"><summary>What happens when C increases?</summary><div class="ans">The penalty for margin violations increases, so the model tolerates fewer training errors. The margin narrows, fitting the training data more closely — lower bias, higher variance.</div></details>
+  <details class="qa"><summary>What is the kernel trick?</summary><div class="ans">A kernel computes the inner product between points in a high-dimensional feature space without explicitly transforming them. SVM can then find a linear boundary in that space, which is nonlinear in the original space.</div></details>
+  <details class="qa"><summary>Why scale features before SVM?</summary><div class="ans">The margin and the distance calculations depend on the feature scales. An unscaled large-range feature dominates w, so the boundary is effectively determined by that feature.</div></details>
+  <details class="qa"><summary>Hard margin or soft margin for real data?</summary><div class="ans">Soft margin. Real data are rarely perfectly separable and contain noise/outliers; hard margin either fails or overfits. C controls how much violation is tolerated.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> saying “the margin is the distance from the hyperplane to a support vector”. That distance is <code>1/‖w‖</code>; the full margin band between the two supporting hyperplanes is <code>2/‖w‖</code>.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 7 minutes</h4>
+    <p>Close the page. Draw a hyperplane, two supporting lines, and mark the support vectors. Write the margin width, the hard-margin objective, and the effect of large vs small C. Say the kernel trick in one sentence.</p>
+  </div>
+</section>
+
+<section class="chapter" id="pca" data-title="7 · Principal Component Analysis" data-time="20 min">
+  <h2>7 — Principal Component Analysis (PCA)</h2>
+  <p class="lead">PCA is unsupervised linear dimensionality reduction: project the data onto orthogonal directions of maximum variance. The examiner will ask for the steps, why you standardise, and whether it is feature selection.</p>
+
+  <h3>7.1 The six steps</h3>
+  <ol class="steps">
+    <li><strong>Standardise</strong> each feature when units/scales differ: <code>z = (x − μ)/σ</code>.</li>
+    <li><strong>Centre</strong> the data: subtract each column mean.</li>
+    <li><strong>Compute the covariance matrix</strong> <code>Σ = (1/(m−1)) Xᶜᵀ Xᶜ</code>.</li>
+    <li><strong>Eigen-decompose</strong> Σ (or use SVD): eigenvalues λ and eigenvectors.</li>
+    <li><strong>Sort</strong> eigenvectors by decreasing eigenvalue.</li>
+    <li><strong>Select the top k</strong> eigenvectors <code>Wₖ</code> and project: <code>Z = Xᶜ Wₖ</code>.</li>
+  </ol>
+
+  <div class="formula">
+    Explained variance ratio of component i = λᵢ / Σⱼ λⱼ<br>
+    Cumulative variance for k components = Σᵢ₌₁ᵏ λᵢ / Σⱼ λⱼ<br>
+    Reconstruction: X ≈ Z Wₖᵀ
+  </div>
+
+  <h3>7.2 Interpreting the output</h3>
+  <p>The <strong>eigenvector</strong> is a direction; the <strong>eigenvalue</strong> is the variance along it. The first component captures the greatest variance, the second the greatest remaining variance subject to orthogonality, and so on.</p>
+  <p><strong>Choosing k:</strong> keep enough components for 90–95% cumulative explained variance, use the scree-plot elbow, or tune k as a hyperparameter for the downstream model.</p>
+
+  <div class="worked">
+    <p><strong>Quick numeric:</strong> eigenvalues λ = [3.2, 0.8, 0.5], total = 4.5.</p>
+    <div class="formula">
+      PC1 = 3.2/4.5 = 71.1%<br>
+      PC2 = 0.8/4.5 = 17.8% → cumulative 88.9%<br>
+      PC3 = 0.5/4.5 = 11.1% → cumulative 100%
+    </div>
+    <div class="answer">Keep 2 components for ≈88.9% of the variance; keep all 3 only if the last 11.1% matters for the task.</div>
+  </div>
+
+  <h3>7.3 What PCA is not</h3>
+  <ul>
+    <li><strong>Not feature selection.</strong> Selection keeps original columns; PCA is extraction — it creates new linear combinations.</li>
+    <li><strong>Not supervised.</strong> It maximises variance, not class separation; a low-variance direction can still be predictive.</li>
+    <li><strong>Not scale-free.</strong> Without standardisation, a feature measured in thousands dominates the first component.</li>
+    <li><strong>Not free.</strong> It loses information when k is small, is sensitive to outliers, and makes components harder to interpret.</li>
+  </ul>
+
+  <h3>7.4 Viva answers</h3>
+  <details class="qa star"><summary>Why standardise before PCA?</summary><div class="ans">PCA maximises variance. If one feature has a much larger range, its variance dominates and the first component mostly reflects that feature rather than the shared structure. Standardising puts every feature on a comparable scale.</div></details>
+  <details class="qa star"><summary>Is PCA feature selection?</summary><div class="ans">No. Feature selection keeps a subset of the original columns; PCA is feature extraction — it creates new orthogonal features that are linear combinations of the originals.</div></details>
+  <details class="qa"><summary>What does the largest eigenvalue represent?</summary><div class="ans">The variance of the data along its eigenvector. The eigenvector gives the direction of greatest variance; the eigenvalue gives the spread along that direction.</div></details>
+  <details class="qa"><summary>Can PCA hurt classification accuracy?</summary><div class="ans">Yes. It keeps high-variance directions, which need not be class-discriminative, and discards low-variance directions that might separate classes. Always validate the downstream model.</div></details>
+  <details class="qa"><summary>How many components should you keep?</summary><div class="ans">Enough for 90–95% cumulative explained variance, the elbow of the scree plot, or the k that maximises validation performance. There is no universal number.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> fitting PCA on the full dataset before splitting. That leaks test variance into the components. Fit PCA on the training fold only, then transform the test fold with the same components.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the six steps in order and the explained-variance formula. Say aloud why PCA is unsupervised and why it is not feature selection. Compute the cumulative variance for the λ example without looking.</p>
+  </div>
+</section>
+
+<section class="chapter" id="kmeans" data-title="8 · K-means Clustering" data-time="20 min">
+  <h2>8 — K-means Clustering</h2>
+  <p class="lead">Partition points into K groups around centroids by alternating assignment and update. The exam question is almost always “perform one iteration”, and the marks are in the distance table.</p>
+
+  <h3>8.1 The algorithm</h3>
+  <div class="formula">
+    Objective: J = Σₖ Σ_{xᵢ∈Cₖ} ‖xᵢ − μₖ‖²<br>
+    Assignment: assign each xᵢ to the nearest centroid<br>
+    Update: μₖ = (1/|Cₖ|) Σ_{xᵢ∈Cₖ} xᵢ
+  </div>
+  <ol class="steps">
+    <li>Choose K and initialise K centroids (randomly or with k-means++).</li>
+    <li><strong>Assignment:</strong> put each point in the cluster of its closest centroid.</li>
+    <li><strong>Update:</strong> recompute each centroid as the mean of its assigned points.</li>
+    <li>Repeat until assignments/centroids stop changing or the improvement is negligible.</li>
+  </ol>
+  <p>Each step never increases J, and there are finitely many assignments, so the algorithm converges — but only to a <strong>local</strong> minimum. Run several initialisations and keep the best J. <strong>k-means++</strong> spreads the initial centroids apart to reduce bad minima.</p>
+
+  <h3>8.2 Worked PYQ — 2024 Q1(c)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> points 1=(2,4), 2=(4,6), 3=(6,8), 4=(10,4), 5=(12,4). Initial centres are objects 2 and 5: C₁=(4,6), C₂=(12,4). Euclidean distance; one iteration.</p>
+    <table>
+      <thead><tr><th>Point</th><th>d to C₁</th><th>d to C₂</th><th>Assign</th></tr></thead>
+      <tbody>
+        <tr><td>1 (2,4)</td><td>2.828</td><td>10.000</td><td>C₁</td></tr>
+        <tr><td>2 (4,6)</td><td>0</td><td>8.246</td><td>C₁</td></tr>
+        <tr><td>3 (6,8)</td><td>2.828</td><td>7.211</td><td>C₁</td></tr>
+        <tr><td>4 (10,4)</td><td>6.325</td><td>2.000</td><td>C₂</td></tr>
+        <tr><td>5 (12,4)</td><td>8.246</td><td>0</td><td>C₂</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      C₁ = mean(1,2,3) = ((2+4+6)/3, (4+6+8)/3) = <strong>(4, 6)</strong><br>
+      C₂ = mean(4,5) = ((10+12)/2, (4+4)/2) = <strong>(11, 4)</strong>
+    </div>
+    <div class="answer">Clusters {1,2,3} and {4,5}; updated centres (4,6) and (11,4). C₁ is unchanged by coincidence.</div>
+  </div>
+
+  <h3>8.3 Choosing K and judging quality</h3>
+  <ul>
+    <li><strong>Elbow method:</strong> plot J (inertia) against K; choose the point where the decrease flattens.</li>
+    <li><strong>Silhouette:</strong> for each point <code>s = (b−a)/max(a,b)</code>, where <em>a</em> is the mean distance to its own cluster and <em>b</em> the mean distance to the nearest other cluster. Range −1 to 1; average it over points.</li>
+    <li><strong>Domain usefulness:</strong> the clusters must mean something for the application.</li>
+  </ul>
+  <p><strong>Limitations:</strong> sensitive to initialisation and outliers; assumes roughly spherical, similarly sized clusters; needs K; Euclidean distance requires comparable scales; empty clusters need reinitialisation.</p>
+
+  <h3>8.4 Viva answers</h3>
+  <details class="qa star"><summary>How do you choose K?</summary><div class="ans">Use the elbow of the inertia curve, the silhouette score, domain knowledge, or downstream performance. There is no guaranteed answer; validate that the clusters are stable and useful.</div></details>
+  <details class="qa"><summary>Why is k-means sensitive to initialisation?</summary><div class="ans">The objective is non-convex, so different initial centroids can converge to different local minima. Use k-means++ and multiple restarts, and keep the solution with the lowest inertia.</div></details>
+  <details class="qa"><summary>What is the difference between k-means and k-NN?</summary><div class="ans">k-means is unsupervised: it partitions unlabelled points into K clusters around centroids. k-NN is supervised: it predicts a label from the k nearest labelled points. The “k” means different things.</div></details>
+  <details class="qa"><summary>Can accuracy evaluate clustering?</summary><div class="ans">Not without ground-truth labels. Use internal measures such as inertia or silhouette, or external measures only when labels exist for evaluation.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> recomputing a centroid as the midpoint of the two extreme points. It is the coordinate-wise <em>mean</em> of all assigned points. Also show the distance table — method marks live there.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the objective, the assignment and update steps, and the silhouette formula. Redo the 2024 iteration on paper. Say aloud why k-means can stop at a local minimum.</p>
+  </div>
+</section>
+
+<section class="chapter" id="hier" data-title="9 · Hierarchical Clustering" data-time="20 min">
+  <h2>9 — Hierarchical Clustering</h2>
+  <p class="lead">Build a nested tree of clusters. Agglomerative clustering merges the closest pair repeatedly; the dendrogram records every merge. The exam question is a complete-linkage distance table.</p>
+
+  <h3>9.1 Agglomerative algorithm</h3>
+  <ol class="steps">
+    <li>Start with one cluster per point.</li>
+    <li>Compute all pairwise distances.</li>
+    <li>Merge the closest pair according to the chosen linkage.</li>
+    <li>Update the distances from the new cluster to every other cluster.</li>
+    <li>Repeat until one cluster remains, recording each merge height.</li>
+  </ol>
+  <p><strong>Divisive</strong> clustering works top-down: start with one cluster and recursively split. Agglomerative is the version usually examined.</p>
+
+  <h3>9.2 Linkage rules</h3>
+  <table>
+    <thead><tr><th>Linkage</th><th>Distance between clusters</th><th>Characteristic</th></tr></thead>
+    <tbody>
+      <tr><td>Single</td><td>Minimum pairwise distance</td><td>Can chain long clusters; handles non-spherical shapes</td></tr>
+      <tr><td>Complete</td><td>Maximum pairwise distance</td><td>Compact, balanced clusters; sensitive to outliers</td></tr>
+      <tr><td>Average</td><td>Mean pairwise distance</td><td>Middle ground</td></tr>
+      <tr><td>Ward</td><td>Increase in within-cluster variance</td><td>Compact, spherical groups; often the default</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.3 Worked PYQ — 2024 Q2(b)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> P1=(1,1), P2=(1.5,1.5), P3=(5,5), P4=(3,4). Euclidean distance, complete linkage.</p>
+    <div class="formula">
+      d₁₂ = 0.707 &nbsp; d₁₃ = 5.657 &nbsp; d₁₄ = 3.606<br>
+      d₂₃ = 4.950 &nbsp; d₂₄ = 2.915 &nbsp; d₃₄ = 2.236
+    </div>
+    <p><strong>Merge 1:</strong> closest pair (P1, P2) at 0.707. Complete-linkage distances from {P1,P2}: to P3 = max(5.657, 4.950) = 5.657; to P4 = max(3.606, 2.915) = 3.606.</p>
+    <p><strong>Merge 2:</strong> remaining distances are 2.236 (P3–P4), 5.657 and 3.606; closest is P3–P4 at 2.236. <strong>Final merge:</strong> the two clusters at max(5.657, 5.657, 3.606, 3.606) = 5.657.</p>
+    <div class="answer">Dendrogram: P1–P2 at 0.707; P3–P4 at 2.236; both clusters at 5.657. For two clusters: {P1, P2} and {P3, P4}.</div>
+  </div>
+
+  <h3>9.4 Cutting the dendrogram</h3>
+  <p>The vertical axis is the linkage distance. A horizontal cut at height <em>h</em> gives the clusters that exist just below that height: cut between 2.236 and 5.657 to get two clusters; cut between 0.707 and 2.236 to get three.</p>
+
+  <h3>9.5 k-means vs hierarchical</h3>
+  <table>
+    <thead><tr><th></th><th>k-means</th><th>Hierarchical</th></tr></thead>
+    <tbody>
+      <tr><td>K</td><td>Must be chosen</td><td>Chosen by cutting the dendrogram</td></tr>
+      <tr><td>Cost</td><td>Fast, iterative</td><td>O(m²) memory/time (naive)</td></tr>
+      <tr><td>Output</td><td>Flat partition + centroids</td><td>Tree + nested partitions</td></tr>
+      <tr><td>Reversibility</td><td>Assignments can change</td><td>Merges are final</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.6 Viva answers</h3>
+  <details class="qa star"><summary>What does complete linkage use?</summary><div class="ans">The maximum pairwise distance between points in the two clusters. Single uses the minimum, average uses the mean, and Ward uses the increase in within-cluster variance.</div></details>
+  <details class="qa"><summary>What does a dendrogram show?</summary><div class="ans">The sequence of merges and the distance at which each occurred. Cutting it at a chosen height produces a flat clustering.</div></details>
+  <details class="qa"><summary>Why are hierarchical merges irreversible?</summary><div class="ans">Once two clusters are merged, the algorithm never splits them again. A bad early merge propagates through the rest of the tree, so the linkage choice matters.</div></details>
+  <details class="qa"><summary>When would you prefer hierarchical over k-means?</summary><div class="ans">When you do not know K, want a full merge history, or need nested structure. k-means is better for large datasets where O(m²) is too expensive.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> using the minimum distance for complete linkage. Complete is the <em>maximum</em>; single is the minimum. Write the updated distance matrix after every merge so the examiner can follow.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the four linkage definitions. Redo the first two merges for the four points. Then draw the dendrogram and mark where you would cut for two clusters.</p>
+  </div>
+</section>
+
+<section class="chapter" id="metrics" data-title="10 · Classification Metrics" data-time="22 min">
+  <h2>10 — Classification Evaluation Metrics</h2>
+  <p class="lead">Every classifier answer ends here. Build the 2×2 table correctly and the rest is arithmetic. The examiner is checking whether you know which error matters, not just whether you can divide.</p>
+
+  <h3>10.1 The confusion matrix</h3>
+  <table>
+    <thead><tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Actual positive</strong></td><td>TP — correctly detected</td><td>FN — missed positive</td></tr>
+      <tr><td><strong>Actual negative</strong></td><td>FP — false alarm</td><td>TN — correctly rejected</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    Accuracy = (TP + TN) / N &nbsp;&nbsp; Error = (FP + FN) / N<br>
+    Precision = TP / (TP + FP) &nbsp;&nbsp; Recall = TPR = TP / (TP + FN)<br>
+    Specificity = TNR = TN / (TN + FP) &nbsp;&nbsp; FPR = FP / (FP + TN)<br>
+    F1 = 2PR / (P + R) &nbsp;&nbsp; Jaccard = TP / (TP + FP + FN)
+  </div>
+
+  <h3>10.2 Worked PYQ — 2024 Q1(a)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 6000 patients; 5000 actually negative, 1000 actually positive. Of the positive patients, 700 test positive; of the negative patients, 200 test positive.</p>
+    <table>
+      <thead><tr><th></th><th>Predicted +</th><th>Predicted −</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Actual +</td><td><strong>TP = 700</strong></td><td>FN = 300</td><td>1000</td></tr>
+        <tr><td>Actual −</td><td>FP = 200</td><td><strong>TN = 4800</strong></td><td>5000</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      TPR / Sensitivity = 700/1000 = 0.70<br>
+      FPR = 200/5000 = 0.04<br>
+      Specificity = 4800/5000 = 0.96<br>
+      Accuracy = 5500/6000 = 0.9167<br>
+      Precision = 700/900 = 0.7778<br>
+      F1 = 2(0.70)(0.7778)/(1.4778) = 0.7368
+    </div>
+    <div class="answer">TP=700, TN=4800, FP=200, FN=300; TPR=0.70, FPR=0.04, specificity=0.96, accuracy=91.67%.</div>
+  </div>
+
+  <h3>10.3 Which metric when</h3>
+  <table>
+    <thead><tr><th>Situation</th><th>Metric to prioritise</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Medical screening</td><td>Recall / sensitivity</td><td>Missing a sick patient is worse than a false alarm</td></tr>
+      <tr><td>Spam filter</td><td>Precision</td><td>Flagging a real email as spam is costly</td></tr>
+      <tr><td>Balanced importance</td><td>F1</td><td>Harmonic mean of precision and recall</td></tr>
+      <tr><td>Ranking across thresholds</td><td>ROC-AUC</td><td>Threshold-independent; 0.5 ≈ random, 1 = perfect</td></tr>
+      <tr><td>Imbalanced classes</td><td>Recall, precision, F1, AUC</td><td>Accuracy is dominated by the majority class</td></tr>
+    </tbody>
+  </table>
+  <p><strong>ROC curve:</strong> plots TPR against FPR as the threshold moves. <strong>AUC</strong> is the area under it; it summarises ranking quality but does not choose an operating point.</p>
+
+  <h3>10.4 Viva answers</h3>
+  <details class="qa star"><summary>Precision vs recall?</summary><div class="ans">Precision asks: of the points predicted positive, how many are actually positive? Recall asks: of the actual positives, how many did we find? Precision penalises false alarms; recall penalises misses.</div></details>
+  <details class="qa star"><summary>Why is accuracy misleading on imbalanced data?</summary><div class="ans">With 99% negatives, always predicting negative gives 99% accuracy and zero recall. The majority class dominates the numerator, so accuracy hides the failure to detect the minority class.</div></details>
+  <details class="qa"><summary>What is AUC?</summary><div class="ans">The area under the ROC curve. It is the probability that a randomly chosen positive is ranked above a randomly chosen negative. 0.5 is random, 1.0 is perfect; it is threshold-independent.</div></details>
+  <details class="qa"><summary>What is the F1 score?</summary><div class="ans">The harmonic mean of precision and recall: 2PR/(P+R). It is high only when both are high, so it is useful when false positives and false negatives both matter.</div></details>
+  <details class="qa"><summary>What is Jaccard index?</summary><div class="ans">Intersection over union for the positive class: TP/(TP+FP+FN). It penalises both false positives and false negatives and is common for segmentation and set overlap.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> placing the counts in the wrong cells. “Actual positive, predicted negative” is FN, never TN. Write the matrix first, then substitute; do not compute from prose directly.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 7 minutes</h4>
+    <p>Close the page. Draw the 2×2 matrix and write all seven formulas. Redo the 2024 problem. Then answer aloud: for a cancer screening test, which metric do you maximise, and why?</p>
+  </div>
+</section>
+
+<section class="chapter" id="final" data-title="Final Recall — 10 Topics on One Page" data-time="8 min">
+  <h2>Final Recall — All 10 Topics on One Page</h2>
+  <p class="lead">If you remember one page from this sprint, remember this table. Cover the right side and reconstruct it aloud.</p>
+
+  <table>
+    <thead><tr><th>Topic</th><th>Core idea / assumption</th><th>Key formula</th><th>Strength</th><th>Failure mode</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Simple linear regression</strong></td><td>Straight line; errors independent, constant variance</td><td>θ₁ = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²; R² = 1−RSS/TSS</td><td>Interpretable, closed form</td><td>Outliers, nonlinearity, extrapolation</td></tr>
+      <tr><td><strong>Logistic regression</strong></td><td>Linear log-odds; sigmoid output</td><td>σ(z)=1/(1+e⁻ᶻ); BCE</td><td>Calibrated probability, convex</td><td>Only linear boundaries; needs scaling/regularisation</td></tr>
+      <tr><td><strong>Naïve Bayes</strong></td><td>Features independent given the class</td><td>P(C|X) ∝ P(C)ΠP(xⱼ|C)</td><td>Fast, small data, text</td><td>Correlated features; zero counts</td></tr>
+      <tr><td><strong>Decision tree</strong></td><td>Recursive impurity-reducing splits</td><td>H = −Σp log₂p; IG = H(parent)−weighted H(child)</td><td>Interpretable, no scaling</td><td>Unstable, overfits</td></tr>
+      <tr><td><strong>k-NN</strong></td><td>Similar points have similar labels</td><td>Euclidean √Σ(x−z)²</td><td>No training, nonparametric</td><td>Slow prediction, scaling, curse of dimensionality</td></tr>
+      <tr><td><strong>SVM</strong></td><td>Maximum-margin hyperplane</td><td>Margin = 2/‖w‖; soft: ½‖w‖² + CΣξ</td><td>Strong margin, kernels</td><td>Scaling, C/γ tuning, large data</td></tr>
+      <tr><td><strong>PCA</strong></td><td>Project onto orthogonal max-variance directions</td><td>Σ=(1/(m−1))XᶜᵀXᶜ; ratio λᵢ/Σλ</td><td>Compression, decorrelation</td><td>Unsupervised, scale-sensitive, loses interpretability</td></tr>
+      <tr><td><strong>K-means</strong></td><td>Spherical clusters around centroids</td><td>J = ΣΣ‖x−μₖ‖²; μₖ = mean(Cₖ)</td><td>Fast, simple</td><td>K, init, outliers, non-spherical shapes</td></tr>
+      <tr><td><strong>Hierarchical</strong></td><td>Nested merges by linkage distance</td><td>Single=min, complete=max, average=mean, Ward=Δvariance</td><td>No K, dendrogram</td><td>O(m²), irreversible merges</td></tr>
+      <tr><td><strong>Metrics</strong></td><td>Confusion matrix drives everything</td><td>P=TP/(TP+FP); R=TP/(TP+FN); F1=2PR/(P+R)</td><td>Shows error types</td><td>Accuracy on imbalance; wrong cell placement</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ten rapid-fire answers</h3>
+  <details class="qa star"><summary>1. Why not linear regression for classification?</summary><div class="ans">Output is unbounded and cannot be read as a probability; squared error is the wrong loss for class decisions. Logistic regression uses a sigmoid and cross-entropy.</div></details>
+  <details class="qa star"><summary>2. Why is Naïve Bayes “naïve”?</summary><div class="ans">It assumes conditional independence of features given the class. The assumption is usually false, but the class ranking often survives.</div></details>
+  <details class="qa star"><summary>3. Entropy vs Gini?</summary><div class="ans">Both measure node impurity. Entropy uses logs and underpins information gain; Gini is cheaper and is the CART default. They usually produce similar trees.</div></details>
+  <details class="qa"><summary>4. k-NN vs k-means?</summary><div class="ans">k-NN is supervised label prediction from neighbours; k-means is unsupervised partitioning into K centroid clusters.</div></details>
+  <details class="qa"><summary>5. What are support vectors?</summary><div class="ans">The closest training points to the SVM boundary; they alone determine the maximum-margin hyperplane.</div></details>
+  <details class="qa"><summary>6. What does large C do in SVM?</summary><div class="ans">Penalises margin violations more, so the margin narrows and training errors are tolerated less: lower bias, higher variance.</div></details>
+  <details class="qa"><summary>7. Is PCA feature selection?</summary><div class="ans">No — extraction. It creates new orthogonal linear combinations; selection keeps a subset of original columns.</div></details>
+  <details class="qa"><summary>8. Why is k-means sensitive to initialisation?</summary><div class="ans">The objective is non-convex; different initial centroids can converge to different local minima. Use k-means++ and restarts.</div></details>
+  <details class="qa"><summary>9. Complete vs single linkage?</summary><div class="ans">Complete uses the maximum cross-cluster distance (compact clusters); single uses the minimum (can chain).</div></details>
+  <details class="qa"><summary>10. Precision vs recall?</summary><div class="ans">Precision = of predicted positives, how many are correct. Recall = of actual positives, how many were found. Choose by the cost of false alarms vs misses.</div></details>
+
+  <div class="callout exam">
+    <h4>The three sentences to walk in with</h4>
+    <p>1. “I fit preprocessing only on the training fold, tune with cross-validation, and report once on the untouched test set.”</p>
+    <p>2. “Definition → formula or steps → one advantage and one limitation.”</p>
+    <p>3. “The metric depends on the cost of errors: recall for missed positives, precision for false alarms, F1 when both matter.”</p>
+  </div>
+
+  <div class="formula">
+    Learn → preprocess without leakage → optimise a loss → validate → test once → explain the metric.<br><br>
+    Regression: line, residuals, R². Classification: probability, split, distance, margin. Unsupervised: variance, centroid, linkage. Evaluation: TP/TN/FP/FN, then choose the metric by error cost.
+  </div>
+
+  <div class="handnote">
+    <h4>✍ Final hand-note task — 8 minutes</h4>
+    <p>Close the page. Reconstruct the 10-row table from memory: topic → core idea → one formula → one strength → one failure. Then answer the ten rapid-fire questions aloud. Mark and redo only the ones you fumble.</p>
+    <p>Stop studying at the end of this block. Pack, hydrate, and sleep 20–30 minutes if the exam is later.</p>
+  </div>
+</section></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     SMALL HELPERS
+     ============================================================ */
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var clamp = function (n, min, max) { return Math.min(max, Math.max(min, n)); };
+
+  var store = {
+    get: function (key, fallback) {
+      try {
+        var raw = localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
+      } catch (err) { return fallback; }
+    },
+    set: function (key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (err) {}
+    },
+    del: function (key) {
+      try { localStorage.removeItem(key); } catch (err) {}
+    }
+  };
+
+  /* ============================================================
+     SESSION + BLOCK CONSTANTS
+     ============================================================ */
+  var SESSION_SECONDS = 4 * 60 * 60;
+  var BLOCKS = [
+    { start: 0,   end: 10,  title: 'Setup + baseline dump',              type: 'setup' },
+    { start: 10,  end: 30,  title: '1 — Simple Linear Regression',       type: 'study' },
+    { start: 30,  end: 50,  title: '2 — Logistic Regression',            type: 'study' },
+    { start: 50,  end: 54,  title: 'Break',                              type: 'break' },
+    { start: 54,  end: 74,  title: '3 — Naïve Bayes',                    type: 'study' },
+    { start: 74,  end: 94,  title: '4 — Decision Tree',                  type: 'study' },
+    { start: 94,  end: 98,  title: 'Break',                              type: 'break' },
+    { start: 98,  end: 116, title: '5 — k-Nearest Neighbours',          type: 'study' },
+    { start: 116, end: 140, title: '6 — Support Vector Machine',         type: 'study' },
+    { start: 140, end: 146, title: 'Break',                              type: 'break' },
+    { start: 146, end: 166, title: '7 — Principal Component Analysis',   type: 'study' },
+    { start: 166, end: 186, title: '8 — K-means Clustering',             type: 'study' },
+    { start: 186, end: 190, title: 'Break',                              type: 'break' },
+    { start: 190, end: 210, title: '9 — Hierarchical Clustering',        type: 'study' },
+    { start: 210, end: 232, title: '10 — Classification Metrics',        type: 'study' },
+    { start: 232, end: 240, title: 'Final recall + cheat sheet',         type: 'study' }
+  ].map(function (b) {
+    return {
+      start: b.start,
+      end: b.end,
+      title: b.title,
+      type: b.type,
+      minutes: b.end - b.start,
+      seconds: (b.end - b.start) * 60
+    };
+  });
+
+  var session = { remaining: SESSION_SECONDS, running: false, target: 0 };
+  var block = { idx: 0, remaining: BLOCKS[0].seconds, running: false, end: 0 };
+  var blockPinned = false;
+  var autoAdvance = store.get('mlv_auto', true) !== false;
+  var chapters = [];
+  var doneSet = new Set();
+  var segEls = [];
+  var nowDot = null;
+  var spyTargets = [];
+  var savedDetails = [];
+  var toastTimer = 0;
+  var audioCtx = null;
+  var lastSpyFrame = false;
+
+  /* ============================================================
+     FORMATTING
+     ============================================================ */
+  function fmtHMS(seconds) {
+    var total = Math.max(0, Math.ceil(seconds));
+    return pad(Math.floor(total / 3600)) + ':' + pad(Math.floor((total % 3600) / 60)) + ':' + pad(total % 60);
+  }
+  function fmtMMSS(seconds) {
+    var total = Math.max(0, Math.ceil(seconds));
+    return pad(Math.floor(total / 60)) + ':' + pad(total % 60);
+  }
+  function blockAt(elapsedSec) {
+    for (var i = BLOCKS.length - 1; i >= 0; i--) {
+      if (elapsedSec >= BLOCKS[i].start * 60) return i;
+    }
+    return 0;
+  }
+  function elapsedNow() {
+    return clamp(SESSION_SECONDS - session.remaining, 0, SESSION_SECONDS);
+  }
+  function chapterTitle(sec, index) {
+    var custom = (sec.getAttribute('data-title') || '').trim();
+    if (custom) return custom;
+    var heading = sec.querySelector('h2, h1');
+    return heading ? heading.textContent.trim() : 'Chapter ' + (index + 1);
+  }
+
+  /* ============================================================
+     AUDIO + TOAST
+     ============================================================ */
+  function ensureAudio() {
+    try {
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (err) {}
+  }
+
+  function beep() {
+    ensureAudio();
+    if (!audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime;
+      [660, 880].forEach(function (freq, i) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        var start = t0 + i * 0.17;
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.17);
+      });
+    } catch (err) {}
+  }
+
+  function toast(message) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3600);
+  }
+
+  /* ============================================================
+     SESSION TIMER
+     ============================================================ */
+  function persistSession() {
+    store.set('mlv_session', {
+      running: session.running,
+      target: session.running ? session.target : Date.now() + session.remaining * 1000,
+      remaining: session.remaining
+    });
+  }
+
+  function loadSession() {
+    var saved = store.get('mlv_session', null);
+    if (!saved || typeof saved !== 'object') return;
+
+    if (saved.running && Number.isFinite(Number(saved.target)) && Number(saved.target) > 0) {
+      session.running = true;
+      session.target = Number(saved.target);
+      session.remaining = Math.max(0, (session.target - Date.now()) / 1000);
+      if (session.remaining <= 0) {
+        session.running = false;
+        session.remaining = 0;
+        session.target = 0;
+        persistSession();
+      }
+      return;
+    }
+
+    if (Number.isFinite(Number(saved.remaining))) {
+      session.running = false;
+      session.remaining = clamp(Number(saved.remaining), 0, SESSION_SECONDS);
+    }
+  }
+
+  function renderSession() {
+    var time = $('#sessTime');
+    var box = $('#sessionBox');
+    var toggle = $('#sessToggle');
+    if (time) time.textContent = fmtHMS(session.remaining);
+    if (box) box.classList.toggle('running', session.running);
+    if (toggle) {
+      toggle.textContent = session.running ? 'Pause' : 'Start';
+      toggle.setAttribute('aria-pressed', String(session.running));
+      toggle.classList.toggle('primary', !session.running);
+    }
+  }
+
+  function toggleSession() {
+    ensureAudio();
+    if (session.running) {
+      session.remaining = Math.max(0, (session.target - Date.now()) / 1000);
+      session.running = false;
+      session.target = 0;
+    } else {
+      if (session.remaining <= 0.5) session.remaining = SESSION_SECONDS;
+      session.target = Date.now() + session.remaining * 1000;
+      session.running = true;
+      blockPinned = false;
+      if (!block.running) syncCardToWall();
+    }
+    persistSession();
+    renderSession();
+    paintSchedule();
+  }
+
+  function resetSession() {
+    session.running = false;
+    session.remaining = SESSION_SECONDS;
+    session.target = 0;
+    block.idx = 0;
+    block.remaining = BLOCKS[0].seconds;
+    block.running = false;
+    block.end = 0;
+    blockPinned = false;
+    persistSession();
+    renderSession();
+    renderBlock();
+    toast('Session reset — 4 hours on the clock');
+  }
+
+  function syncCardToWall() {
+    var elapsed = elapsedNow();
+    var i = blockAt(elapsed);
+    block.idx = i;
+    block.remaining = clamp(BLOCKS[i].end * 60 - elapsed, 0, BLOCKS[i].seconds);
+    if (block.running) block.end = Date.now() + block.remaining * 1000;
+    renderBlock();
+  }
+
+  /* ============================================================
+     BLOCK TIMER
+     ============================================================ */
+  function renderBlock() {
+    var b = BLOCKS[block.idx];
+    var phase = $('#phaseLabel');
+    var title = $('#blockTitle');
+    var clock = $('#blockClock');
+    var count = $('#blockCount');
+    var fill = $('#blockFill');
+    var card = $('#blockCard');
+    var toggle = $('#blockToggle');
+    var prev = $('#blockPrev');
+    var next = $('#blockNext');
+
+    if (phase) {
+      phase.textContent = b.type.toUpperCase();
+      phase.className = 'phase ' + b.type;
+    }
+    if (title) title.textContent = b.title;
+    if (clock) clock.textContent = fmtMMSS(block.remaining);
+    if (count) count.textContent = 'Block ' + (block.idx + 1) + ' of ' + BLOCKS.length;
+    if (fill) fill.style.width = clamp((1 - block.remaining / b.seconds) * 100, 0, 100) + '%';
+    if (card) card.setAttribute('data-type', b.type);
+    if (toggle) toggle.textContent = block.running ? 'Pause' : (block.remaining < b.seconds - 1 ? 'Resume' : 'Start');
+    if (prev) prev.disabled = block.idx === 0;
+    if (next) next.disabled = block.idx === BLOCKS.length - 1;
+
+    paintSchedule();
+  }
+
+  function jumpToBlock(index, keepRunning) {
+    if (!Number.isInteger(index) || index < 0 || index >= BLOCKS.length) return;
+    var wasRunning = keepRunning === undefined ? block.running : keepRunning;
+    blockPinned = true;
+    block.idx = index;
+    block.remaining = BLOCKS[index].seconds;
+    block.running = wasRunning;
+    block.end = wasRunning ? Date.now() + block.remaining * 1000 : 0;
+    renderBlock();
+  }
+
+  function nextBlock() {
+    if (block.idx >= BLOCKS.length - 1) {
+      toast('Last block — finish strong');
+      return;
+    }
+    jumpToBlock(block.idx + 1, block.running);
+  }
+
+  function prevBlock() {
+    if (block.idx <= 0) {
+      toast('First block');
+      return;
+    }
+    jumpToBlock(block.idx - 1, block.running);
+  }
+
+  function toggleBlockTimer() {
+    ensureAudio();
+    blockPinned = true;
+    if (block.running) {
+      block.remaining = Math.max(0, (block.end - Date.now()) / 1000);
+      block.running = false;
+      block.end = 0;
+    } else {
+      if (block.remaining <= 0.5) block.remaining = BLOCKS[block.idx].seconds;
+      block.running = true;
+      block.end = Date.now() + block.remaining * 1000;
+    }
+    renderBlock();
+  }
+
+  function resetBlockTimer() {
+    blockPinned = true;
+    block.remaining = BLOCKS[block.idx].seconds;
+    block.running = false;
+    block.end = 0;
+    renderBlock();
+    toast('Block reset');
+  }
+
+  function endBlock() {
+    block.remaining = 0;
+    block.running = false;
+    block.end = 0;
+    beep();
+
+    var next = BLOCKS[block.idx + 1];
+    if (!next) {
+      toast('Route complete — all 16 blocks done');
+    } else if (next.type === 'break') {
+      toast('Break time');
+    } else {
+      toast('Next: ' + next.title);
+    }
+
+    if (autoAdvance && next) {
+      block.idx += 1;
+      block.remaining = BLOCKS[block.idx].seconds;
+      block.running = true;
+      block.end = Date.now() + block.remaining * 1000;
+    }
+    renderBlock();
+  }
+
+  function renderAuto() {
+    var el = $('#autoToggle');
+    if (el) el.setAttribute('aria-checked', String(autoAdvance));
+  }
+
+  function toggleAuto() {
+    autoAdvance = !autoAdvance;
+    store.set('mlv_auto', autoAdvance);
+    renderAuto();
+    toast('Auto-advance ' + (autoAdvance ? 'on' : 'off'));
+  }
+
+  /* ============================================================
+     SCHEDULE STRIP
+     ============================================================ */
+  function buildSchedule() {
+    var strip = $('#scheduleStrip');
+    if (!strip) return;
+    strip.textContent = '';
+    segEls = [];
+
+    BLOCKS.forEach(function (b, i) {
+      var seg = document.createElement('button');
+      seg.type = 'button';
+      seg.className = 'seg ' + b.type;
+      seg.style.flexGrow = String(b.minutes);
+      seg.title = b.title + ' · ' + b.minutes + ' min (' + b.start + '–' + b.end + ')';
+      seg.setAttribute('aria-label', 'Jump to block ' + (i + 1) + ': ' + b.title + ', ' + b.minutes + ' minutes');
+      seg.addEventListener('click', function () { jumpToBlock(i, block.running); });
+      strip.appendChild(seg);
+      segEls.push(seg);
+    });
+
+    nowDot = document.createElement('span');
+    nowDot.className = 'now-dot';
+    nowDot.setAttribute('aria-hidden', 'true');
+    strip.appendChild(nowDot);
+  }
+
+  function paintSchedule() {
+    var elapsed = elapsedNow();
+    var nowIndex = blockAt(elapsed);
+
+    segEls.forEach(function (seg, i) {
+      seg.classList.toggle('active', i === block.idx);
+      seg.classList.toggle('now', i === nowIndex);
+      if (i === block.idx) seg.setAttribute('aria-current', 'true');
+      else seg.removeAttribute('aria-current');
+    });
+
+    if (nowDot) {
+      nowDot.style.left = clamp((elapsed / SESSION_SECONDS) * 100, 0.25, 99.75) + '%';
+    }
+
+    var label = $('#schedNow');
+    if (label) label.textContent = 'Now ' + fmtHMS(elapsed) + ' · ' + BLOCKS[nowIndex].title;
+  }
+
+  /* ============================================================
+     CHAPTER PROGRESS
+     ============================================================ */
+  function buildChecklist() {
+    var list = $('#chapterList');
+    if (!list) return;
+    list.textContent = '';
+
+    if (!chapters.length) {
+      var empty = document.createElement('li');
+      empty.className = 'chapters-empty';
+      empty.textContent = 'Chapters load with the study notes.';
+      list.appendChild(empty);
+      return;
+    }
+
+    chapters.forEach(function (sec, i) {
+      var li = document.createElement('li');
+      li.className = 'chap-row';
+      var label = document.createElement('label');
+      label.className = 'chap-label';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.dataset.chapter = sec.id;
+      cb.checked = doneSet.has(sec.id);
+      var text = document.createElement('span');
+      text.textContent = chapterTitle(sec, i);
+      label.appendChild(cb);
+      label.appendChild(text);
+      li.appendChild(label);
+      list.appendChild(li);
+    });
+  }
+
+  function syncDoneButton(sec) {
+    var btn = sec.querySelector('.done-btn');
+    if (!btn) return;
+    var isDone = sec.getAttribute('data-done') === 'true';
+    btn.textContent = isDone ? '✓ Done' : '✓ Mark done';
+    btn.setAttribute('aria-pressed', String(isDone));
+  }
+
+  function setDone(sec, isDone) {
+    if (!sec || !sec.id) return;
+    if (isDone) sec.setAttribute('data-done', 'true');
+    else sec.removeAttribute('data-done');
+
+    if (isDone) doneSet.add(sec.id);
+    else doneSet.delete(sec.id);
+    store.set('mlv_done', Array.from(doneSet));
+
+    $$('#chapterList input[type="checkbox"]').forEach(function (cb) {
+      if (cb.dataset.chapter === sec.id) cb.checked = isDone;
+    });
+    syncDoneButton(sec);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    var fill = $('#progressFill');
+    var label = $('#progressCount');
+    var bar = $('#progressBar');
+    var total = chapters.length || 13;
+    var done = chapters.filter(function (sec) { return sec.getAttribute('data-done') === 'true'; }).length;
+
+    if (fill) fill.style.width = (total ? (done / total) * 100 : 0) + '%';
+    if (label) label.textContent = done + '/' + total + ' done';
+    if (bar) {
+      bar.setAttribute('aria-valuemax', String(total));
+      bar.setAttribute('aria-valuenow', String(done));
+      bar.setAttribute('aria-valuetext', done + ' of ' + total + ' chapters done');
+    }
+  }
+
+  function scanChapters() {
+    chapters = $$('#content section.chapter');
+    spyTargets = $$('#content section[id]');
+
+    chapters.forEach(function (sec, i) {
+      if (!sec.id) sec.id = 'chapter-' + (i + 1);
+      if (i === 0) sec.classList.add('chapter-first');
+      if (doneSet.has(sec.id)) sec.setAttribute('data-done', 'true');
+      else sec.removeAttribute('data-done');
+
+      var btn = sec.querySelector('.done-btn');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'done-btn';
+        sec.appendChild(btn);
+      }
+      syncDoneButton(sec);
+    });
+
+    buildChecklist();
+    updateProgress();
+  }
+
+  function resetProgress() {
+    if (!confirm('Reset all chapter progress? This cannot be undone.')) return;
+    doneSet.clear();
+    store.del('mlv_done');
+    chapters.forEach(function (sec) {
+      sec.removeAttribute('data-done');
+      syncDoneButton(sec);
+    });
+    $$('#chapterList input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+    updateProgress();
+    toast('Chapter progress reset');
+  }
+
+  /* ============================================================
+     PRINT / PDF
+     ============================================================ */
+  function buildTOC() {
+    var toc = $('#printToc');
+    if (!toc) return;
+    toc.textContent = '';
+
+    $$('#content section.chapter').forEach(function (sec, i) {
+      if (!sec.id) sec.id = 'chapter-' + (i + 1);
+      var li = document.createElement('li');
+      var num = document.createElement('span');
+      num.className = 'toc-num';
+      num.textContent = pad(i + 1);
+      var title = document.createElement('span');
+      title.className = 'toc-title';
+      title.textContent = chapterTitle(sec, i);
+      var id = document.createElement('span');
+      id.className = 'toc-id';
+      id.textContent = '#' + sec.id;
+      li.appendChild(num);
+      li.appendChild(title);
+      li.appendChild(id);
+      toc.appendChild(li);
+    });
+  }
+
+  function setPrintDate() {
+    var el = $('#printDate');
+    if (!el) return;
+    var d = new Date();
+    var text = '';
+    try {
+      text = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (err) {
+      text = d.toDateString();
+    }
+    el.textContent = 'Prepared ' + text;
+  }
+
+  function beforePrint() {
+    savedDetails = $$('details').map(function (d) { return d.open; });
+    $$('details').forEach(function (d) { d.open = true; });
+    document.body.classList.add('printing');
+    buildTOC();
+    setPrintDate();
+  }
+
+  function afterPrint() {
+    $$('details').forEach(function (d, i) {
+      if (typeof savedDetails[i] === 'boolean') d.open = savedDetails[i];
+    });
+    document.body.classList.remove('printing');
+  }
+
+  function applyPdfMode() {
+    var params = new URLSearchParams(window.location.search || '');
+    if (params.get('pdf') !== '1') return;
+    document.body.classList.add('pdf-mode');
+    $$('details').forEach(function (d) { d.open = true; });
+    buildTOC();
+    setPrintDate();
+  }
+
+  /* ============================================================
+     THEME + NAVIGATION
+     ============================================================ */
+  function setTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var label = $('#themeLabel');
+    var btn = $('#themeToggle');
+    if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    if (btn) btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    if (persist) store.set('mlv_theme', theme);
+  }
+
+  function initTheme() {
+    var saved = store.get('mlv_theme', null);
+    var theme = saved === 'dark' ? 'dark' : 'light';
+    if (!saved) {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+      } catch (err) {}
+    }
+    setTheme(theme, false);
+  }
+
+  function openNav() {
+    document.body.classList.add('nav-open');
+    var btn = $('#hamburger');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+  }
+  function closeNav() {
+    document.body.classList.remove('nav-open');
+    var btn = $('#hamburger');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function spy() {
+    if (!spyTargets.length) return;
+    var y = window.scrollY + 120;
+    var current = spyTargets[0].id;
+    spyTargets.forEach(function (sec) {
+      if (sec.getBoundingClientRect().top + window.scrollY <= y) current = sec.id;
+    });
+    $$('#sidebar .nav a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  }
+
+  function queueSpy() {
+    if (lastSpyFrame) return;
+    lastSpyFrame = true;
+    requestAnimationFrame(function () {
+      lastSpyFrame = false;
+      spy();
+    });
+  }
+
+  /* ============================================================
+     KEYBOARD
+     ============================================================ */
+  function onKeydown(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+    if (t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return;
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggleBlockTimer();
+    } else if (e.key === 'n' || e.key === 'N') {
+      e.preventDefault();
+      nextBlock();
+    } else if (e.key === 'p' || e.key === 'P' || e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      resetBlockTimer();
+    } else if (e.key === 'Escape') {
+      closeNav();
+    }
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  function init() {
+    initTheme();
+
+    var rawDone = store.get('mlv_done', []);
+    if (Array.isArray(rawDone)) {
+      rawDone.forEach(function (id) { if (typeof id === 'string') doneSet.add(id); });
+    }
+
+    scanChapters();
+    buildSchedule();
+    loadSession();
+
+    var elapsed = elapsedNow();
+    block.idx = blockAt(elapsed);
+    block.remaining = clamp(BLOCKS[block.idx].end * 60 - elapsed, 0, BLOCKS[block.idx].seconds);
+
+    renderSession();
+    renderAuto();
+    renderBlock();
+    setPrintDate();
+    buildTOC();
+    applyPdfMode();
+
+    /* controls */
+    var on = function (sel, evt, fn) {
+      var el = $(sel);
+      if (el) el.addEventListener(evt, fn);
+    };
+
+    on('#sessToggle', 'click', toggleSession);
+    on('#sessReset', 'click', resetSession);
+    on('#blockToggle', 'click', toggleBlockTimer);
+    on('#blockPrev', 'click', prevBlock);
+    on('#blockNext', 'click', nextBlock);
+    on('#autoToggle', 'click', toggleAuto);
+    on('#resetProgress', 'click', resetProgress);
+    on('#themeToggle', 'click', function () {
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+    on('#printBtn', 'click', function () { window.print(); });
+    on('#focusToggle', 'click', function () {
+      var active = document.body.classList.toggle('focus-mode');
+      var btn = $('#focusToggle');
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(active));
+        btn.textContent = active ? 'Exit focus' : 'Focus';
+      }
+    });
+    on('#hamburger', 'click', openNav);
+    on('#overlay', 'click', closeNav);
+    on('#sidebarClose', 'click', closeNav);
+
+    $$('#sidebar .nav a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+
+    var content = $('#content');
+    if (content) {
+      content.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.done-btn') : null;
+        if (!btn) return;
+        var sec = btn.closest('section.chapter');
+        if (!sec) return;
+        setDone(sec, sec.getAttribute('data-done') !== 'true');
+      });
+    }
+
+    var chapterList = $('#chapterList');
+    if (chapterList) {
+      chapterList.addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb || cb.type !== 'checkbox') return;
+        var sec = document.getElementById(cb.dataset.chapter);
+        if (sec) setDone(sec, cb.checked);
+      });
+    }
+
+    document.addEventListener('keydown', onKeydown);
+    window.addEventListener('scroll', queueSpy, { passive: true });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeNav();
+      queueSpy();
+    });
+    window.addEventListener('beforeprint', beforePrint);
+    window.addEventListener('afterprint', afterPrint);
+    document.addEventListener('pointerdown', ensureAudio, { passive: true });
+    document.addEventListener('keydown', ensureAudio, { passive: true });
+
+    spy();
+
+    /* clocks */
+    setInterval(function () {
+      if (session.running) {
+        var rem = Math.max(0, (session.target - Date.now()) / 1000);
+        session.remaining = rem;
+        if (rem <= 0) {
+          session.running = false;
+          session.target = 0;
+          persistSession();
+          renderSession();
+          paintSchedule();
+          toast('4-hour session complete');
+        } else {
+          renderSession();
+          paintSchedule();
+          /* Wall-clock mode: the card follows the session unless the
+             student has pinned a block by starting or navigating it. */
+          if (!block.running && !blockPinned) {
+            var wallElapsed = elapsedNow();
+            var wallIndex = blockAt(wallElapsed);
+            var wallRemaining = clamp(BLOCKS[wallIndex].end * 60 - wallElapsed, 0, BLOCKS[wallIndex].seconds);
+            if (wallIndex !== block.idx || Math.ceil(wallRemaining) !== Math.ceil(block.remaining)) {
+              block.idx = wallIndex;
+              block.remaining = wallRemaining;
+              renderBlock();
+            }
+          }
+        }
+      }
+
+      if (block.running) {
+        var left = Math.max(0, (block.end - Date.now()) / 1000);
+        block.remaining = left;
+        if (left <= 0) endBlock();
+        else renderBlock();
+      }
+    }, 250);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

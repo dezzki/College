@@ -1,0 +1,236 @@
+<section class="chapter" id="numericals" data-title="Worked Numericals (PYQ)" data-time="20 min">
+  <h2>Worked Numericals — The Patterns That Repeat</h2>
+  <p class="lead">These are reconstructed from the DU papers 2019–2024. Do each one on paper first, then check. The goal is not to memorise the numbers; it is to make the <em>procedure</em> automatic under pressure.</p>
+
+  <div class="callout tip">
+    <h4>Universal numerical method</h4>
+    <p>1. Write the formula. 2. Build a table with one row per instance. 3. Substitute. 4. Compute. 5. Interpret the result in one sentence. Examiners give method marks even when arithmetic slips — but only if the formula and table are visible.</p>
+  </div>
+
+  <!-- 1 -->
+  <div class="worked">
+    <h3>#1 Confusion matrix from a word problem <span class="tag">2024 Q1(a)</span></h3>
+    <p><strong>Given:</strong> 6000 patients tested; 5000 are actually COVID-negative and 1000 actually positive. Of the positive patients, 700 test positive; of the negative patients, 200 test positive.</p>
+    <p><strong>Build the matrix.</strong> Actual positive total = 1000, of which 700 predicted positive → TP = 700, FN = 300. Actual negative total = 5000, of which 200 predicted positive → FP = 200, TN = 4800.</p>
+    <table>
+      <thead><tr><th></th><th>Predicted +</th><th>Predicted −</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Actual +</td><td><strong>TP = 700</strong></td><td>FN = 300</td><td>1000</td></tr>
+        <tr><td>Actual −</td><td>FP = 200</td><td><strong>TN = 4800</strong></td><td>5000</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      TPR / Sensitivity = TP/(TP+FN) = 700/1000 = <strong>0.70</strong><br>
+      FPR = FP/(FP+TN) = 200/5000 = <strong>0.04</strong><br>
+      Specificity = TN/(TN+FP) = 4800/5000 = <strong>0.96</strong><br>
+      Accuracy = (TP+TN)/N = 5500/6000 = <strong>0.9167</strong> (91.67%)<br>
+      Precision = TP/(TP+FP) = 700/900 = <strong>0.7778</strong><br>
+      F1 = 2PR/(P+R) = 2(0.70)(0.7778)/(1.4778) = <strong>0.7368</strong>
+    </div>
+    <div class="answer">TP = 700, TN = 4800, FP = 200, FN = 300; TPR = 0.70, FPR = 0.04, specificity = 0.96, accuracy = 91.67%.</div>
+    <div class="trap">Never label the “test positive among negatives” as FN. Actual negative + predicted positive is always FP.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="worked">
+    <h3>#2 Least-squares line and prediction <span class="tag">2021 Q3</span></h3>
+    <p><strong>Given:</strong> proficiency x = [95, 85, 80, 70, 60]; language y = [85, 95, 70, 65, 70]. Find the line, SSE, and predict y at x = 80.</p>
+    <div class="formula">
+      b = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)² &nbsp;&nbsp; a = ȳ − b x̄<br>
+      x̄ = 390/5 = 78 &nbsp;&nbsp; ȳ = 385/5 = 77<br>
+      Σ(xᵢ−x̄)(yᵢ−ȳ) = 470 &nbsp;&nbsp; Σ(xᵢ−x̄)² = 730<br>
+      b = 470/730 = 0.64384 &nbsp;&nbsp; a = 77 − 0.64384(78) = 26.7808
+    </div>
+    <p><strong>Line:</strong> ŷ = 26.7808 + 0.64384x.</p>
+    <table>
+      <thead><tr><th>x</th><th>y</th><th>ŷ</th><th>e = y − ŷ</th><th>e²</th></tr></thead>
+      <tbody>
+        <tr><td>95</td><td>85</td><td>87.945</td><td>−2.945</td><td>8.674</td></tr>
+        <tr><td>85</td><td>95</td><td>81.507</td><td>13.493</td><td>182.06</td></tr>
+        <tr><td>80</td><td>70</td><td>78.288</td><td>−8.288</td><td>68.69</td></tr>
+        <tr><td>70</td><td>65</td><td>71.850</td><td>−6.850</td><td>46.92</td></tr>
+        <tr><td>60</td><td>70</td><td>65.411</td><td>4.589</td><td>21.06</td></tr>
+      </tbody>
+    </table>
+    <p><strong>SSE</strong> = 8.674 + 182.06 + 68.69 + 46.92 + 21.06 = <strong>327.40</strong>. <strong>Prediction at x = 80:</strong> 26.7808 + 0.64384(80) = <strong>78.29</strong>.</p>
+    <div class="answer">ŷ = 26.78 + 0.64x; SSE ≈ 327.40; predicted language score at proficiency 80 ≈ 78.29.</div>
+    <div class="trap">Centre x and y before computing b; using raw Σxy/Σx² without centring gives the wrong slope when the intercept is nonzero.</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="worked">
+    <h3>#3 One gradient-descent iteration (linear) <span class="tag">2023 Q8(a)</span></h3>
+    <p><strong>Given:</strong> x = [1, 2, 4, 3, 5], y = [1, 3, 3, 2, 5], θ₀ = θ₁ = 0.5, α = 0.1. Use J = (1/2m)Σ(ŷ−y)² and perform one iteration.</p>
+    <table>
+      <thead><tr><th>x</th><th>y</th><th>ŷ = 0.5 + 0.5x</th><th>e = ŷ − y</th><th>e·x</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>1.0</td><td>0.0</td><td>0.0</td></tr>
+        <tr><td>2</td><td>3</td><td>1.5</td><td>−1.5</td><td>−3.0</td></tr>
+        <tr><td>4</td><td>3</td><td>2.5</td><td>−0.5</td><td>−2.0</td></tr>
+        <tr><td>3</td><td>2</td><td>2.0</td><td>0.0</td><td>0.0</td></tr>
+        <tr><td>5</td><td>5</td><td>3.0</td><td>−2.0</td><td>−10.0</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      g₀ = (1/5)Σe = −4/5 = −0.8 &nbsp;&nbsp; θ₀ ← 0.5 − 0.1(−0.8) = <strong>0.58</strong><br>
+      g₁ = (1/5)Σe·x = −15/5 = −3.0 &nbsp;&nbsp; θ₁ ← 0.5 − 0.1(−3.0) = <strong>0.80</strong><br>
+      J(before) = (1/2·5)(0 + 2.25 + 0.25 + 0 + 4) = 6.5/10 = <strong>0.65</strong>
+    </div>
+    <div class="answer">New parameters: θ₀ = 0.58, θ₁ = 0.80. The cost before the update is 0.65.</div>
+    <div class="trap">Compute both gradients from the old parameters, then update simultaneously. Do not use the new θ₀ when computing g₁.</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="worked">
+    <h3>#4 Logistic-regression gradient descent <span class="tag">2021 Q4</span></h3>
+    <p><strong>Given:</strong> reading time (x₁) = [2.7, 3, 5.9, 7.7], sentences in thousands (x₂) = [2.5, 3, 2.2, 3.5], class y = [0, 0, 1, 1]. Initial θ₀ = θ₁ = 0, bias b = 1, α = 0.3. Use <code>z = θ₀x₁ + θ₁x₂ + b</code>, <code>p = σ(z)</code>, and the logistic gradient <code>gⱼ = (1/m)Σ(p−y)xⱼ</code>, <code>g_b = (1/m)Σ(p−y)</code>.</p>
+    <p><strong>Iteration 1.</strong> z = 1 for every row, so p = σ(1) = 0.7311. Errors p−y = [0.7311, 0.7311, −0.2689, −0.2689].</p>
+    <div class="formula">
+      g₀ = 0.1274 &nbsp; g₁ = 0.6220 &nbsp; g_b = 0.2311<br>
+      θ₀ = 0 − 0.3(0.1274) = <strong>−0.0382</strong><br>
+      θ₁ = 0 − 0.3(0.6220) = <strong>−0.1866</strong><br>
+      b = 1 − 0.3(0.2311) = <strong>0.9307</strong>
+    </div>
+    <p><strong>Iteration 2.</strong> With the new parameters, z = [0.3610, 0.2563, 0.2948, −0.0166], p = [0.5893, 0.5637, 0.5732, 0.4959], and p−y = [0.5893, 0.5637, −0.4268, −0.5041].</p>
+    <div class="formula">
+      g₀ = −0.7795 &nbsp; g₁ = 0.1152 &nbsp; g_b = 0.0555<br>
+      θ₀ = <strong>0.1956</strong> &nbsp; θ₁ = <strong>−0.2212</strong> &nbsp; b = <strong>0.9140</strong>
+    </div>
+    <p><strong>Training error after iteration 2:</strong> p = [0.5893, 0.5637, 0.5732, 0.4959] vs y = [0, 0, 1, 1]. At a 0.5 threshold the predictions are [1, 1, 1, 0] → two errors (rows 1 and 2); training accuracy 0.5. Binary cross-entropy = <strong>0.7443</strong>.</p>
+    <p><strong>Predict for 6.2 hours and 3100 sentences</strong> (x₂ = 3.1): z = 0.1956(6.2) − 0.2212(3.1) + 0.9140 = 1.4410; p = σ(1.4410) = 0.8087 &gt; 0.5 → class <strong>1 (technical)</strong>.</p>
+    <div class="answer">After two iterations: θ₀ ≈ 0.196, θ₁ ≈ −0.221, b ≈ 0.914. The 6.2-hour, 3100-sentence article is predicted technical (p ≈ 0.81).</div>
+    <div class="trap">The bias is a parameter and must be updated too. Also state whether x₂ is in raw sentences or thousands; here it is thousands, as the paper’s column heading says.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="worked">
+    <h3>#5 Naïve Bayes table <span class="tag">2023 Q7(b)</span></h3>
+    <p><strong>Given:</strong> 10 car-theft records. Classify <em>Color = Red, Origin = Domestic, Type = SUV</em>.</p>
+    <p><strong>Priors:</strong> “Yes” rows = 1, 3, 5, 7, 10 → 5/10 = 0.5. “No” rows = 2, 4, 6, 8, 9 → 5/10 = 0.5.</p>
+    <table>
+      <thead><tr><th>Conditional</th><th>Yes</th><th>No</th></tr></thead>
+      <tbody>
+        <tr><td>P(Red | ·)</td><td>3/5 = 0.6</td><td>2/5 = 0.4</td></tr>
+        <tr><td>P(Domestic | ·)</td><td>2/5 = 0.4</td><td>3/5 = 0.6</td></tr>
+        <tr><td>P(SUV | ·)</td><td>1/5 = 0.2</td><td>3/5 = 0.6</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      Score(Yes) = 0.5 × 0.6 × 0.4 × 0.2 = <strong>0.024</strong><br>
+      Score(No) = 0.5 × 0.4 × 0.6 × 0.6 = <strong>0.072</strong><br>
+      No &gt; Yes → predict <strong>No (not stolen)</strong>
+    </div>
+    <div class="answer">Unnormalised posteriors are 0.024 (Yes) and 0.072 (No); the classifier predicts <strong>No</strong>. The shared denominator P(X) is omitted because it does not change the argmax.</div>
+    <div class="trap">Do not forget the prior. And if any count is zero, use Laplace smoothing — one zero wipes out the entire product.</div>
+  </div>
+
+  <!-- 6 -->
+  <div class="worked">
+    <h3>#6 Decision-tree information gain <span class="tag">2023 Q1(e)</span></h3>
+    <p><strong>Given:</strong> 10 rows, class “No” = 4 and “Yes” = 6. Split on A2 = Hot (rows 1, 2, 3, 7, 10: No 3, Yes 2) and Cool (rows 4, 5, 6, 8, 9: No 1, Yes 4).</p>
+    <div class="formula">
+      H(parent) = −0.4 log₂0.4 − 0.6 log₂0.6 = 0.9710<br>
+      H(Hot) = −0.6 log₂0.6 − 0.4 log₂0.4 = 0.9710<br>
+      H(Cool) = −0.2 log₂0.2 − 0.8 log₂0.8 = 0.7219<br>
+      Weighted = (5/10)(0.9710) + (5/10)(0.7219) = 0.8464<br>
+      IG(A2) = 0.9710 − 0.8464 = <strong>0.1245 bits</strong>
+    </div>
+    <div class="answer">Information gain of splitting on A2 is ≈ 0.1245 bits. Compare it with the gains of A1 and A3 and choose the largest; here the question only asks for A2.</div>
+    <div class="trap">Use the <em>weighted</em> child entropy. Averaging the two child entropies without the 5/10 weights is a common error.</div>
+  </div>
+
+  <!-- 7 -->
+  <div class="worked">
+    <h3>#7 One k-means iteration <span class="tag">2024 Q1(c)</span></h3>
+    <p><strong>Given:</strong> points 1=(2,4), 2=(4,6), 3=(6,8), 4=(10,4), 5=(12,4). Initial centres are objects 2 and 5: C₁=(4,6), C₂=(12,4). Euclidean distance; one iteration.</p>
+    <table>
+      <thead><tr><th>Point</th><th>d to C₁</th><th>d to C₂</th><th>Assign</th></tr></thead>
+      <tbody>
+        <tr><td>1 (2,4)</td><td>√8 = 2.828</td><td>√100 = 10.000</td><td>C₁</td></tr>
+        <tr><td>2 (4,6)</td><td>0</td><td>√68 = 8.246</td><td>C₁</td></tr>
+        <tr><td>3 (6,8)</td><td>√8 = 2.828</td><td>√52 = 7.211</td><td>C₁</td></tr>
+        <tr><td>4 (10,4)</td><td>√40 = 6.325</td><td>√4 = 2.000</td><td>C₂</td></tr>
+        <tr><td>5 (12,4)</td><td>√68 = 8.246</td><td>0</td><td>C₂</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      C₁ = mean(1,2,3) = ((2+4+6)/3, (4+6+8)/3) = <strong>(4, 6)</strong><br>
+      C₂ = mean(4,5) = ((10+12)/2, (4+4)/2) = <strong>(11, 4)</strong>
+    </div>
+    <div class="answer">Clusters: {1, 2, 3} and {4, 5}; updated centres (4, 6) and (11, 4). C₁ is unchanged by coincidence.</div>
+    <div class="trap">Recompute the centroid as the coordinate-wise mean, not the midpoint of the two extreme points. And show the distance table — method marks live there.</div>
+  </div>
+
+  <!-- 8 -->
+  <div class="worked">
+    <h3>#8 k-NN classification <span class="tag">2024 Q1(g)</span></h3>
+    <p><strong>Given:</strong> 8 training rows; query (CGPA 7.6, Assessment 60, Project Points 7); k = 3; Euclidean distance.</p>
+    <table>
+      <thead><tr><th>Row</th><th>(CGPA, Assess, Project)</th><th>Result</th><th>Distance to query</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>(6.5, 50, 4)</td><td>Fail</td><td>10.498</td></tr>
+        <tr><td>6</td><td>(8.2, 72, 7)</td><td>Pass</td><td>12.015</td></tr>
+        <tr><td>4</td><td>(6.0, 45, 5)</td><td>Fail</td><td>15.217</td></tr>
+        <tr><td>2</td><td>(8.0, 80, 7)</td><td>Pass</td><td>20.004</td></tr>
+        <tr><td>3</td><td>(8.5, 81, 8)</td><td>Pass</td><td>21.043</td></tr>
+        <tr><td>7</td><td>(5.8, 38, 5)</td><td>Fail</td><td>22.164</td></tr>
+        <tr><td>1</td><td>(9.2, 85, 8)</td><td>Pass</td><td>25.071</td></tr>
+        <tr><td>8</td><td>(8.9, 91, 9)</td><td>Pass</td><td>31.092</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Three nearest:</strong> Fail (10.498), Pass (12.015), Fail (15.217). Majority = <strong>Fail</strong> (2 of 3).</p>
+    <div class="answer">With k = 3 the predicted result is <strong>Fail</strong>. Note how the large Assessment values dominate the distance — this is why scaling matters.</div>
+    <div class="trap">k = 3 means exactly three neighbours, not “within distance 3”. Also, if you scale the features first, the neighbour set can change; state whether you scaled.</div>
+  </div>
+
+  <!-- 9 -->
+  <div class="worked">
+    <h3>#9 ANN forward pass <span class="tag">2024 Q6</span></h3>
+    <p><strong>Given:</strong> x₁ = 0.3, x₂ = 0.5; hidden biases b₁ = −0.5, b₂ = 0.5. Weights: x₁→h₁ = 0.1, x₁→h₂ = 0.2, x₂→h₁ = 0.3, x₂→h₂ = 0.4; h₁→y₁ = 0.4, h₁→y₂ = 0.3, h₂→y₁ = 0.3, h₂→y₂ = 0.4. Sigmoid at hidden and output layers; no output bias (state this assumption if your diagram has one).</p>
+    <div class="formula">
+      z(h₁) = 0.1(0.3) + 0.3(0.5) − 0.5 = −0.32 → h₁ = σ(−0.32) = <strong>0.4207</strong><br>
+      z(h₂) = 0.2(0.3) + 0.4(0.5) + 0.5 = 0.76 → h₂ = σ(0.76) = <strong>0.6814</strong><br>
+      z(y₁) = 0.4207(0.4) + 0.6814(0.3) = 0.3727 → y₁ = σ(0.3727) = <strong>0.5921</strong><br>
+      z(y₂) = 0.4207(0.3) + 0.6814(0.4) = 0.3988 → y₂ = σ(0.3988) = <strong>0.5984</strong>
+    </div>
+    <div class="answer">h₁ ≈ 0.421, h₂ ≈ 0.681, y₁ ≈ 0.592, y₂ ≈ 0.598.</div>
+    <div class="trap">Apply the activation at <em>every</em> layer, and carry the full-precision hidden values into the output layer. Rounding h₁ to 0.4 early shifts the output.</div>
+  </div>
+
+  <!-- 10 -->
+  <div class="worked">
+    <h3>#10 Complete-linkage agglomerative clustering <span class="tag">2024 Q2(b)</span></h3>
+    <p><strong>Given:</strong> P1=(1,1), P2=(1.5,1.5), P3=(5,5), P4=(3,4). Euclidean distance, complete linkage.</p>
+    <div class="formula">
+      d₁₂ = 0.707 &nbsp; d₁₃ = 5.657 &nbsp; d₁₄ = 3.606<br>
+      d₂₃ = 4.950 &nbsp; d₂₄ = 2.915 &nbsp; d₃₄ = 2.236
+    </div>
+    <p><strong>Merge 1:</strong> closest pair is (P1, P2) at 0.707. <strong>Complete-linkage distances from {P1,P2}:</strong> to P3 = max(5.657, 4.950) = 5.657; to P4 = max(3.606, 2.915) = 3.606.</p>
+    <p><strong>Merge 2:</strong> remaining distances are 2.236 (P3–P4), 5.657, 3.606; closest is P3–P4 at 2.236. <strong>Final merge:</strong> {P1,P2} with {P3,P4} at max(5.657, 5.657, 3.606, 3.606) = 5.657.</p>
+    <div class="answer">Dendrogram merges: P1–P2 at 0.707; P3–P4 at 2.236; the two clusters at 5.657. For two clusters: {P1, P2} and {P3, P4}.</div>
+    <div class="trap">Complete linkage uses the <em>maximum</em> cross-pair distance, not the minimum (single) or the mean (average). Write the updated distance matrix after each merge.</div>
+  </div>
+
+  <!-- 11 -->
+  <div class="worked">
+    <h3>#11 Rapid-fire calculations</h3>
+    <table>
+      <thead><tr><th>Problem</th><th>Working</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td>Entropy of p = 0.5, 0.125, 0.125, 0.125, 0.125 <span class="tag">2022</span></td><td><code>−0.5log₂0.5 − 4(0.125log₂0.125)</code></td><td><strong>2 bits</strong></td></tr>
+        <tr><td>Jaccard index, expected [0,0,0,0,1,1,1], predicted [1,0,0,1,0,1,0] <span class="tag">2024</span></td><td>TP=1, FP=2, FN=2 → <code>1/(1+2+2)</code></td><td><strong>0.20</strong></td></tr>
+        <tr><td>Least-squares line for years 2005–2010, sales 12, 19, 29, 37, 45, 49 <span class="tag">2019</span></td><td>b = 7.743 per year, a = −15511.95 → ŷ = −15511.95 + 7.743x; predict 2013</td><td><strong>≈ 74.42</strong></td></tr>
+        <tr><td>5-fold CV on 45 tuples <span class="tag">2023</span></td><td>5 rounds; each round trains on 36, tests on 9; accuracy = mean of the 5 fold accuracies (equivalently total correct / 45)</td><td><strong>5 rounds, 36/9</strong></td></tr>
+        <tr><td>Prediction with θ = (0.2, 0.1, 0.1) on (1,2), (2,4), (3,8), (2,1) <span class="tag">2024</span></td><td>ŷ = 0.2 + 0.1x₁ + 0.1x₂ → 0.5, 0.8, 1.3, 0.5; errors −2.5, −4.2, −7.7, −1.0</td><td><strong>MSE = 21.045</strong></td></tr>
+        <tr><td>Confusion matrix TP=10, FN=4, FP=11, TN=20 <span class="tag">2023</span></td><td>Accuracy 30/45; precision 10/21; recall 10/14</td><td><strong>0.667, 0.476, 0.714</strong></td></tr>
+        <tr><td>Small dataset, many features <span class="tag">2024</span></td><td>Curse of dimensionality: sparse space, distance concentration, overfitting</td><td><strong>Select/regularise/PCA</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 10 minutes</h4>
+    <p>Cover the solutions. Do #1, #3, #5, and #7 on paper, timed at 5 minutes each. Then check. If any step is wrong, write the correct procedure in one line — not the whole solution.</p>
+    <p>If you finish early, redo #2 and #8. These two are the most arithmetic-heavy and the easiest to rush.</p>
+  </div>
+</section>

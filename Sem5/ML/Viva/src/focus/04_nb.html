@@ -1,0 +1,54 @@
+<section class="chapter" id="nb" data-title="3 · Naïve Bayes" data-time="20 min">
+  <h2>3 — Naïve Bayes</h2>
+  <p class="lead">A probabilistic classifier built on Bayes theorem plus one strong assumption: features are independent given the class. It is fast, needs little data, and appears in every recent paper as a table-classification question.</p>
+
+  <h3>3.1 The rule</h3>
+  <div class="formula">
+    Bayes: P(C|X) = P(X|C) P(C) / P(X)<br>
+    Naïve assumption: P(X|C) = Πⱼ P(xⱼ|C)<br>
+    Predict: Ĉ = argmax_C P(C) Πⱼ P(xⱼ|C)<br>
+    Laplace smoothing: P(xⱼ|C) = (count + α) / (N_C + α·K)
+  </div>
+  <p><strong>Why “naïve”:</strong> real features correlate (symptoms, words in a sentence), so the independence assumption is false. The classifier still works because the <em>ranking</em> of classes is often preserved even when the probabilities themselves are poorly calibrated.</p>
+  <p><strong>Categorical vs continuous:</strong> count frequencies for categorical features; for continuous features, Gaussian NB estimates a mean and variance per class and uses the Gaussian density. Use log-probabilities to avoid underflow when multiplying many small numbers.</p>
+
+  <h3>3.2 Worked PYQ — 2023 Q7(b)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 10 car records, 5 “Yes” (stolen) and 5 “No”. Classify <em>Color = Red, Origin = Domestic, Type = SUV</em>.</p>
+    <table>
+      <thead><tr><th>Conditional</th><th>Yes</th><th>No</th></tr></thead>
+      <tbody>
+        <tr><td>P(Red | ·)</td><td>3/5 = 0.6</td><td>2/5 = 0.4</td></tr>
+        <tr><td>P(Domestic | ·)</td><td>2/5 = 0.4</td><td>3/5 = 0.6</td></tr>
+        <tr><td>P(SUV | ·)</td><td>1/5 = 0.2</td><td>3/5 = 0.6</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      Score(Yes) = 0.5 × 0.6 × 0.4 × 0.2 = 0.024<br>
+      Score(No) = 0.5 × 0.4 × 0.6 × 0.6 = 0.072
+    </div>
+    <div class="answer">No &gt; Yes, so predict <strong>No (not stolen)</strong>. The denominator P(X) is common and can be omitted for the argmax.</div>
+    <p><strong>With Laplace smoothing</strong> (α=1, 3 categories, N=5): the scores become approximately 0.023 (Yes) and 0.047 (No); the decision is unchanged.</p>
+  </div>
+
+  <h3>3.3 Strengths and limits</h3>
+  <table>
+    <thead><tr><th>Strengths</th><th>Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Very fast; works with small data; handles many features; strong text baseline; probabilistic output</td><td>Independence assumption is usually false; correlated features double-count evidence; probability estimates are miscalibrated; zero counts need smoothing</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.4 Viva answers</h3>
+  <details class="qa star"><summary>What is the basic assumption, and why is it useful?</summary><div class="ans">Features are conditionally independent given the class. This factorises the joint likelihood into one-dimensional conditionals, so the model needs far fewer parameters and much less data — which is why it works well for text and small datasets.</div></details>
+  <details class="qa"><summary>What is the zero-frequency problem?</summary><div class="ans">If a feature value never appears with a class in training, its conditional probability is zero, and the product becomes zero regardless of the other evidence. Laplace smoothing adds a small count to every value so no probability is exactly zero.</div></details>
+  <details class="qa"><summary>When do you use Gaussian NB?</summary><div class="ans">When features are continuous and approximately normal within each class. Estimate the mean and variance per class from training data, then evaluate the Gaussian density for the query. For counts use Multinomial NB; for binary features use Bernoulli NB.</div></details>
+  <details class="qa"><summary>Why use log probabilities?</summary><div class="ans">Multiplying hundreds of small probabilities underflows to zero. Logs turn the product into a sum, which is numerically stable, and the argmax is unchanged because log is monotonic.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> forgetting the prior. The posterior is prior × likelihood, not likelihood alone. Also, do not add smoothing only when a zero appears — decide the smoothing rule before computing.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write Bayes theorem, the independence assumption, and the Laplace formula. Then redo the car table, including priors. Say aloud the difference between categorical and Gaussian NB.</p>
+  </div>
+</section>

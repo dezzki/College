@@ -1,0 +1,56 @@
+<section class="chapter" id="pca" data-title="7 · Principal Component Analysis" data-time="20 min">
+  <h2>7 — Principal Component Analysis (PCA)</h2>
+  <p class="lead">PCA is unsupervised linear dimensionality reduction: project the data onto orthogonal directions of maximum variance. The examiner will ask for the steps, why you standardise, and whether it is feature selection.</p>
+
+  <h3>7.1 The six steps</h3>
+  <ol class="steps">
+    <li><strong>Standardise</strong> each feature when units/scales differ: <code>z = (x − μ)/σ</code>.</li>
+    <li><strong>Centre</strong> the data: subtract each column mean.</li>
+    <li><strong>Compute the covariance matrix</strong> <code>Σ = (1/(m−1)) Xᶜᵀ Xᶜ</code>.</li>
+    <li><strong>Eigen-decompose</strong> Σ (or use SVD): eigenvalues λ and eigenvectors.</li>
+    <li><strong>Sort</strong> eigenvectors by decreasing eigenvalue.</li>
+    <li><strong>Select the top k</strong> eigenvectors <code>Wₖ</code> and project: <code>Z = Xᶜ Wₖ</code>.</li>
+  </ol>
+
+  <div class="formula">
+    Explained variance ratio of component i = λᵢ / Σⱼ λⱼ<br>
+    Cumulative variance for k components = Σᵢ₌₁ᵏ λᵢ / Σⱼ λⱼ<br>
+    Reconstruction: X ≈ Z Wₖᵀ
+  </div>
+
+  <h3>7.2 Interpreting the output</h3>
+  <p>The <strong>eigenvector</strong> is a direction; the <strong>eigenvalue</strong> is the variance along it. The first component captures the greatest variance, the second the greatest remaining variance subject to orthogonality, and so on.</p>
+  <p><strong>Choosing k:</strong> keep enough components for 90–95% cumulative explained variance, use the scree-plot elbow, or tune k as a hyperparameter for the downstream model.</p>
+
+  <div class="worked">
+    <p><strong>Quick numeric:</strong> eigenvalues λ = [3.2, 0.8, 0.5], total = 4.5.</p>
+    <div class="formula">
+      PC1 = 3.2/4.5 = 71.1%<br>
+      PC2 = 0.8/4.5 = 17.8% → cumulative 88.9%<br>
+      PC3 = 0.5/4.5 = 11.1% → cumulative 100%
+    </div>
+    <div class="answer">Keep 2 components for ≈88.9% of the variance; keep all 3 only if the last 11.1% matters for the task.</div>
+  </div>
+
+  <h3>7.3 What PCA is not</h3>
+  <ul>
+    <li><strong>Not feature selection.</strong> Selection keeps original columns; PCA is extraction — it creates new linear combinations.</li>
+    <li><strong>Not supervised.</strong> It maximises variance, not class separation; a low-variance direction can still be predictive.</li>
+    <li><strong>Not scale-free.</strong> Without standardisation, a feature measured in thousands dominates the first component.</li>
+    <li><strong>Not free.</strong> It loses information when k is small, is sensitive to outliers, and makes components harder to interpret.</li>
+  </ul>
+
+  <h3>7.4 Viva answers</h3>
+  <details class="qa star"><summary>Why standardise before PCA?</summary><div class="ans">PCA maximises variance. If one feature has a much larger range, its variance dominates and the first component mostly reflects that feature rather than the shared structure. Standardising puts every feature on a comparable scale.</div></details>
+  <details class="qa star"><summary>Is PCA feature selection?</summary><div class="ans">No. Feature selection keeps a subset of the original columns; PCA is feature extraction — it creates new orthogonal features that are linear combinations of the originals.</div></details>
+  <details class="qa"><summary>What does the largest eigenvalue represent?</summary><div class="ans">The variance of the data along its eigenvector. The eigenvector gives the direction of greatest variance; the eigenvalue gives the spread along that direction.</div></details>
+  <details class="qa"><summary>Can PCA hurt classification accuracy?</summary><div class="ans">Yes. It keeps high-variance directions, which need not be class-discriminative, and discards low-variance directions that might separate classes. Always validate the downstream model.</div></details>
+  <details class="qa"><summary>How many components should you keep?</summary><div class="ans">Enough for 90–95% cumulative explained variance, the elbow of the scree plot, or the k that maximises validation performance. There is no universal number.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> fitting PCA on the full dataset before splitting. That leaks test variance into the components. Fit PCA on the training fold only, then transform the test fold with the same components.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the six steps in order and the explained-variance formula. Say aloud why PCA is unsupervised and why it is not feature selection. Compute the cumulative variance for the λ example without looking.</p>
+  </div>
+</section>

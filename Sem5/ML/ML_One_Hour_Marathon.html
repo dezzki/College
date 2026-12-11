@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Machine Learning — One-Hour Marathon</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Liberation Sans", Arial, sans-serif; color:#17202a; line-height:1.28; font-size:10.2pt; margin:0; }
+h1 { color:#123b62; font-size:27pt; margin:0 0 5pt; }
+h2 { color:#123b62; font-size:18pt; border-bottom:2px solid #2b6e9e; padding-bottom:3pt; margin:18pt 0 8pt; page-break-after:avoid; }
+h3 { color:#195a7a; font-size:13pt; margin:11pt 0 4pt; page-break-after:avoid; }
+h4 { color:#274b63; font-size:11pt; margin:8pt 0 3pt; page-break-after:avoid; }
+p { margin:4pt 0 6pt; }
+ul, ol { margin:3pt 0 7pt 19pt; padding:0; }
+li { margin:2pt 0; }
+table { border-collapse:collapse; width:100%; margin:6pt 0 9pt; font-size:9.2pt; page-break-inside:avoid; }
+th { background:#164e70; color:white; text-align:left; padding:5pt; }
+td { border:1px solid #b9c7d1; padding:4pt 5pt; vertical-align:top; }
+tr:nth-child(even) td { background:#f3f7fa; }
+.cover { min-height:245mm; display:flex; flex-direction:column; justify-content:center; page-break-after:always; }
+.subtitle { font-size:15pt; color:#385a6d; margin:5pt 0 22pt; }
+.badge { display:inline-block; background:#e6f1f8; color:#164e70; padding:5pt 9pt; border-left:4px solid #2b6e9e; font-weight:bold; margin:4pt 0; }
+.warning { background:#fff4d6; border-left:4px solid #d28a00; padding:7pt 9pt; margin:7pt 0; }
+.tip { background:#e9f7ed; border-left:4px solid #2d8a4e; padding:7pt 9pt; margin:7pt 0; }
+.danger { background:#fdecec; border-left:4px solid #be4040; padding:7pt 9pt; margin:7pt 0; }
+.formula { background:#f5f7f9; border:1px solid #c8d3dc; border-radius:3pt; padding:6pt 9pt; margin:5pt 0; font-family:"Liberation Mono", monospace; font-size:9.1pt; white-space:normal; overflow-wrap:anywhere; word-break:break-word; page-break-inside:avoid; }
+.small { font-size:8.5pt; color:#455a64; }
+.tight li { margin:0; }
+.columns { column-count:1; }
+.card { border:1px solid #b9c7d1; padding:6pt 8pt; margin:5pt 0; break-inside:avoid; }
+.pagebreak { page-break-before:always; }
+.keep { page-break-inside:avoid; page-break-before:avoid; }
+.route-heading { page-break-before:always; }
+.formula-heading { page-break-before:always; }
+.gate-table { page-break-before:always; page-break-inside:avoid; }
+.center { text-align:center; }
+.mono { font-family:"Liberation Mono", monospace; }
+code { font-family:"Liberation Mono", monospace; background:#eef2f5; padding:1pt 2pt; }
+blockquote { margin:6pt 0; padding:5pt 9pt; border-left:3px solid #7aa4be; background:#f5f9fb; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="badge">DU DSC-17 Machine Learning · Viva + Test Survival Guide</div>
+  <h1>Machine Learning<br>One-Hour Marathon</h1>
+  <div class="subtitle">Read this once, actively recall the bold ideas, then explain each algorithm aloud.</div>
+  <div class="warning"><b>How to use this tonight:</b> Follow the 60-minute clock on the next page. Do not passively reread. After each section, close the page and answer the “say it aloud” prompts from memory.</div>
+  <h3>What this covers</h3>
+  <ul>
+    <li>All five official DSC-17 units: introduction, preprocessing/PCA, regression, classification, clustering.</li>
+    <li>Every algorithm in the official practical list: Naïve Bayes, linear/polynomial/ridge/lasso/logistic regression, ANN, k-NN, decision trees, SVM, k-means and hierarchical clustering.</li>
+    <li>Definitions, intuition, equations, algorithm steps, comparisons, pitfalls, evaluation metrics, Python-lab viva answers and common numerical patterns.</li>
+  </ul>
+  <p class="small">Prepared from the official DU DSC-17 syllabus in <code>guidelines_ML.pdf</code>, the six listed books in this folder, and the available 2019, 2021, 2022, 2023 and 2024 question papers. This is a revision guide, not a replacement for the syllabus or textbooks.</p>
+  <div class="tip"><b>Golden exam sentence:</b> “I would fit preprocessing only on the training fold, tune using cross-validation, select the model using a validation metric, and report final performance once on the untouched test set.”</div>
+</section>
+
+<h2 class="route-heading">0. The 60-minute route</h2>
+<table class="keep">
+<tr><th>Minute</th><th>Read</th><th>Must be able to say/write afterwards</th></tr>
+<tr><td>0–5</td><td>ML vocabulary + learning types</td><td>Supervised vs unsupervised vs reinforcement; regression vs classification.</td></tr>
+<tr><td>5–13</td><td>Preprocessing, selection, PCA</td><td>Scaling equations, leakage rule, PCA pipeline.</td></tr>
+<tr><td>13–27</td><td>Regression</td><td>Hypothesis, MSE, normal equation, one GD update, overfitting, L1 vs L2, metrics.</td></tr>
+<tr><td>27–47</td><td>Classification</td><td>Tree split, Bayes, sigmoid, k-NN, perceptron/ANN/backprop, SVM, confusion metrics.</td></tr>
+<tr><td>47–55</td><td>Clustering</td><td>Distance, k-means loop, hierarchical linkage and dendrogram.</td></tr>
+<tr><td>55–60</td><td>Practicals + rapid viva bank</td><td>End-to-end Python workflow, model-choice explanations and common traps.</td></tr>
+</table>
+<div class="tip"><b>If you have only 20 minutes:</b> memorize the formula sheet (p. 3), then revise gradient descent, logistic regression, confusion-matrix metrics, Naïve Bayes, ANN/XOR, SVM, k-means and the train/test leakage rule.</div>
+
+<h2>1. Core vocabulary and the ML workflow</h2>
+<h3>One clean definition</h3>
+<p><b>Machine learning</b> is the study of algorithms that learn a function from data so that performance on a task improves according to a chosen metric. The model should <b>generalize</b> to unseen examples, not merely memorize training data.</p>
+<table>
+<tr><th>Term</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Instance / sample</td><td>One observation (one row).</td><td>One patient record.</td></tr>
+<tr><td>Feature / attribute</td><td>An input variable (one column).</td><td>Age, blood pressure.</td></tr>
+<tr><td>Target / label</td><td>Output to predict.</td><td>Disease: yes/no.</td></tr>
+<tr><td>Model / hypothesis</td><td>A parameterized function mapping inputs to outputs.</td><td>ŷ = θ₀ + θ₁x.</td></tr>
+<tr><td>Parameter</td><td>Learned from data.</td><td>Weights θ.</td></tr>
+<tr><td>Hyperparameter</td><td>Chosen before training or tuned by validation.</td><td>k, learning rate α, λ, tree depth.</td></tr>
+<tr><td>Loss / cost</td><td>How wrong one prediction or the model is.</td><td>Squared error, cross-entropy.</td></tr>
+<tr><td>Epoch</td><td>One pass through the training data.</td><td>ANN training epoch.</td></tr>
+<tr><td>Generalization</td><td>Performance on unseen data.</td><td>Test score.</td></tr>
+</table>
+<h3>Three learning settings</h3>
+<table>
+<tr><th>Setting</th><th>Data and goal</th><th>Typical methods</th></tr>
+<tr><td><b>Supervised</b></td><td>Labelled pairs (X, y); learn X → y.</td><td>Regression, classification, k-NN, trees, SVM.</td></tr>
+<tr><td><b>Unsupervised</b></td><td>Only X; find structure or compact representation.</td><td>k-means, hierarchical clustering, PCA.</td></tr>
+<tr><td><b>Reinforcement</b></td><td>An agent takes actions in states and learns from rewards, often delayed.</td><td>Game playing, robotics, control.</td></tr>
+</table>
+<h3>Applications of ML</h3>
+<p>Common applications include medical diagnosis and risk prediction, spam and fraud detection, recommendation systems, image/speech recognition, demand forecasting, customer segmentation, anomaly detection and autonomous control. The correct model depends on the target, labels, data type, error costs, interpretability and latency requirements.</p>
+<p><b>Regression</b> predicts a continuous value (salary, temperature). <b>Classification</b> predicts a discrete class (spam/not spam). <b>Clustering</b> creates groups without known labels.</p>
+<h3>Concept learning, hypothesis space and inductive bias</h3>
+<p><b>Concept learning</b> learns a Boolean-valued target concept from labelled examples by <b>searching the hypothesis space</b>: start with candidate rules, compare them with positive and negative examples, and retain/refine hypotheses consistent with the data. The <b>hypothesis space</b> is the set of all candidate rules/models the learner may choose from. <b>Inductive bias</b> is the learner’s built-in preference or assumption that makes generalization possible (for example, preferring a simpler tree or a linear boundary). If the true concept is not represented in the hypothesis space, the learner cannot recover it exactly.</p>
+<p><b>Cartesian-product feature construction</b> creates interaction features from combinations of categorical values. Example: Colour = {red, blue} and Shape = {circle, square} produce (red,circle), (red,square), (blue,circle), (blue,square); one-hot encoding can turn these into four interaction columns. It can represent interactions that individual features miss, but increases dimensionality and sparsity, so feature selection or regularization may be needed.</p>
+<h3>The safe end-to-end workflow</h3>
+<ol>
+<li>Define the task, target, features, metric and business/scientific cost of errors.</li>
+<li>Inspect shape, data types, missing values, outliers, duplicates and class balance.</li>
+<li>Split into train and test. For classification, use stratification where appropriate.</li>
+<li>Fit imputation, encoding, scaling, feature selection and PCA <b>on training data only</b>.</li>
+<li>Train the model by minimizing a loss; tune hyperparameters with cross-validation.</li>
+<li>Evaluate once on the untouched test set; report metric, uncertainty/variation and limitations.</li>
+</ol>
+<div class="danger"><b>Data leakage:</b> If the mean, variance, selected features, PCA components or model sees test data during fitting, the test score is optimistic and no longer a fair estimate of generalization.</div>
+<h3>Say it aloud</h3>
+<p>“Features are inputs; the target is what we predict. Supervised learning has labels, unsupervised learning does not, and reinforcement learning uses interaction and reward. Overfitting means low training error but poor unseen-data error.”</p>
+
+<h2 class="formula-heading">2. Formula sheet — memorize this page</h2>
+<pre class="formula">Standardization: z = (x − μ) / σ
+Min–max scaling: x′ = (x − xmin) / (xmax − xmin)
+Simple linear model: ŷ = θ0 + θ1x
+Multiple linear model: ŷ = Xθ
+MSE: (1/m) Σ(yi − ŷi)²
+GD cost J=(1/2m)Σ(ŷi − yi)²; gradient descent: θj ← θj − α(1/m)Σ(ŷi − yi)xij
+Normal equation: θ̂ = (XᵀX)⁻¹Xᵀy
+Ridge objective: RSS + λΣj θj²
+Lasso objective: RSS + λΣj |θj|
+R²: 1 − Σ(yi−ŷi)² / Σ(yi−ȳ)²</pre>
+<pre class="formula">Sigmoid: σ(z) = 1 / (1 + e⁻ᶻ)
+Logistic probability: P(y=1|x) = σ(θᵀx)
+Binary cross-entropy: −(1/m)Σ[y log p + (1−y)log(1−p)]
+Bayes: P(C|X) = P(X|C)P(C) / P(X)
+Naïve Bayes: P(X|C) = Πj P(xj|C)
+Entropy: H(S) = −Σc pc log₂ pc
+Gini: 1 − Σc pc²
+Information gain: H(parent) − Σk (nk/n)H(childk)
+Euclidean distance: √Σj(xj−zj)²
+Manhattan distance: Σj|xj−zj|
+k-means objective: Σk Σxi∈Ck ||xi−μk||²</pre>
+<pre class="formula">Accuracy = (TP+TN)/N
+Error = (FP+FN)/N
+Precision = TP/(TP+FP)
+Recall/TPR = TP/(TP+FN)
+Specificity/TNR = TN/(TN+FP)
+FPR = FP/(FP+TN)
+F1 = 2·Precision·Recall/(Precision+Recall)
+Jaccard = TP/(TP+FP+FN)
+SVM margin width = 2/||w||</pre>
+<div class="warning"><b>Syllabus typo:</b> the practical list prints “TP, TN, FP, TN”. A confusion matrix has <b>TP, TN, FP and FN</b>; the second TN is necessarily FN.</div>
+
+<h2>3. Unit 2 — preprocessing, feature selection and PCA</h2>
+<h3>Scaling</h3>
+<ul>
+<li><b>Standardization:</b> subtract mean and divide by standard deviation; mean becomes 0 and standard deviation becomes 1.</li>
+<li><b>Min–max normalization:</b> maps a feature, commonly, to [0, 1]. Sensitive to outliers.</li>
+<li><b>Robust scaling:</b> uses median and interquartile range; better with outliers.</li>
+</ul>
+<p>Scaling is important for <b>k-NN, SVM, k-means, PCA, gradient descent and regularized models</b>. It is usually less important for decision trees because trees split one feature at a time.</p>
+<h3>Feature selection</h3>
+<table>
+<tr><th>Type</th><th>Idea</th><th>Examples</th></tr>
+<tr><td>Filter</td><td>Rank/select before model training; fast and model-independent.</td><td>Variance threshold, correlation, χ², mutual information.</td></tr>
+<tr><td>Wrapper</td><td>Try feature subsets and score a chosen model; expensive.</td><td>Forward selection, backward elimination, RFE.</td></tr>
+<tr><td>Embedded</td><td>Selection happens during fitting.</td><td>Lasso zero coefficients, tree importance.</td></tr>
+</table>
+<p><b>Selection vs extraction:</b> selection keeps original columns; extraction creates new transformed columns (PCA).</p>
+<h3>PCA — Principal Component Analysis</h3>
+<p>PCA is an <b>unsupervised, linear dimensionality-reduction</b> method. It finds orthogonal directions of maximum variance. The first component captures the greatest possible variance, the second captures the greatest remaining variance subject to orthogonality, and so on.</p>
+<ol>
+<li>Standardize when feature units/scales differ.</li>
+<li>Center data: Xc = X − column means.</li>
+<li>Compute covariance matrix: Σ = (1/(m−1)) XcᵀXc.</li>
+<li>Find eigenvalues and eigenvectors (or use SVD).</li>
+<li>Sort eigenvectors by decreasing eigenvalue.</li>
+<li>Select the first k eigenvectors Wk and project: Z = XcWk.</li>
+<li>Choose k using cumulative explained variance.</li>
+</ol>
+<p><b>Explained variance ratio:</b> λi / Σj λj. PCA is sensitive to scale and outliers; components may be hard to interpret; it may discard predictive, low-variance directions.</p>
+<h3>Viva hits</h3>
+<ul class="tight"><li>Why fit the scaler only on training data? <b>To prevent leakage.</b></li><li>What does the largest eigenvalue mean? <b>Variance along its eigenvector.</b></li><li>Is PCA feature selection? <b>No; it is feature extraction.</b></li><li>What if features have different units? <b>Standardize first, or large-unit features dominate variance.</b></li></ul>
+
+<h2>4. Unit 3 — regression</h2>
+<h3>Linear regression</h3>
+<p>Simple linear regression uses one predictor: <b>ŷ = θ0 + θ1x</b>. Multiple regression uses several: <b>ŷ = θ0 + θ1x1 + … + θpxp</b>. It estimates parameters so predictions are close to observed y, usually by minimizing squared residuals.</p>
+<div class="formula">Residual: ei = yi − ŷi<br>RSS/SSE: Σi ei²<br>MSE: (1/m)Σi ei²<br>Normal equation: θ̂ = (XᵀX)⁻¹Xᵀy</div>
+<p>The design matrix X includes a column of ones for the intercept. The normal equation gives a closed-form least-squares solution. If XᵀX is singular because of redundant or highly correlated features, use a pseudoinverse or regularization.</p>
+<h3>Gradient descent — numerical answer template</h3>
+<ol>
+<li>Write the hypothesis and initialize θ (often zeros).</li>
+<li>For each row, calculate ŷi and error ei = ŷi − yi.</li>
+<li>Calculate each gradient: gj = (1/m)Σ ei xij, where x i0 = 1.</li>
+<li>Update every parameter simultaneously: θj ← θj − αgj.</li>
+<li>Repeat until the cost is stable or the iteration limit is reached.</li>
+</ol>
+<p><b>Batch GD</b> uses all examples; <b>stochastic GD</b> uses one at a time; <b>mini-batch GD</b> uses a small batch. A very small α is slow; a very large α oscillates/diverges. Scaling improves convergence. The gradient shown is for the common cost J = (1/2m)Σe²; if differentiating raw MSE, the gradient has an extra factor of 2.</p>
+<h3>Polynomial regression</h3>
+<p>Adds powers/interactions, e.g. ŷ = θ0 + θ1x + θ2x². It is nonlinear in x but still linear in its parameters, so linear-regression machinery can fit it. High degree increases variance and overfitting risk.</p>
+<h3>Overfitting, underfitting and regularization</h3>
+<table>
+<tr><th></th><th>Training error</th><th>Test error</th><th>Meaning / fix</th></tr>
+<tr><td>Underfitting</td><td>High</td><td>High</td><td>Model too simple / high bias; add useful features or capacity.</td></tr>
+<tr><td>Good fit</td><td>Low</td><td>Low and similar</td><td>Good generalization.</td></tr>
+<tr><td>Overfitting</td><td>Very low</td><td>High</td><td>High variance; simplify, regularize, obtain data, cross-validate.</td></tr>
+</table>
+<ul><li><b>Ridge / L2:</b> RSS + λΣθj². Shrinks coefficients; usually does not make them exactly zero.</li><li><b>Lasso / L1:</b> RSS + λΣ|θj|. Can make coefficients exactly zero, so it can select features.</li><li>Do not penalize the intercept. λ = 0 means no regularization; very large λ can underfit. Scale features before comparing penalties.</li></ul>
+<h3>Regression metrics</h3>
+<p><b>MSE</b> averages squared errors and heavily punishes large errors. <b>RMSE</b> is √MSE and has target units. <b>MAE</b> is more robust to outliers. <b>R²</b> compares the model with predicting the training mean; test R² can be negative if the model is worse than that baseline.</p>
+<div class="formula">R² = 1 − RSS/TSS, where TSS = Σ(yi−ȳ)².<br>Adjusted R² penalizes adding unhelpful predictors; ordinary R² never decreases merely by adding predictors.</div>
+<h3>Regression viva prompts</h3>
+<p>Why is linear regression unsuitable as a direct classifier? It can output values outside [0,1] and its squared-error assumptions do not model class probabilities well. Why regularize? To constrain complexity and reduce variance. What does multicollinearity do? It makes coefficient estimates unstable and can make XᵀX singular.</p>
+
+<h2>5. Unit 4 — classification</h2>
+<h3>Decision trees</h3>
+<p>A tree recursively partitions the feature space. At each node choose a split that makes child nodes purer, then stop/prune to control overfitting.</p>
+<div class="formula">Entropy H(S) = −Σc pc log₂(pc)
+Gini(S) = 1 − Σc pc²
+Information gain = H(parent) − Σk (nk/n)H(childk)</div>
+<ol><li>Start with all training examples.</li><li>Try candidate attributes/thresholds.</li><li>Select highest information gain or lowest weighted impurity.</li><li>Split and recurse.</li><li>Stop when pure, too small, too deep, or no useful gain; prune or limit depth.</li></ol>
+<p>Advantages: interpretable, little scaling needed, handles nonlinear boundaries. Risks: unstable and prone to overfitting; use depth limits, minimum leaf size, pruning or ensembles.</p>
+<h3>Naïve Bayes</h3>
+<p>Bayes theorem turns a prior and likelihood into a posterior. The “naïve” assumption is that features are conditionally independent given the class.</p>
+<div class="formula">P(C|X) = P(X|C)P(C)/P(X)
+P(X|C) = Πj P(xj|C)
+Predict Ĉ = argmaxC P(C)Πj P(xj|C)</div>
+<p>For categorical data estimate frequency probabilities; for continuous data a Gaussian likelihood is common. Use <b>Laplace smoothing</b> when an unseen category would otherwise give probability zero. Use log probabilities to avoid underflow from multiplying many small values.</p>
+<h3>Logistic regression</h3>
+<div class="formula">z = θᵀx
+σ(z) = 1/(1+e⁻ᶻ)
+P(y=1|x) = σ(z)
+σ′(z) = σ(z)(1−σ(z))
+Cross-entropy = −(1/m)Σ[y log p + (1−y)log(1−p)]</div>
+<p>Compute probability p, then classify using a threshold (commonly 0.5). It is a linear decision boundary in feature space, though its output is a probability. Multiclass versions include one-vs-rest and softmax. Class imbalance may require class weights or a threshold chosen for the desired precision/recall trade-off.</p>
+<p><b>Regularized logistic regression</b> minimizes cross-entropy plus λΣ|θj| (L1) or λΣθj² (L2), usually excluding the intercept. λ = 0 gives unregularized logistic regression; increasing λ shrinks coefficients and can reduce overfitting, while an excessively large λ underfits.</p>
+<h3>k-nearest neighbours (k-NN)</h3>
+<ol><li>Store labelled training data.</li><li>Choose k and distance metric.</li><li>Compute distance from query to every training point.</li><li>Select k closest points.</li><li>Majority vote for classification (or average for regression).</li></ol>
+<p>Small k: low bias, high variance. Large k: smoother, higher bias. It is a <b>lazy</b> learner: little training, expensive prediction. Scaling is essential. Odd k can reduce ties in binary classification.</p>
+<div class="formula">Euclidean: d(x,z) = √Σj(xj−zj)²
+Manhattan: d(x,z) = Σj|xj−zj|
+Cosine similarity compares direction, useful for high-dimensional sparse vectors.</div>
+<h3>Perceptron, MLP and neural networks</h3>
+<p>A neuron computes <b>z = wᵀx + b</b> then applies an activation. A perceptron with a step activation can learn a linearly separable binary boundary. A single-layer perceptron <b>cannot solve XOR</b>; hidden layers are needed.</p>
+<div class="formula">Neuron: z = Σj wj xj + b; a = g(z)<br>Perceptron update: w ← w + α(y−ŷ)x; b ← b + α(y−ŷ)<br>Forward layer: a(l) = g(W(l)a(l−1) + b(l))<br>Gradient update: w ← w − α ∂J/∂w</div>
+<p><b>Backpropagation</b> is efficient application of the chain rule: forward pass → loss → propagate error gradients backward → update weights. Sigmoid can saturate and cause vanishing gradients; good initialization, suitable activations, scaling and regularization help.</p>
+<pre class="formula gate-table">x1  x2  AND  OR  XOR
+0   0    0    0    0
+0   1    0    1    1
+1   0    0    1    1
+1   1    1    1    0</pre>
+<p><b>Gate design with step f(z)=1 when z&gt;0:</b> AND can use w=(1,1), b=−1.5; OR can use w=(1,1), b=−0.5. NOT can use w=(−1), b=0.5. XOR is not linearly separable and needs hidden units.</p>
+<table><tr><th>Output task</th><th>Common output activation</th><th>Common loss</th></tr><tr><td>Binary classification</td><td>Sigmoid</td><td>Binary cross-entropy</td></tr><tr><td>Multiclass classification</td><td>Softmax</td><td>Cross-entropy</td></tr><tr><td>Regression</td><td>Linear</td><td>MSE or MAE</td></tr></table>
+<h3>Support Vector Machine (SVM)</h3>
+<p>SVM chooses a separating hyperplane with the largest margin. <b>Support vectors</b> are the closest points and determine the boundary. Hard margin requires perfect separation; soft margin permits violations using slack variables.</p>
+<div class="formula">Hard margin: minimize ½||w||² subject to yi(wᵀxi+b) ≥ 1
+Soft margin: minimize ½||w||² + CΣi ξi
+Margin width = 2/||w||</div>
+<p><b>C</b> controls the violation penalty: large C fits training points more strictly; small C allows a wider, smoother margin. Kernels (linear, polynomial, RBF) permit nonlinear boundaries via the kernel trick. SVM is sensitive to feature scale.</p>
+<h3>Classification evaluation</h3>
+<table class="keep">
+<tr><th>Actual \ Predicted</th><th>Positive</th><th>Negative</th></tr>
+<tr><th>Positive</th><td><b>TP</b> — correctly detected positive</td><td><b>FN</b> — missed positive</td></tr>
+<tr><th>Negative</th><td><b>FP</b> — false alarm</td><td><b>TN</b> — correctly rejected negative</td></tr>
+</table>
+<ul><li><b>Accuracy:</b> overall correctness; misleading with severe class imbalance.</li><li><b>Precision:</b> of predicted positives, how many are real. Important when false alarms are costly.</li><li><b>Recall/sensitivity/TPR:</b> of actual positives, how many found. Important when misses are costly.</li><li><b>Specificity/TNR:</b> of actual negatives, how many rejected.</li><li><b>F1:</b> harmonic mean of precision and recall; useful when both matter.</li><li><b>ROC/AUC:</b> ROC plots TPR against FPR across thresholds; AUC summarizes ranking quality.</li></ul>
+<p><b>Do not use RMSE as the primary classification metric:</b> RMSE measures numeric distance between predicted values and labels, whereas classification concerns class decisions/probabilities and error costs. Use a confusion matrix, precision/recall/F1, ROC-AUC or log loss instead.</p>
+<h3>Mini numerical patterns</h3>
+<div class="card"><b>Sigmoid:</b> if z = 0, σ(z) = 0.5; if z is strongly positive, p approaches 1; if strongly negative, p approaches 0. For a threshold of 0.5, z ≥ 0 predicts class 1.</div>
+<div class="card"><b>ANN forward pass:</b> calculate each neuron’s weighted sum z = wᵀx+b, apply its activation, pass the result to the next layer, then compute the output loss. Backpropagation computes how much each weight contributed to that loss and updates it in the opposite gradient direction.</div>
+
+<h2>6. Unit 5 — clustering</h2>
+<p>Clustering is unsupervised: there are no trusted class labels to score against. A good clustering has high within-cluster similarity and low between-cluster similarity, but “good” depends on the application.</p>
+<h3>Distances</h3>
+<p>Euclidean works for geometric numeric data; Manhattan is less dominated by a single coordinate; cosine focuses on direction and is common for text. Scale features first when units or ranges differ.</p>
+<h3>k-means</h3>
+<p>k-means partitions observations into K clusters around centroids by minimizing within-cluster sum of squares.</p>
+<ol><li>Choose K and initialize centroids (randomly or k-means++).</li><li>Assign each point to its closest centroid.</li><li>Recompute each centroid as the mean of assigned points.</li><li>Repeat assignment/update until centroids or assignments stabilize.</li></ol>
+<p>It is fast but sensitive to initialization and outliers; it prefers roughly spherical, similarly sized clusters. It can stop at a local minimum. Empty clusters need reinitialization. Select K with the elbow method or silhouette score.</p>
+<h3>Hierarchical clustering</h3>
+<p><b>Agglomerative</b> clustering starts with one cluster per point and repeatedly merges the closest pair, producing a dendrogram. Cut the dendrogram at a chosen height to obtain clusters.</p>
+<table><tr><th>Linkage</th><th>Inter-cluster distance</th><th>Characteristic</th></tr><tr><td>Single</td><td>Minimum pairwise distance</td><td>Can create chaining.</td></tr><tr><td>Complete</td><td>Maximum pairwise distance</td><td>Prefers compact clusters.</td></tr><tr><td>Average</td><td>Average pairwise distance</td><td>Middle ground.</td></tr><tr><td>Ward</td><td>Increase in within-cluster variance</td><td>Often compact, spherical groups.</td></tr></table>
+<p>Unlike k-means, hierarchical merges are generally irreversible. Unlike supervised classification, ordinary accuracy is unavailable without ground-truth labels.</p>
+<p><b>Numerical linkage template:</b> begin with singleton clusters and write the pairwise distance matrix. For single linkage use the minimum cross-pair distance; for complete linkage use the maximum; for average linkage use the mean. Merge the closest pair, update its distances using the chosen rule, and repeat. The dendrogram records each merge height; cut it horizontally to choose the requested number of clusters.</p>
+
+<h2>7. Official practicals — what to say in a viva</h2>
+<h3>Reusable Python experiment answer</h3>
+<div class="formula">1. Load public/UCI or data.gov.in dataset.
+2. Inspect shape, data types, missing values, outliers and target balance.
+3. Encode categorical variables and impute missing values.
+4. Split train/test; stratify classification if appropriate.
+5. Fit scaler, selector and PCA on training data only.
+6. Train model; tune hyperparameters with k-fold CV.
+7. Predict on test data and report suitable metrics.
+8. Compare models, check overfitting, set random_state and document limitations.</div>
+<table>
+<tr><th>Official model</th><th>One-line implementation/viva anchor</th><th>Metric/report</th></tr>
+<tr><td>Naïve Bayes</td><td>Estimate prior and class-conditional likelihood; choose largest posterior.</td><td>Accuracy, precision, recall, F1, AUC.</td></tr>
+<tr><td>Simple/multiple linear regression</td><td>Fit one or many predictors by minimizing squared residuals.</td><td>MSE, R² (also RMSE/MAE).</td></tr>
+<tr><td>Polynomial regression</td><td>Expand features with powers/interactions, then fit linear regression.</td><td>MSE, R²; watch overfit.</td></tr>
+<tr><td>Lasso/Ridge</td><td>Add L1/L2 penalty; tune λ with CV.</td><td>MSE, R²; mention coefficient shrinkage.</td></tr>
+<tr><td>Logistic regression</td><td>Sigmoid maps linear score to probability.</td><td>Confusion metrics, ROC/AUC.</td></tr>
+<tr><td>Artificial Neural Network (ANN/MLP)</td><td>Forward pass, loss, backpropagation and weight updates.</td><td>Classification or regression metrics.</td></tr>
+<tr><td>k-NN</td><td>Scale, find nearest k samples, vote.</td><td>Confusion metrics.</td></tr>
+<tr><td>Decision tree</td><td>Recursively choose high-gain/low-impurity splits.</td><td>Confusion metrics; depth/pruning.</td></tr>
+<tr><td>SVM</td><td>Maximize margin; use soft margin/kernel when needed.</td><td>Confusion metrics, ROC/AUC.</td></tr>
+<tr><td>k-means</td><td>Alternate nearest-centroid assignment and mean update.</td><td>Inertia/silhouette; qualitative validation.</td></tr>
+<tr><td>Hierarchical</td><td>Repeatedly merge clusters and read a dendrogram.</td><td>Silhouette/dendrogram/application fit.</td></tr>
+</table>
+<h3>Cross-validation</h3>
+<p>In k-fold cross-validation, split training data into k folds. Train on k−1 folds and validate on the held-out fold; repeat k times and average the score. It uses every training observation for validation exactly once. The test set must remain untouched until final reporting. For classification, stratified folds preserve class proportions.</p>
+<table class="keep"><tr><th>Validation method</th><th>Use</th><th>Trade-off / bias–variance view</th></tr><tr><td>Hold-out</td><td>One train/validation split.</td><td>Fast, but validation score can have high variance and depends strongly on one split.</td></tr><tr><td>k-fold CV</td><td>Rotate through k validation folds.</td><td>Usually more stable than one hold-out; costs k fits and has a useful bias–variance compromise.</td></tr><tr><td>Leave-one-out</td><td>Each observation is a validation fold.</td><td>Uses almost all data for each fit and tends toward low bias, but can be computationally expensive and high variance.</td></tr></table>
+<h3>Common practical traps</h3>
+<ul><li>Scaling before splitting → leakage.</li><li>Using test data to choose k, λ, depth or C → biased test score.</li><li>Reporting only accuracy for imbalanced classes → incomplete evaluation.</li><li>Using k-means without scaling or checking K → misleading clusters.</li><li>Forgetting that the intercept is normally not regularized.</li><li>Calling PCA feature selection → technically incorrect; PCA is extraction.</li><li>Calling k-NN “trained” like a parametric model → it is instance-based/lazy.</li></ul>
+
+<h2>8. High-probability viva bank — answer in 20 seconds</h2>
+<div class="columns">
+<div class="card"><b>What is overfitting?</b><br>Low training error but high test error because the model learned noise or overly specific patterns. Use regularization, simpler models, more data, pruning, dropout or cross-validation.</div>
+<div class="card"><b>Why split data?</b><br>To estimate performance on unseen data. Training fits parameters; validation tunes choices; test gives the final unbiased-ish estimate.</div>
+<div class="card"><b>Why scale k-NN?</b><br>Distance is dominated by large-range features otherwise, so “nearest” becomes arbitrary.</div>
+<div class="card"><b>Why scale trees less?</b><br>Threshold comparisons within a feature are invariant to monotonic rescaling; distance-based and gradient methods are not.</div>
+<div class="card"><b>Why is Bayes naïve?</b><br>It assumes features are conditionally independent given the class, simplifying likelihood estimation.</div>
+<div class="card"><b>What fixes zero likelihood?</b><br>Laplace/additive smoothing; compute log probabilities to avoid numerical underflow.</div>
+<div class="card"><b>Why sigmoid?</b><br>It maps a real-valued score to (0,1), interpretable as a probability for binary logistic regression.</div>
+<div class="card"><b>Why not linear regression for classes?</b><br>It is unbounded and does not naturally produce calibrated class probabilities.</div>
+<div class="card"><b>Why can’t one perceptron solve XOR?</b><br>XOR is not linearly separable; a single straight boundary cannot separate its classes.</div>
+<div class="card"><b>What is backpropagation?</b><br>The chain-rule method that sends the output error backward to compute each weight’s gradient.</div>
+<div class="card"><b>What are support vectors?</b><br>The training points closest to the SVM boundary; they determine the maximum-margin hyperplane.</div>
+<div class="card"><b>Effect of larger C in SVM?</b><br>Violations are penalized more, so training errors are tolerated less; the margin may become narrower.</div>
+<div class="card"><b>Ridge vs Lasso?</b><br>Ridge uses squared coefficients and smoothly shrinks; Lasso uses absolute coefficients and can produce exact zeros.</div>
+<div class="card"><b>What does PCA optimize?</b><br>Variance captured by orthogonal directions, not necessarily prediction accuracy.</div>
+<div class="card"><b>How choose K in k-means?</b><br>Use domain knowledge, elbow curve or silhouette score; also inspect whether clusters make sense.</div>
+<div class="card"><b>k-NN vs k-means?</b><br>k-NN is supervised and predicts labels using neighbours; k-means is unsupervised and learns centroids.</div>
+<div class="card"><b>Precision vs recall?</b><br>Precision asks “of predicted positives, how many are correct?” Recall asks “of actual positives, how many did we find?”</div>
+<div class="card"><b>Medical screening: metric?</b><br>Usually prioritize recall/sensitivity to reduce missed positives, while monitoring specificity and precision.</div>
+<div class="card"><b>What is AUC?</b><br>The area under the ROC curve; it summarizes ranking across thresholds, with 0.5 roughly random and 1 ideal.</div>
+<div class="card"><b>Why use CV?</b><br>It reduces dependence on one validation split and helps compare/tune models on training data.</div>
+<div class="card"><b>What is bias–variance?</b><br>Bias is systematic error from an overly simple model; variance is sensitivity to the sample. Good generalization balances both.</div>
+<div class="card"><b>Why use a pipeline?</b><br>It ties preprocessing and model fitting together, helping apply the same transformations and preventing CV leakage.</div>
+</div>
+
+<h2>9. Numerical answer templates</h2>
+<h3>Confusion-matrix word problem</h3>
+<ol><li>Write rows as actual and columns as predicted.</li><li>Place counts carefully: actual positive predicted positive = TP; actual positive predicted negative = FN; actual negative predicted positive = FP; actual negative predicted negative = TN.</li><li>Substitute in accuracy, precision, recall, specificity, F1 and FPR. State which error matters in context.</li></ol>
+<h3>Naïve Bayes table</h3>
+<ol><li>Compute each prior P(C).</li><li>For the query, compute each conditional P(xj|C).</li><li>Multiply prior × all conditionals for each class.</li><li>Compare unnormalized posteriors; the denominator P(X) is common, so it can be omitted for the winning class.</li><li>Mention smoothing if any count is zero.</li></ol>
+<h3>One gradient-descent iteration</h3>
+<ol><li>Make a row table with x, y, prediction and error.</li><li>Include x0 = 1 for the intercept.</li><li>Sum error·feature for each parameter, divide by m.</li><li>Multiply by α and subtract from the old parameter.</li><li>Recalculate cost if requested; explain that the update moves opposite the gradient.</li></ol>
+<h3>k-means iteration</h3>
+<ol><li>Write current centroids.</li><li>Calculate each point’s distances to all centroids.</li><li>Assign to the smallest distance.</li><li>Take the coordinate-wise mean within each cluster.</li><li>Repeat; stop when assignments/centroids do not change.</li></ol>
+<h3>Decision-tree split</h3>
+<ol><li>Calculate parent entropy/Gini.</li><li>For each candidate split, calculate each child impurity.</li><li>Take the weighted child impurity.</li><li>Choose maximum information gain (or minimum weighted Gini).</li></ol>
+
+<h2>10. Final 30-second recall card</h2>
+<p class="center"><b>Learn → preprocess without leakage → optimize a loss → validate → test → explain the metric.</b></p>
+<table>
+<tr><th>Topic</th><th>Trigger words to recall</th></tr>
+<tr><td>Introduction</td><td>features, target, supervised labels, unsupervised structure, RL reward, generalization.</td></tr>
+<tr><td>Preprocessing</td><td>standardize, normalize, select vs extract, PCA = center → covariance → eigenvectors → project.</td></tr>
+<tr><td>Regression</td><td>ŷ, MSE, RSS, normal equation, GD opposite gradient, polynomial, L1/L2, R².</td></tr>
+<tr><td>Classification</td><td>entropy/gini, Bayes × prior, sigmoid, distance vote, XOR, backprop chain rule, margin/support vectors.</td></tr>
+<tr><td>Metrics</td><td>TP/TN/FP/FN, precision, recall, specificity, F1, ROC/AUC; choose metric by error cost.</td></tr>
+<tr><td>Clustering</td><td>distance, assign/update, initialization, elbow/silhouette, linkage/dendrogram.</td></tr>
+<tr><td>Practicals</td><td>split first, fit transforms on train, CV for tuning, final test once, report MSE/R² or classification metrics.</td></tr>
+</table>
+<div class="tip"><b>Viva technique:</b> Start with a one-sentence definition, give the core equation or steps, then state one advantage and one limitation. If asked for a numerical answer, write the formula first, substitute clearly, and interpret the result in words.</div>
+<p class="small">Local reading pointers: Mitchell Ch. 1/4; ISLR Ch. 3–10; Alpaydin Ch. 1, 7–13; Flach Ch. 2/8/9; Bishop Ch. 4–5/12; Raschka Ch. 2–6/10–12. Official syllabus: <code>guidelines_ML.pdf</code>.</p>
+</body>
+</html>

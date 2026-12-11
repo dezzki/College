@@ -1,0 +1,68 @@
+<section class="chapter" id="metrics" data-title="10 · Classification Metrics" data-time="22 min">
+  <h2>10 — Classification Evaluation Metrics</h2>
+  <p class="lead">Every classifier answer ends here. Build the 2×2 table correctly and the rest is arithmetic. The examiner is checking whether you know which error matters, not just whether you can divide.</p>
+
+  <h3>10.1 The confusion matrix</h3>
+  <table>
+    <thead><tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Actual positive</strong></td><td>TP — correctly detected</td><td>FN — missed positive</td></tr>
+      <tr><td><strong>Actual negative</strong></td><td>FP — false alarm</td><td>TN — correctly rejected</td></tr>
+    </tbody>
+  </table>
+
+  <div class="formula">
+    Accuracy = (TP + TN) / N &nbsp;&nbsp; Error = (FP + FN) / N<br>
+    Precision = TP / (TP + FP) &nbsp;&nbsp; Recall = TPR = TP / (TP + FN)<br>
+    Specificity = TNR = TN / (TN + FP) &nbsp;&nbsp; FPR = FP / (FP + TN)<br>
+    F1 = 2PR / (P + R) &nbsp;&nbsp; Jaccard = TP / (TP + FP + FN)
+  </div>
+
+  <h3>10.2 Worked PYQ — 2024 Q1(a)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 6000 patients; 5000 actually negative, 1000 actually positive. Of the positive patients, 700 test positive; of the negative patients, 200 test positive.</p>
+    <table>
+      <thead><tr><th></th><th>Predicted +</th><th>Predicted −</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Actual +</td><td><strong>TP = 700</strong></td><td>FN = 300</td><td>1000</td></tr>
+        <tr><td>Actual −</td><td>FP = 200</td><td><strong>TN = 4800</strong></td><td>5000</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      TPR / Sensitivity = 700/1000 = 0.70<br>
+      FPR = 200/5000 = 0.04<br>
+      Specificity = 4800/5000 = 0.96<br>
+      Accuracy = 5500/6000 = 0.9167<br>
+      Precision = 700/900 = 0.7778<br>
+      F1 = 2(0.70)(0.7778)/(1.4778) = 0.7368
+    </div>
+    <div class="answer">TP=700, TN=4800, FP=200, FN=300; TPR=0.70, FPR=0.04, specificity=0.96, accuracy=91.67%.</div>
+  </div>
+
+  <h3>10.3 Which metric when</h3>
+  <table>
+    <thead><tr><th>Situation</th><th>Metric to prioritise</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td>Medical screening</td><td>Recall / sensitivity</td><td>Missing a sick patient is worse than a false alarm</td></tr>
+      <tr><td>Spam filter</td><td>Precision</td><td>Flagging a real email as spam is costly</td></tr>
+      <tr><td>Balanced importance</td><td>F1</td><td>Harmonic mean of precision and recall</td></tr>
+      <tr><td>Ranking across thresholds</td><td>ROC-AUC</td><td>Threshold-independent; 0.5 ≈ random, 1 = perfect</td></tr>
+      <tr><td>Imbalanced classes</td><td>Recall, precision, F1, AUC</td><td>Accuracy is dominated by the majority class</td></tr>
+    </tbody>
+  </table>
+  <p><strong>ROC curve:</strong> plots TPR against FPR as the threshold moves. <strong>AUC</strong> is the area under it; it summarises ranking quality but does not choose an operating point.</p>
+
+  <h3>10.4 Viva answers</h3>
+  <details class="qa star"><summary>Precision vs recall?</summary><div class="ans">Precision asks: of the points predicted positive, how many are actually positive? Recall asks: of the actual positives, how many did we find? Precision penalises false alarms; recall penalises misses.</div></details>
+  <details class="qa star"><summary>Why is accuracy misleading on imbalanced data?</summary><div class="ans">With 99% negatives, always predicting negative gives 99% accuracy and zero recall. The majority class dominates the numerator, so accuracy hides the failure to detect the minority class.</div></details>
+  <details class="qa"><summary>What is AUC?</summary><div class="ans">The area under the ROC curve. It is the probability that a randomly chosen positive is ranked above a randomly chosen negative. 0.5 is random, 1.0 is perfect; it is threshold-independent.</div></details>
+  <details class="qa"><summary>What is the F1 score?</summary><div class="ans">The harmonic mean of precision and recall: 2PR/(P+R). It is high only when both are high, so it is useful when false positives and false negatives both matter.</div></details>
+  <details class="qa"><summary>What is Jaccard index?</summary><div class="ans">Intersection over union for the positive class: TP/(TP+FP+FN). It penalises both false positives and false negatives and is common for segmentation and set overlap.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> placing the counts in the wrong cells. “Actual positive, predicted negative” is FN, never TN. Write the matrix first, then substitute; do not compute from prose directly.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 7 minutes</h4>
+    <p>Close the page. Draw the 2×2 matrix and write all seven formulas. Redo the 2024 problem. Then answer aloud: for a cancer screening test, which metric do you maximise, and why?</p>
+  </div>
+</section>

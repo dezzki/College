@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering (DSC) — PYQ Analysis &amp; Syllabus-Based Question Bank</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#faf9f7; --panel:#f3f1ed; --panel-2:#eceae5;
+    --ink:#2a2926; --strong-ink:#171614; --muted:#6b665d;
+    --accent:#1f5c85; --accent-contrast:#ffffff; --accent-soft:#e8f0f7;
+    --accent-heading:#c6dcef;
+    --border:#ddd8d0; --row-alt:#f4f2ee;
+    --repeat-bg:#faf3dc; --repeat-border:#a6840c; --repeat-ink:#57430a;
+    --none-bg:#fbeae8; --none-border:#b03a30; --none-ink:#7a251e;
+    --warn-bg:#faf0dd; --warn-border:#b26a15; --warn-ink:#6b4a10;
+    --code-bg:#f0eeea; --code-ink:#33322f;
+    --card:#ffffff; --card-ink:#2a2926;
+    --shadow:0 1px 2px rgba(40,35,25,.06), 0 1px 6px rgba(40,35,25,.05);
+    --chip1:#0b5e54; --chipbg1:rgba(14,122,109,.13);
+    --chip2:#3d4f9e; --chipbg2:rgba(74,95,181,.13);
+    --chip3:#4a7512; --chipbg3:rgba(77,124,15,.15);
+    --chip4:#a04a25; --chipbg4:rgba(180,85,45,.14);
+    --btn-bg:#ffffff; --btn-ink:#3a3833; --btn-border:#cfcabf;
+    --tablehead:#1f5c85; --tablehead-ink:#ffffff;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg:#16181d; --panel:#1d2027; --panel-2:#23262f;
+    --ink:#d5d2cb; --strong-ink:#eceae3; --muted:#9d9991;
+    --accent:#8db8d8; --accent-contrast:#10161c; --accent-soft:#222b35;
+    --accent-heading:#b9d4ea;
+    --border:#2f333c; --row-alt:#1b1e25;
+    --repeat-bg:#292514; --repeat-border:#8d7a2c; --repeat-ink:#d3c17c;
+    --none-bg:#2c211f; --none-border:#b57168; --none-ink:#dda49b;
+    --warn-bg:#2a241a; --warn-border:#a97f43; --warn-ink:#d3b98a;
+    --code-bg:#101319; --code-ink:#c9cfd9;
+    --card:#1c1f26; --card-ink:#d5d2cb;
+    --shadow:none;
+    --chip1:#6fd2c2; --chipbg1:rgba(96,214,193,.14);
+    --chip2:#98a5ea; --chipbg2:rgba(146,160,232,.14);
+    --chip3:#a8c974; --chipbg3:rgba(163,199,109,.14);
+    --chip4:#e0a184; --chipbg4:rgba(232,161,132,.13);
+    --btn-bg:#23262f; --btn-ink:#d5d2cb; --btn-border:#3a3f4b;
+    --tablehead:#243242; --tablehead-ink:#c6dcef;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 17px;
+    margin: 0;
+    padding: 1.6rem 1rem;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    min-width: 0;
+  }
+  h1 {
+    font-size: 1.65rem; line-height: 1.35;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: .5rem; color: var(--accent);
+  }
+  h2 {
+    font-size: 1.3rem; color: var(--tablehead-ink);
+    background: var(--tablehead);
+    padding: .55rem .85rem; border-radius: 6px;
+    margin-top: 2.4rem;
+    scroll-margin-top: 1rem;
+  }
+  h3 {
+    font-size: 1.14rem; color: var(--accent);
+    background: var(--accent-soft);
+    padding: .5rem .75rem;
+    border-left: 5px solid var(--accent);
+    border-radius: 3px;
+    margin-top: 2.1rem;
+    scroll-margin-top: 1rem;
+  }
+  h4 {
+    font-size: 1.03rem; color: var(--strong-ink);
+    margin-top: 1.7rem; margin-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .3rem;
+    scroll-margin-top: 1rem;
+  }
+  p, li { margin: .4rem 0; }
+  ul { padding-left: 1.35rem; }
+  ol { padding-left: 1.35rem; }
+  li { margin: .38rem 0; }
+  strong { color: var(--strong-ink); }
+  a { color: var(--accent); }
+  code {
+    font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .87em;
+    background: var(--code-bg); color: var(--code-ink);
+    border: 1px solid var(--border); border-radius: 3px;
+    padding: .05em .3em;
+  }
+  pre {
+    font-family: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .85rem;
+    background: var(--code-bg); color: var(--code-ink);
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: .8rem 1rem; overflow-x: auto; line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Syllabus-topic summary blockquotes */
+  blockquote.syllabus {
+    margin: .8rem 0; padding: .65rem 1rem;
+    background: var(--panel); color: var(--muted);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-style: italic; font-size: .93rem; line-height: 1.6;
+  }
+  blockquote.syllabus p { margin: 0; }
+
+  /* Callout boxes */
+  .callout {
+    padding: .55rem .9rem; margin: .7rem 0;
+    border-radius: 0 6px 6px 0;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .callout p { margin: 0; }
+  .repeated { background: var(--repeat-bg); border-left: 5px solid var(--repeat-border); color: var(--repeat-ink); }
+  .repeated strong { color: var(--repeat-ink); }
+  .none { background: var(--none-bg); border-left: 5px solid var(--none-border); color: var(--none-ink); }
+  .none strong { color: var(--none-ink); }
+  .warn { background: var(--warn-bg); border-left: 5px solid var(--warn-border); color: var(--warn-ink); font-size: .93rem; }
+  .warn strong { color: var(--warn-ink); }
+  .note {
+    color: var(--muted); font-style: italic; font-size: .92rem;
+    margin: .25rem 0 .6rem 1.4rem;
+  }
+  .marks { font-style: italic; white-space: nowrap; }
+  .tally {
+    background: var(--accent-soft); border: 1px solid var(--accent);
+    border-radius: 8px; padding: .85rem 1.05rem;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .tally p { margin: 0; }
+
+  /* Tables */
+  table {
+    border-collapse: collapse; width: 100%;
+    margin: .8rem 0; font-size: .93rem;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  th, td { border: 1px solid var(--border); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: var(--tablehead); color: var(--tablehead-ink); font-weight: 600; }
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+
+  /* Inline table of contents (fallback / print / no-JS) */
+  nav.toc {
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--panel);
+    padding: .8rem 1.2rem; margin: 1.5rem 0;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  nav.toc h2 { font-size: 1.05rem; background: none; color: var(--accent); padding: 0; margin: 0 0 .4rem 0; border: none; }
+  nav.toc ul { list-style: none; padding-left: 0; margin: 0; }
+  nav.toc > ul > li { margin: .3rem 0; font-weight: 600; }
+  nav.toc ul ul { padding-left: 1.3rem; font-weight: normal; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+
+  /* Fixed UI chrome */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--accent); z-index: 90;
+  }
+  #themeToggle, #sbToggle, #toTop {
+    position: fixed; z-index: 80;
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg); color: var(--btn-ink);
+    border-radius: 10px; cursor: pointer;
+    font-size: 1.05rem; line-height: 1; padding: .5rem .62rem;
+    box-shadow: var(--shadow);
+  }
+  #themeToggle { top: .8rem; right: .9rem; }
+  #sbToggle { top: .8rem; left: .9rem; display: none; }
+  #toTop {
+    bottom: 1.2rem; right: 1.2rem;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  #toTop.show { opacity: .92; pointer-events: auto; }
+  #scrim { display: none; }
+
+  /* Sidebar (built by JS from the inline TOC) */
+  aside#sidebar { display: none; }
+  aside#sidebar .toc { border: none; background: none; padding: .4rem .2rem; margin: .6rem 0; }
+  aside#sidebar .toc > ul > li { margin: .35rem 0; }
+  aside#sidebar a {
+    display: block; color: var(--muted); text-decoration: none;
+    padding: .16rem .5rem; border-radius: 6px;
+    border-left: 3px solid transparent;
+    font-size: .9rem; line-height: 1.45;
+  }
+  aside#sidebar > div > .toc > ul > li > a { font-weight: 700; color: var(--accent); }
+  aside#sidebar a:hover { color: var(--accent); background: var(--accent-soft); }
+  aside#sidebar a.active {
+    color: var(--accent); font-weight: 700;
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  aside#sidebar .sbTitle {
+    font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); padding: .2rem .5rem .5rem; border-bottom: 1px solid var(--border); margin-bottom: .4rem;
+  }
+  aside#sidebar ul ul { padding-left: .8rem; }
+
+  @media (min-width: 1100px) {
+    body { display: flex; align-items: flex-start; padding: 1.6rem 0 3rem; }
+    main { margin: 0 auto; padding: 0 2.4rem; }
+    aside#sidebar.ready {
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh;
+      width: 300px; flex: none;
+      overflow-y: auto; overscroll-behavior: contain;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 1rem .8rem;
+    }
+    aside#sidebar.ready .sbTitle { position: sticky; top: -1rem; background: var(--panel); margin-top: -.2rem; padding-top: .8rem; }
+  }
+  @media (max-width: 1099px) {
+    aside#sidebar.ready {
+      display: block; position: fixed; top: 0; bottom: 0; left: 0;
+      width: min(320px, 86vw);
+      transform: translateX(-103%);
+      transition: transform .25s ease;
+      z-index: 70; overflow-y: auto; overscroll-behavior: contain;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 1rem .9rem;
+    }
+    aside#sidebar.open { transform: none; box-shadow: 0 0 40px rgba(0,0,0,.45); }
+    #scrim.show {
+      display: block; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); z-index: 60;
+    }
+    #sbToggle { display: block; }
+  }
+
+  /* Question cards + year chips (applied by JS) */
+  main ul:has(> li.q) { list-style: none; padding-left: 0; }
+  main li.q {
+    background: var(--card); color: var(--card-ink);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: .6rem .85rem; margin: .55rem 0;
+    box-shadow: var(--shadow);
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  li.q strong.tag {
+    display: inline-block;
+    font-size: .78rem; font-weight: 700;
+    padding: .08rem .55rem; border-radius: 999px;
+    letter-spacing: .02em; white-space: nowrap;
+  }
+  li.q[data-year="2022"] strong.tag { color: var(--chip1); background: var(--chipbg1); }
+  li.q[data-year="2023"] strong.tag { color: var(--chip2); background: var(--chipbg2); }
+  li.q[data-year="2024"] strong.tag { color: var(--chip3); background: var(--chipbg3); }
+  li.q[data-year="2025"] strong.tag { color: var(--chip4); background: var(--chipbg4); }
+
+  /* Frequency badge injected into topic headings */
+  h4 .freq-badge {
+    display: inline-block; vertical-align: middle;
+    font-size: .72rem; font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: .14rem .6rem; margin-left: .5rem;
+  }
+  h4 .freq-badge.hot {
+    color: var(--repeat-ink); background: var(--repeat-bg);
+    border-color: var(--repeat-border);
+  }
+
+  footer {
+    margin-top: 3rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-style: italic; font-size: .9rem;
+  }
+
+  @media print {
+    #sidebar, #themeToggle, #sbToggle, #toTop, #progress, #scrim { display: none !important; }
+    body { display: block; padding: 0; font-size: 11pt; background: #fff; font-family: Georgia, "Times New Roman", serif; }
+    main { max-width: none; padding: 0; }
+    :root, html[data-theme="dark"] {
+      --bg:#fff; --panel:#f5f5f4; --ink:#111; --strong-ink:#000; --muted:#444;
+      --accent:#1a4f75; --accent-soft:#eaf2f8; --border:#bbb; --row-alt:#f5f5f5;
+      --repeat-bg:#fdf6e3; --repeat-border:#a6840c; --repeat-ink:#4a3a06;
+      --none-bg:#fdecea; --none-border:#b03a30; --none-ink:#7a251e;
+      --warn-bg:#fdf3e0; --warn-border:#b26a15; --warn-ink:#5d3f0b;
+      --card:#fff; --shadow:none; --code-bg:#f2f2f2; --code-ink:#111;
+      --tablehead:#1a4f75; --tablehead-ink:#fff;
+      --chip1:#0b5e54; --chip2:#3d4f9e; --chip3:#4a7512; --chip4:#a04a25;
+    }
+    h2 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h3 { break-after: avoid; page-break-after: avoid; }
+    h4 { break-after: avoid; page-break-after: avoid; }
+    table, .callout, blockquote.syllabus, pre, nav.toc, .tally, li.q {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    tr, li { break-inside: avoid; page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+    nav.toc a::after { content: ""; }
+  }
+</style>
+<script>
+(function () {
+  try {
+    var t = null;
+    try { t = localStorage.getItem('pyq-theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = t;
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+})();
+</script>
+</head>
+<body>
+<div id="progress"></div>
+<button id="sbToggle" aria-label="Toggle contents menu" title="Contents">&#9776;</button>
+<button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode (press D)">&#127769;</button>
+<div id="scrim"></div>
+<aside id="sidebar" aria-label="Contents"><div id="sidebarInner"></div></aside>
+<button id="toTop" aria-label="Back to top" title="Back to top">&#8593;</button>
+<main>
+
+<h1 id="top">Software Engineering (DSC) — PYQ Analysis &amp; Syllabus-Based Question Bank</h1>
+
+<p><strong>Syllabus authority:</strong> NEP B.Sc. (Hons.) Computer Science — Guidelines for DSC-15 <em>Software Engineering</em>, Sem V (July 2024 onwards), dated 30th July 2024.<br>
+<strong>Papers analysed (4):</strong></p>
+
+<table>
+  <thead>
+    <tr><th>Year</th><th>Paper Sr. No.</th><th>Unique Paper Code</th><th>Semester</th><th>Marks</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2022</td><td>1370 A</td><td>32341402</td><td>IV</td><td>75</td></tr>
+    <tr><td>2023</td><td>4679 E</td><td>32341402</td><td>IV</td><td>75</td></tr>
+    <tr><td>2024</td><td>2998 H</td><td>32341402</td><td>IV</td><td>75</td></tr>
+    <tr><td>2025</td><td>4271 H</td><td>2343012010 (DSE/GE)</td><td>IV</td><td>90</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Method notes (transparency):</strong></p>
+<ul>
+  <li>The four question papers are scanned images; text was recovered via OCR (300 dpi + Tesseract). Obvious OCR character errors were normalized (e.g. <code>ts</code> → <code>is</code>, <code>Vicw</code> → <code>View</code>, <code>(1-3)</code> → <code>(1+3)</code>); wording is otherwise preserved as printed. One question is marked <strong>[OCR reconstructed]</strong> where OCR damage required light reconstruction (2025 · Q5 (b)); the 2025 · Q6 (a) code segment and the 2025 · Q3 (a) FP table are flagged inline as low-confidence OCR; the 2024 · Q4 mark allocation was unreadable in OCR and is flagged inline.</li>
+  <li>2022 <strong>Q4</strong> refers to a flow graph supplied as an image in the paper; 2023 <strong>Q2</strong> likewise.</li>
+  <li><strong>Counting convention</strong> (for all tallies): every independently answerable question part (roman numeral / lettered subpart) = 1 item. A single question whose five terms all belong to one topic is counted as 1 item (2022 Q2). A "differentiate" question whose parts span different units is counted part-by-part (2023 Q7). A choose-any-four question is counted option-by-option (2024 Q7, options a–e). A question spanning two topics is counted <strong>once</strong> at its primary topic and cross-referenced elsewhere — never double-counted.</li>
+  <li>Original question numbering is preserved exactly as printed (including Q1 sub-parts (i), (ii)… and Section B numbering 2–8).</li>
+</ul>
+
+<div class="tally">
+<p><strong>Final tally (audit):</strong> 2022 = 20 items · 2023 = 24 items · 2024 = 26 items · 2025 = 22 items → <strong>92 total</strong> = <strong>88 In-Syllabus</strong> (Part 1) + <strong>2 Out-of-Syllabus</strong> (Part 2) + <strong>2 Ambiguous</strong> (Part 3). ✔ Every extracted item appears in exactly one part.</p>
+</div>
+
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#part1">PART 1: Syllabus-Based Question Bank</a>
+      <ul>
+        <li><a href="#unit1">Unit 1: Introduction</a></li>
+        <li><a href="#unit2">Unit 2: Software Requirements Analysis and Specifications</a></li>
+        <li><a href="#unit3">Unit 3: Design Modeling</a></li>
+        <li><a href="#unit4">Unit 4: Software Metrics and Project Estimations</a></li>
+        <li><a href="#unit5">Unit 5: Quality Control and Risk Management</a></li>
+        <li><a href="#unit6">Unit 6: Software Testing</a></li>
+      </ul>
+    </li>
+    <li><a href="#part2">PART 2: Out-of-Syllabus Questions</a></li>
+    <li><a href="#part3">PART 3: Ambiguous / Partially Covered Questions</a></li>
+    <li><a href="#part4">PART 4: PYQ Frequency Analysis</a></li>
+  </ul>
+</nav>
+
+<hr>
+
+<h2 id="part1">PART 1: SYLLABUS-BASED QUESTION BANK</h2>
+
+<h3 id="unit1">Unit 1: Introduction</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: SE – A Layered Approach (Ch 1-1.2); Software Process – Process Framework, Umbrella Activities (Ch 1-1.3, excl. 1.3.3); Process Models – Waterfall, Evolutionary process Models (Prototyping, Spiral) (Ch 2-2.1, 2.5.1–2.5.3); Introduction to Agile, Agile Model – Scrum (Ch 3-3.1, 3.4); Incremental Model (Ch 2-2.3.1 [2]).</p></blockquote>
+
+<h4 id="topic-1-1">Topic 1.1 — Software Engineering: A Layered Technology / Introduction</h4>
+
+<div class="callout repeated"><p><strong>🔁 Repeated group (2× — 2022, 2024):</strong></p></div>
+<ul>
+  <li>"Software Engineering is a layered technology". Justify the given statement. <span class="marks">(5)</span> — <strong>2022 · Q1 (vii)</strong></li>
+  <li>"Software Engineering is layered technology". Justify the statement. <span class="marks">(3)</span> — <strong>2024 · Q1 (i)</strong></li>
+</ul>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>Describe any three software characteristics. <span class="marks">(3)</span> — <strong>2025 · Q1 (iii)</strong></li>
+</ul>
+<p class="note">*(Mapping note: general introductory chapter content — placed under the Unit 1 introductory topic, Ch 1.)*</p>
+
+<p><span class="freq">Frequency: 3 items (2 items in repeated group).</span></p>
+
+<h4 id="topic-1-2">Topic 1.2 — Software Process: Process Framework &amp; Umbrella Activities</h4>
+
+<ul>
+  <li>What are umbrella activities? Are they applied evenly across the software development life cycle? Justify your answer. <span class="marks">(4)</span> — <strong>2023 · Q1 (i)</strong></li>
+  <li>Briefly explain the generic process framework activities. <span class="marks">(4)</span> — <strong>2024 · Q2 (b)</strong></li>
+  <li>Discuss any three Process flows for software development. <span class="marks">(3)</span> — <strong>2024 · Q1 (v)</strong></li>
+</ul>
+<p class="note">*(Mapping note: "process flow" is Pressman's Ch 1.3 discussion of how framework activities are organized — linear/iterative/evolutionary/parallel.)*</p>
+
+<p><span class="freq">Frequency: 3 items.</span></p>
+
+<h4 id="topic-1-3">Topic 1.3 — Process Models: Waterfall</h4>
+
+<ul>
+  <li>Draw the Waterfall Model of software development and describe its phases. Also, discuss any three problems with Waterfall Model. <span class="marks">(8)</span> — <strong>2025 · Q2 (a)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 1 item.</span></p>
+
+<h4 id="topic-1-4">Topic 1.4 — Evolutionary Process Models: Prototyping</h4>
+
+<ul>
+  <li>What is a prototyping model? When is it most appropriate to use prototyping model? <span class="marks">(1+2)</span> — <strong>2022 · Q1 (i)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 1 item.</span></p>
+
+<h4 id="topic-1-5">Topic 1.5 — Evolutionary Process Models: Spiral Model</h4>
+
+<ul>
+  <li>Explain the spiral model for software development with the help of diagram. How does "project risk" factor affect this model. <span class="marks">(7)</span> — <strong>2023 · Q3 (a)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Spiral Model; cross-reference: Unit 5 — Software Risks, via the "project risk" part of the question.)*</p>
+
+<p><span class="freq">Frequency: 1 item.</span></p>
+
+<h4 id="topic-1-6">Topic 1.6 — Incremental Model</h4>
+
+<div class="callout repeated"><p><strong>🔁 Repeated group (2× — 2023, 2024):</strong></p></div>
+<ul>
+  <li>What are Incremental Process Models? Explain the use of incremental process model with the help of an example. <span class="marks">(4)</span> — <strong>2023 · Q1 (iii)</strong></li>
+  <li>A Company is developing a mobile application having 3 modules named A, B and C. Due to the urgency of launching the application, the customer wants the C module to be delivered and deployed first and then other modules may be required in successive versions. Which process model would be appropriate for this application and why? <span class="marks">(3)</span> — <strong>2024 · Q1 (iii)</strong></li>
+</ul>
+<p class="note">*(Scenario-application of the incremental model.)*</p>
+
+<p><span class="freq">Frequency: 2 items.</span></p>
+
+<h4 id="topic-1-7">Topic 1.7 — Introduction to Agile / Agile Process</h4>
+
+<div class="callout repeated"><p><strong>🔁 Agile basic assumptions (2× — 2022, 2023):</strong></p></div>
+<ul>
+  <li>State three basic assumptions which an agile process is expected to handle. <span class="marks">(3)</span> — <strong>2022 · Q1 (iv)</strong></li>
+  <li>Give three basic assumptions that an agile process is expected to handle. <span class="marks">(3)</span> — <strong>2023 · Q3 (b)</strong></li>
+</ul>
+<p class="note">*(Essentially the same question two years running.)*</p>
+
+<div class="callout repeated"><p><strong>🔁 Agility principles (2× — 2023, 2024):</strong></p></div>
+<ul>
+  <li>Explain any three agility principles. <span class="marks">(3)</span> — <strong>2023 · Q1 (iv)</strong></li>
+  <li>What is an Agile process? List any two agility principles. <span class="marks">(3)</span> — <strong>2024 · Q1 (ix)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 4 items.</span></p>
+
+<h4 id="topic-1-8">Topic 1.8 — Agile Model: Scrum</h4>
+
+<div class="callout repeated"><p><strong>🔁 Repeated group (2× — 2022, 2025):</strong></p></div>
+<ul>
+  <li>Explain any two development activities defined by the process patterns used in Scrum. <span class="marks">(4)</span> — <strong>2022 · Q1 (viii)</strong></li>
+  <li>Illustrate the Scrum process flow with a suitable diagram and describe any two activities. <span class="marks">(7)</span> — <strong>2025 · Q2 (b)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 2 items.</span></p>
+
+<hr>
+
+<h3 id="unit2">Unit 2: Software Requirements Analysis and Specifications</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: Use Case Approach (Ch 3-3.4.1, 3.4.2); SRS Document (Ch 3-3.1, 3.3.1, 3.3.2, 3.3.4*); Flow-oriented Modeling — Data Flow Modeling (Ch 3-3.2.2, excluding The Structured Analysis Method). [* 3.3.4 to be covered in Practical only.]</p></blockquote>
+
+<h4 id="topic-2-1">Topic 2.1 — Use Case Approach (Use Case Diagrams)</h4>
+
+<ul>
+  <li>Draw a use case diagram for an online shopping portal "ESHOP". The functional requirements are as given below: (users log in; Admin authenticates login details; after successful login users select products and keep them in cart; view and edit cart items; place order by calculating total amount, verified by the admin; payment through credit card after verification; payment receipt sent on mail to user). <span class="marks">(6)</span> — <strong>2022 · Q7 (a)</strong></li>
+  <li>A restaurant provides food services to the customers and generates the receipt for payment. [Functional requirements: ordered items are basic input and payment receipt the output; source/sink is the customer; customer's order placed using order id, stored in Order database; ordered items obtained from Order database and payment receipt generated; amount paid recorded in Payment database.] <strong>(b) Draw Use Case Diagram also.</strong> — <strong>2024 · Q4 (b)</strong> <em>[mark allocation garbled in OCR ("24414"); not recoverable]</em></li>
+</ul>
+<p class="note">*(Cross-reference: this is part of 2024 Q4, whose primary item 4(a) — the DFD — is listed under Topic 2.3.)*</p>
+<ul>
+  <li>A store is in the business of selling paints and hardware items. A number of reputed companies supply items to the store. [(i) New customers register after providing necessary details. (ii) Registration details stored in company's database. (iii) Ordered item details — item code, quantity, unit price — stored in customer's database. (iv) From customer's database, ordered items obtained and payment receipt issued.] <strong>Draw a Context Level Data Flow Diagram (DFD) and use case diagram for the above requirements.</strong> <span class="marks">(7)</span> — <strong>2025 · Q3 (b)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Flow-oriented Modeling (DFD) — counted once under Topic 2.3; cross-reference: Use Case Approach, since the same question also asks for a use case diagram.)*</p>
+
+<p><span class="freq">Frequency: 3 appearances (2 standalone + 1 shared item cross-referenced).</span></p>
+
+<h4 id="topic-2-2">Topic 2.2 — SRS Document &amp; Requirements (Types, Characteristics)</h4>
+
+<div class="callout repeated"><p><strong>🔁 SRS definition/characteristics (3× — every year: 2022, 2023, 2025):</strong></p></div>
+<ul>
+  <li>What is an SRS? List any 3 characteristics of SRS. <span class="marks">(1+3)</span> — <strong>2022 · Q1 (iii)</strong></li>
+  <li>What is software requirement specification (SRS)? How is it used to bridge the communication gap between the developer and the customer? <span class="marks">(5)</span> — <strong>2023 · Q8 (a)</strong></li>
+  <li>Discuss the characteristics of Good Software Requirements Specification (SRS). <span class="marks">(7)</span> — <strong>2025 · Q7 (b)</strong></li>
+</ul>
+
+<div class="callout repeated"><p><strong>🔁 Known / unknown / undreamt requirements (2× — 2022, 2024):</strong></p></div>
+<ul>
+  <li>Explain the following terms: (10) (i) Known requirements (ii) Unknown requirements (iii) Undreamt requirements (iv) Functional requirements (v) Non-functional requirements — <strong>2022 · Q2</strong></li>
+</ul>
+<p class="note">*(Counted as 1 item; all five terms belong to the requirements-types topic.)*</p>
+<ul>
+  <li>What do you understand by known, unknown and undreamt requirements? <span class="marks">(3)</span> — <strong>2024 · Q1 (ii)</strong></li>
+</ul>
+<div class="callout warn"><p>*(⚠ Mapping note: only "functional/non-functional requirements" is explicitly named in the syllabus's SRS topic; the known/unknown/undreamt triad is placed here as requirements-classification content — flagged as a judgment call.)*</p></div>
+
+<div class="callout repeated"><p><strong>🔁 Functional vs non-functional requirements (in the same topic):</strong></p></div>
+<ul>
+  <li>What is the significance of functional and non-functional requirements? Explain with the help of suitable examples. <span class="marks">(4)</span> — <strong>2023 · Q1 (v)</strong></li>
+</ul>
+<p class="note">*(Also covered by 2022 · Q2 (iv)–(v) above.)*</p>
+
+<div class="callout repeated"><p><strong>🔁 Requirement engineering steps (2× — 2024, 2025):</strong></p></div>
+<ul>
+  <li>Explain the crucial steps of requirement engineering using a diagram. <span class="marks">(6)</span> — <strong>2024 · Q2 (a)</strong></li>
+  <li>Describe the crucial process steps of requirements engineering in brief. <span class="marks">(3)</span> — <strong>2025 · Q1 (i)</strong></li>
+</ul>
+<div class="callout warn"><p>*(⚠ Mapping note: "requirement engineering" is not a named syllabus heading; mapped to the SRS Document topic (Jalote Ch 3, whose §3.1/3.3 covers requirement analysis &amp; specification). Flagged as a judgment call.)*</p></div>
+
+<p><span class="freq">Frequency: 8 items.</span></p>
+
+<h4 id="topic-2-3">Topic 2.3 — Flow-Oriented Modeling: Data Flow Diagrams (DFD) &amp; Data Dictionary</h4>
+
+<div class="callout repeated"><p><strong>🔁 Context-level + Level-1 DFD from a given scenario (4× — every year: 2022, 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>The given system computes the salary of the employees and generates the salary slip. Create context level and level 1 DFD (Data Flow Diagram) of the given system. Also draw the data dictionary of the system. <span class="marks">(10)</span> [Procedure given: basic input is the weekly timesheet; source is a worker; basic output is the pay-check; sink is a worker; employee record retrieved using employee ID contained in the timesheet; rate of payment and overtime obtained from the record; rates and regular/overtime hours used to compute pay; taxes deducted after total pay determined; tax deduction computed using tax rate file; tax deducted recorded in employee and company records; pay-check issued for net pay; amount paid recorded in company records.] — <strong>2022 · Q3</strong></li>
+</ul>
+<div class="callout warn"><p>*(⚠ Mapping note: "data dictionary" is not named in the syllabus topic line; it is asked alongside DFDs and belongs to Jalote's flow-oriented modeling discussion. Flagged as a judgment call.)*</p></div>
+<ul>
+  <li>Assume that you are asked to build a software system that: [(i) allows candidates to submit their online admission form to seek admission in a listed course and college; (ii) automatically verifies the eligibility of a candidate; (iii) provides an environment to teachers and administrators to verify the records; (iv) allows an eligible candidate to submit fee online; (v) generates acknowledgement slip for candidates; (vi) generates course-wise students' report for college authority.] Draw the following: (i) Context level diagram (0 Level DFD) (ii) Level 1 DFD (iii) Data Dictionary for the above system. <span class="marks">(3+4+4+3)</span> — <strong>2023 · Q4</strong></li>
+  <li>A restaurant provides food services to the customers and generates the receipt for payment. [Functional requirements listed — see Topic 2.1.] <strong>(a) Create a context level diagram and a level-1 Data Flow Diagram (DFD) for the system described above.</strong> — <strong>2024 · Q4 (a)</strong></li>
+  <li>A store is in the business of selling paints and hardware items... [see Topic 2.1] Draw a Context Level Data Flow Diagram (DFD) and use case diagram for the above requirements. <span class="marks">(7)</span> — <strong>2025 · Q3 (b)</strong></li>
+</ul>
+<p class="note">*(Counted once here as primary; cross-reference: Use Case Approach, Topic 2.1.)*</p>
+
+<p><span class="freq">Frequency: 4 items.</span></p>
+
+<hr>
+
+<h3 id="unit3">Unit 3: Design Modeling</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: Translating Requirements model into Design Model, The Design Process (Ch 5-5.1 to 5.4.1); Design Concepts — Abstraction, Modularity, Functional Independence; Structure Charts.</p></blockquote>
+
+<h4 id="topic-3-1">Topic 3.1 — The Design Process (Design objectives; conceptual vs technical design; top-down/bottom-up strategies)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Conceptual vs technical design (2× — 2024, 2025):</strong></p></div>
+<ul>
+  <li>Explain the difference between technical and conceptual design. <span class="marks">(3)</span> — <strong>2024 · Q1 (vii)</strong></li>
+  <li>What is the difference between Conceptual Design and Technical Design? <span class="marks">(3)</span> — <strong>2025 · Q1 (ii)</strong></li>
+</ul>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>What are the objectives of a Software Design? Differentiate between Top-Down and Bottom-up Strategies of design. <span class="marks">(8)</span> — <strong>2025 · Q4 (a)</strong></li>
+</ul>
+<div class="callout warn"><p>*(⚠ Mapping note: "top-down/bottom-up" here refers to design strategy (Unit 3), distinct from the identically named integration-testing approaches (Unit 6, 2022 · Q8 (a)).)*</p></div>
+
+<p><span class="freq">Frequency: 3 items.</span></p>
+
+<h4 id="topic-3-2">Topic 3.2 — Design Concepts: Functional Independence (Cohesion &amp; Coupling)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Cohesion types (2× — 2022, 2025):</strong></p></div>
+<ul>
+  <li>What is Cohesion? Explain any three different types of cohesion. <span class="marks">(2+3)</span> — <strong>2022 · Q1 (ix)</strong></li>
+  <li>Discuss any three types of Module Cohesion. <span class="marks">(3)</span> — <strong>2025 · Q1 (vii)</strong></li>
+</ul>
+
+<div class="callout repeated"><p><strong>🔁 Coupling types (2× — 2024, 2025):</strong></p></div>
+<ul>
+  <li>What is coupling? Explain briefly any two types of coupling. <span class="marks">(3)</span> — <strong>2024 · Q1 (viii)</strong></li>
+  <li>What do you understand by Module Coupling? Discuss any five types of coupling. <span class="marks">(7)</span> — <strong>2025 · Q4 (b)</strong></li>
+</ul>
+
+<div class="callout repeated"><p><strong>🔁 Cohesion/coupling design goal (asked once each form):</strong></p></div>
+<ul>
+  <li>"A software engineer must design the modules with the goal of high cohesion and low coupling". Justify this statement. <span class="marks">(4)</span> — <strong>2023 · Q1 (vi)</strong></li>
+  <li>Differentiate between the following: (10) <strong>(i) Coupling and Cohesion</strong> — <strong>2023 · Q7 (i)</strong></li>
+</ul>
+<p class="note">*(2023 Q7 was a single 10-mark question with five parts spanning different units; this part is placed here, counted once.)*</p>
+
+<p><span class="freq">Frequency: 6 items.</span></p>
+
+<h4 id="topic-3-3">Topic 3.3 — Structure Charts</h4>
+
+<div class="callout repeated"><p><strong>🔁 Repeated group (2× — 2024, 2025):</strong></p></div>
+<ul>
+  <li>What do you understand by a structure chart? Prepare a structure chart for handling email server. The email server contains following modules: [Enter login details; Verify login details from a database; View mailbox module with conditional call of View messages and Compose messages submodules; Compose messages module repetitively calls to Send messages submodule.] <span class="marks">(6)</span> — <strong>2024 · Q3 (a)</strong></li>
+  <li>Describe any three notations used in a Structure Chart. <span class="marks">(3)</span> — <strong>2025 · Q1 (v)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 2 items.</span></p>
+
+<h4 id="topic-3-4">Topic 3.4 — Design Concepts: Abstraction &amp; Modularity</h4>
+
+<div class="callout none"><p><strong>❌ No questions in the four PYQs.</strong> (Explicitly named syllabus topic with zero coverage.)</p></div>
+
+<hr>
+
+<h3 id="unit4">Unit 4: Software Metrics and Project Estimations</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: Software Measurement (Ch 23-23.1.1); Metrics for Software Quality (Ch 23-23.8); Software Project Estimation (FP based estimation), Function based Metrics (Ch 25-25.6.1, 25.6.4); Project Scheduling (Timeline charts, tracking the schedule) (Ch 25-25.10).</p></blockquote>
+
+<h4 id="topic-4-1">Topic 4.1 — Metrics for Software Quality (quality measures, DRE, ISO 9126, integrity, McCall)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Defect Removal Efficiency (DRE) (3× — 2022, 2023, 2024):</strong></p></div>
+<ul>
+  <li>At the conclusion of a project, it has been determined that 30 errors were found during the modelling activity and 12 errors were found during the construction activity that were traceable to errors that were not discovered in the modelling activity. What is the DRE for the modelling activity? <span class="marks">(5)</span> — <strong>2022 · Q6 (b)</strong></li>
+  <li>At the end of a project, it has been determined that 20 errors were found during the analysis phase and 10 errors were found during the design phase that were traceable to errors that were not discovered in the analysis phase. What is the DRE for the analysis phase? <span class="marks">(5)</span> — <strong>2023 · Q5 (b)</strong></li>
+  <li>Briefly explain any four of following: (2.5×4) <strong>(d) Defect Removal Efficiency</strong> — <strong>2024 · Q7 (d)</strong></li>
+</ul>
+<p class="note">*(2024 Q7 was a choose-any-four question; each option placed in its unit, counted once.)*</p>
+
+<div class="callout repeated"><p><strong>🔁 ISO 9126 quality factors (2× — 2022, 2024):</strong></p></div>
+<ul>
+  <li>Explain any FOUR key quality attributes as identified by ISO 9126 standards. <span class="marks">(4)</span> — <strong>2022 · Q8 (b)</strong></li>
+  <li>Describe any four of the ISO 9126 Quality Factors. <span class="marks">(4)</span> — <strong>2024 · Q1 (x)</strong></li>
+</ul>
+
+<div class="callout repeated"><p><strong>🔁 Software integrity (2× — 2022, 2024):</strong></p></div>
+<ul>
+  <li>How are maintainability and integrity of the software used as a measure of software quality? <span class="marks">(6)</span> — <strong>2022 · Q5 (a)</strong></li>
+  <li>Define Software Integrity. What will be the integrity of a software if the probability of threat is 0.30 and probability of security is 0.95? <span class="marks">(2+2)</span> — <strong>2024 · Q1 (xi)</strong></li>
+</ul>
+<p class="note">*(The 2024 question adds the integrity computation: Σ(1 − (1 − x)(1 − y)) form.)*</p>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>Define Software Reliability? Discuss the three product quality factors introduced by McCall's Software Quality Model. <span class="marks">(8)</span> — <strong>2025 · Q5 (a)</strong></li>
+</ul>
+<p class="note">*(Mapping note: McCall's quality factors/measures sit inside the "Metrics for Software Quality" topic.)*</p>
+
+<p><span class="freq">Frequency: 8 items.</span></p>
+
+<h4 id="topic-4-2">Topic 4.2 — Function-Point (FP) Based Estimation</h4>
+
+<div class="callout repeated"><p><strong>🔁 Computation question (3× — 2022, 2023, 2025; same format each year):</strong></p></div>
+<ul>
+  <li>Compute the Function Point value for a project with the following information domain characteristics: Assume the measurement parameters are equally divided among low, average and high complexity. Further, assume that the complexity adjustment value is 1.05. <span class="marks">(5)</span> [Counts: user inputs 12, user outputs 21, user inquiries 6, files 6, external interfaces 9; weights Low/Avg/High: inputs 3/4/6, outputs 4/5/7, inquiries 3/4/6, files 7/10/15, interfaces 5/7/10] — <strong>2022 · Q6 (a)</strong></li>
+  <li>Compute the Function Point value for a project with the following information domain characteristics: Assume the measurement parameters equally divided among low, average and high complexity. Further, assume that the complexity adjustment value is 1.5. <span class="marks">(5)</span> [Counts: user inputs 12, user outputs 30, user inquiries 6, files 19, external interfaces 3] — <strong>2023 · Q5 (a)</strong></li>
+  <li>Compute the Function Point value for a project with the following information domain characteristics: Assuming all complexity values as average and the complexity adjustment value is 1.75. <span class="marks">(8)</span> [table garbled in OCR — counts partially recovered: inputs 20, inquiries 8, internal files 7, external interfaces 5] — <strong>2025 · Q3 (a)</strong></li>
+</ul>
+
+<p><span class="freq">Frequency: 3 items.</span></p>
+
+<h4 id="topic-4-3">Topic 4.3 — Project Scheduling (Gantt chart, Timeline chart, tracking)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Gantt chart / Timeline chart (4× — every year: 2022, 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>What is Gantt chart? How is it used for project scheduling? <span class="marks">(1+2)</span> — <strong>2022 · Q1 (ii)</strong></li>
+  <li>What do you understand by Time-Line Chart? How is it used in project scheduling? <span class="marks">(4)</span> — <strong>2023 · Q1 (ii)</strong></li>
+  <li>How project scheduling facilitates the software development team? Draw Timeline Chart to illustrate project scheduling with an example. <span class="marks">(4)</span> — <strong>2024 · Q3 (b)</strong></li>
+  <li>How does Gantt chart help in scheduling and monitoring the progress of a software development project? State with an example? <span class="marks">(7)</span> — <strong>2025 · Q5 (b)</strong> <strong>[OCR reconstructed — original line was partially garbled]</strong></li>
+</ul>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>Differentiate between the following: (10) <strong>(iv) Milestone and Deliverable</strong> — <strong>2023 · Q7 (iv)</strong></li>
+</ul>
+<p class="note">*(Mapping note: milestone/deliverable vocabulary belongs to the scheduling topic (Ch 25-25.10).)*</p>
+
+<p><span class="freq">Frequency: 5 items.</span></p>
+
+<h4 id="topic-4-4">Topic 4.4 — Software Measurement (Ch 23-23.1.1)</h4>
+
+<div class="callout none"><p><strong>❌ No questions in the four PYQs.</strong> (2022 · Q5 (b) on specification-quality metrics is the closest but is classified as Ambiguous — see Part 3.)</p></div>
+
+<hr>
+
+<h3 id="unit5">Unit 5: Quality Control and Risk Management</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: Quality Control and Quality Assurance (Ch 15-15.4; Ch 17-17.2); Software Process Assessment and Improvement (Ch 28-28.3); Software Risks, Risk Identification, Risk Projection, Risk Mitigation, Monitoring and Management (Ch 26-26.1, 26.2, 26.3.1, 26.4.1, 26.6).</p></blockquote>
+
+<h4 id="topic-5-1">Topic 5.1 — Quality Control and Quality Assurance</h4>
+
+<ul>
+  <li>Describe any five activities of software quality assurance that focuses on the management of the software quality. <span class="marks">(5)</span> — <strong>2023 · Q6 (a)</strong></li>
+  <li>Briefly explain any four of following: (2.5×4) <strong>(a) Quality Assurance &amp; Quality Control</strong> — <strong>2024 · Q7 (a)</strong></li>
+</ul>
+<p class="note">*(Part of the choose-any-four question; counted once.)*</p>
+
+<p><span class="freq">Frequency: 2 items.</span></p>
+
+<h4 id="topic-5-2">Topic 5.2 — Software Process Assessment and Improvement (CMMI)</h4>
+
+<div class="callout repeated"><p><strong>🔁 CMMI (3× — 2022, 2023, 2024):</strong></p></div>
+<ul>
+  <li>What do you understand by CMMI? Explain the various levels of CMMI. <span class="marks">(5)</span> — <strong>2022 · Q1 (vi)</strong></li>
+  <li>Define the five capability levels of CMMI. <span class="marks">(4)</span> — <strong>2023 · Q1 (ix)</strong></li>
+  <li>Briefly explain any four of following: (2.5×4) <strong>(e) Capability Maturity Model Integration (CMMI)</strong> — <strong>2024 · Q7 (e)</strong></li>
+</ul>
+<div class="callout warn"><p>*(✔ User-confirmed classification: mapped to "Software Process Assessment and Improvement (Ch 28-28.3)" even though "CMMI" is not named verbatim in the syllabus.)*</p></div>
+
+<p><span class="freq">Frequency: 3 items.</span></p>
+
+<h4 id="topic-5-3">Topic 5.3 — Software Risks (Identification, Projection, Mitigation/Monitoring/Management)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Risk types / characteristics (3× — 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>What are the characteristics of Risk? Explain different type of risks considered during the software project. <span class="marks">(5)</span> — <strong>2023 · Q6 (b)</strong></li>
+  <li>What types of risk are you likely to encounter as software is built? <span class="marks">(3)</span> — <strong>2024 · Q1 (iv)</strong></li>
+  <li>What is Risk? Discuss any two typical software risks. <span class="marks">(3)</span> — <strong>2025 · Q1 (vi)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Software Risks / Risk Identification; cross-reference: Risk Projection.)*</p>
+
+<div class="callout repeated"><p><strong>🔁 Risk exposure / projection (2× — 2022, 2023):</strong></p></div>
+<ul>
+  <li>What is risk exposure? How is Risk Exposure determined? <span class="marks">(1+2)</span> — <strong>2022 · Q1 (v)</strong></li>
+  <li>How do you assess Impact of the Risk? Give the formula for determining the overall Risk Exposure (RE). <span class="marks">(4)</span> — <strong>2023 · Q1 (viii)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Risk Projection.)*</p>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>Differentiate between the following: (10) <strong>(iii) Reactive Risk Strategy and Proactive Risk Strategy</strong> — <strong>2023 · Q7 (iii)</strong></li>
+  <li>Briefly explain any four of following: (2.5×4) <strong>(c) Risk mitigation, monitoring and management (RMMM)</strong> — <strong>2024 · Q7 (c)</strong></li>
+</ul>
+<p class="note">*(Part of the choose-any-four question; counted once.)*</p>
+
+<p><span class="freq">Frequency: 7 items.</span></p>
+
+<hr>
+
+<h3 id="unit6">Unit 6: Software Testing</h3>
+
+<blockquote class="syllabus"><p>Syllabus topics: Strategic Approach to Software Testing (Ch 8-8.1, 8.2, 8.5); Unit Testing, Integration Testing, System Testing (Ch 8-8.3-8.3.2, 8.4 up to p.408, 8.4.2, 8.6); Black-Box and White Box Testing, Basis Path Testing; Validation Testing.</p></blockquote>
+
+<h4 id="topic-6-1">Topic 6.1 — Strategic Approach to Software Testing</h4>
+
+<ul>
+  <li>Illustrate the importance of testing. Explain why software fails after it has passed the acceptance testing? <span class="marks">(4)</span> — <strong>2023 · Q1 (vii)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Strategic Approach (8.1/8.5); cross-reference: System Testing (acceptance testing), Topic 6.2.)*</p>
+
+<p><span class="freq">Frequency: 1 item.</span></p>
+
+<h4 id="topic-6-2">Topic 6.2 — Integration Testing &amp; System Testing (incl. stubs/drivers; alpha vs beta)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Integration testing (2× — 2022, 2024):</strong></p></div>
+<ul>
+  <li>What is top down and bottom approach for integration testing? Explain the use of Stubs and Drivers in the context of Integration Testing. Illustrate with an example. <span class="marks">(6)</span> — <strong>2022 · Q8 (a)</strong></li>
+  <li>What do you understand by Integration testing? Briefly describe various types of Integration testing. <span class="marks">(4)</span> — <strong>2024 · Q6 (b)</strong></li>
+</ul>
+
+<div class="callout repeated"><p><strong>🔁 Alpha vs beta testing (3× — 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>Differentiate between the following: (10) <strong>(v) Alpha Testing and Beta Testing</strong> — <strong>2023 · Q7 (v)</strong></li>
+  <li>Differentiate between alpha and beta testing. <span class="marks">(3)</span> — <strong>2024 · Q1 (vi)</strong></li>
+  <li>Differentiate between Alpha and beta testing. <span class="marks">(3)</span> — <strong>2025 · Q1 (x)</strong></li>
+</ul>
+<p class="note">*(Primary topic: System Testing.)*</p>
+
+<p><span class="freq">Frequency: 5 items.</span></p>
+
+<h4 id="topic-6-3">Topic 6.3 — Black-Box Testing &amp; Boundary Value Testing</h4>
+
+<div class="callout repeated"><p><strong>🔁 Boundary value test cases (4× — every year: 2022, 2023, 2024, 2025; same format):</strong></p></div>
+<ul>
+  <li>Consider a program for computing the function f(x,y), where the input boundaries of x and y are given below: 1&lt;=x&lt;=10, 10&lt;=y&lt;=20. Design the boundary value test cases for the above program. <span class="marks">(4)</span> — <strong>2022 · Q7 (b)</strong></li>
+  <li>Consider a program for computing the function f(a,b) where the input variables a and b are in the range 2&lt;=a&lt;=5, 1&lt;=b&lt;=10. Design the boundary value test cases for the program. <span class="marks">(5)</span> — <strong>2023 · Q8 (b)</strong> <strong>[ranges normalized from OCR]</strong></li>
+  <li>Consider a program for computing the function f(a, b), where the input boundaries of a and b are given below: 5 &lt;= a &lt;= 15, 15 &lt;= b &lt;= 30. Design the boundary value testcases for the above program. — <strong>2024 · Q5</strong> <span class="marks">(third part of the 2+4+4 question; cross-reference: black-box approaches part below)</span></li>
+  <li>Consider a program for computing the function f(a,b) where the input variables a and b are in the range 10&lt;=a&lt;=25, 5&lt;=b&lt;=50. Design the Boundary Value Test cases for the program. <span class="marks">(7)</span> — <strong>2025 · Q6 (b)</strong></li>
+</ul>
+
+<p><strong>Asked once:</strong></p>
+<ul>
+  <li>What do you understand by Black Box testing? Briefly explain any two approaches of black box testing. <span class="marks">(part of 2+4+4)</span> — <strong>2024 · Q5</strong></li>
+</ul>
+<p class="note">*(2024 Q5 asked black-box definition + two approaches + a BVT exercise; counted once here as the black-box item, with its BVT part cross-referenced above.)*</p>
+
+<p><span class="freq">Frequency: 5 items (4 BVT + 1 black-box approaches).</span></p>
+
+<h4 id="topic-6-4">Topic 6.4 — Basis Path Testing (Cyclomatic Complexity)</h4>
+
+<div class="callout repeated"><p><strong>🔁 Computation question (4× — every year: 2022, 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>Compute the Cyclomatic Complexity of the given flow graph using three different methods. Identify all the regions and list all the independent paths of the flow graph. <span class="marks">(10)</span> [flow graph given as image] — <strong>2022 · Q4</strong></li>
+  <li>What is the purpose of computing cyclomatic complexity? Compute cyclomatic complexity using 3 different methods. List all the independent paths in the given graph. <span class="marks">(3+3+4)</span> [flow graph given as image] — <strong>2023 · Q2</strong></li>
+  <li>Create a flow graph to find the cyclomatic complexity of the following code using three different methods, also show the number of independent paths and regions. <span class="marks">(3+3)</span> [Code: <code>void sum()</code> — input array of n integers; output Count Even and Count Odd; <code>i=1, count_even=0, count_odd=0; while (i &lt;= n){ if (a[i] % 2 == 0) count_even = count_even + 1; else count_odd = count_odd + 1; endif } end while</code>] — <strong>2024 · Q6 (a)</strong></li>
+  <li>For the code segment given below, draw control flow graph and mark the regions. Compute the Cyclomatic Complexity from the flow graph using three different methods. Also, list the independent paths. <span class="marks">(8)</span> [Code: binary search loop — <code>while (first &lt;= last){ if (array[middle] &lt; search) first = middle + 1; else if (array[middle] == search) found = True; else last = middle - 1; middle = (first + last)/2; } if (first &lt; last) notFound = True;</code>] — <strong>2025 · Q6 (a)</strong> <em>[code reconstructed from garbled OCR — low confidence: e.g. the final condition may read differently (such as <code>first &gt; last</code>) in the original paper; verify against the physical paper when solving]</em></li>
+</ul>
+
+<p><span class="freq">Frequency: 4 items.</span></p>
+
+<h4 id="topic-6-5">Topic 6.5 — Verification &amp; Validation / Validation Testing</h4>
+
+<div class="callout repeated"><p><strong>🔁 V&amp;V differentiation (3× — 2023, 2024, 2025):</strong></p></div>
+<ul>
+  <li>Differentiate between the following: (10) <strong>(ii) Verification and Validation</strong> — <strong>2023 · Q7 (ii)</strong></li>
+  <li>Briefly explain any four of following: (2.5×4) <strong>(b) Verification &amp; Validation</strong> — <strong>2024 · Q7 (b)</strong></li>
+  <li>What is the difference between verification and validation? <span class="marks">(3)</span> — <strong>2025 · Q1 (iv)</strong></li>
+</ul>
+<p class="note">*(Primary topic: Validation Testing / V&amp;V.)*</p>
+
+<p><span class="freq">Frequency: 3 items.</span></p>
+
+<h4 id="topic-6-6">Topic 6.6 — Unit Testing &amp; White-Box Testing (general, beyond basis path)</h4>
+
+<div class="callout none"><p><strong>❌ No standalone questions in the four PYQs.</strong> (Unit testing appears only implicitly within strategy/integration questions; white-box technique questions appear solely as basis-path/cyclomatic questions under Topic 6.4.)</p></div>
+
+<hr>
+
+<h2 id="part2">PART 2: OUT-OF-SYLLABUS QUESTIONS</h2>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Question (original wording)</th><th>Year &amp; Q. No.</th><th>Reason for exclusion</th><th>Superficially related syllabus topic</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Compare the Organic, Semidetached, and Embedded modes of the Basic Constructive Cost Model (COCOMO). Also, discuss the basic equation for computing the effort and development time for a software project. <span class="marks">(8)</span></td>
+      <td><strong>2025 · Q7 (a)</strong></td>
+      <td>Unit 4 prescribes <strong>only</strong> "Software Project Estimation (FP based estimation), Function based Metrics (Ch 25-25.6.1, 25.6.4)". COCOMO is a separate effort-estimation model and is not named in any unit. <span class="marks">(✔ User-confirmed exclusion.)</span></td>
+      <td>Unit 4 — Software Project Estimation (FP-based estimation)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Discuss the disadvantages of counting Lines of Code (LOC) for size estimation. <span class="marks">(3)</span></td>
+      <td><strong>2025 · Q1 (ix)</strong></td>
+      <td>LOC/size-oriented metrics are <strong>not</strong> among the named estimation/metrics topics (only FP-based estimation, function-based metrics, software measurement 23.1.1, metrics for software quality 23.8). <span class="marks">(✔ User-confirmed exclusion.)</span></td>
+      <td>Unit 4 — Software Project Estimation</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Total: 2 items.</strong></p>
+
+<hr>
+
+<h2 id="part3">PART 3: AMBIGUOUS / PARTIALLY COVERED QUESTIONS</h2>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Question (original wording)</th><th>Year &amp; Q. No.</th><th>Why ambiguous</th><th>Closest syllabus anchor</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Illustrate various phases of the Rapid Application Development (RAD) Model using a diagram. <span class="marks">(3)</span></td>
+      <td><strong>2025 · Q1 (viii)</strong></td>
+      <td>The syllabus topic line reads "Evolutionary process Model (Prototyping, Spiral Model)" — RAD is <strong>not named</strong> in the topic text. However, the cited sections (Ch 2-2.5.1, 2.5.2, 2.5.3) in Pressman 9e include §2.5.2 = The RAD Model. Whether RAD is intended depends on whether the section numbers or the topic names are taken as authoritative. <span class="marks">(✔ User decision: keep in Part 3.)</span></td>
+      <td>Unit 1 — Evolutionary Process Models (Ch 2-2.5.x)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Explain the following metric to determine the specification quality: (i) Specificity (ii) Completeness of the functional requirement <span class="marks">(4)</span></td>
+      <td><strong>2022 · Q5 (b)</strong></td>
+      <td>"Metrics for specification quality" (specificity/completeness) is not a named syllabus topic. It is requirements-quality content (→ Unit 2 SRS) and metrics content (→ Unit 4 Software Measurement), but neither topic line explicitly covers it. Placed here rather than force-fit.</td>
+      <td>Unit 2 — SRS Document / Unit 4 — Software Measurement</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Additional judgment-call notes (questions ARE in Part 1, flagged there):</strong> known/unknown/undreamt requirements (2022 Q2, 2024 Q1-ii); requirement engineering steps (2024 Q2-a, 2025 Q1-i); data dictionary (2022 Q3, 2023 Q4); milestone &amp; deliverable (2023 Q7-iv). These were mapped to their nearest named topic rather than excluded, per the "can reasonably be mapped" rule — but they are worth a second look while studying.</p>
+
+<p><strong>Total: 2 items.</strong></p>
+
+<hr>
+
+<h2 id="part4">PART 4: PYQ FREQUENCY ANALYSIS</h2>
+
+<h3 id="part4-a">A. Most frequently tested topics (appeared in ALL 4 years)</h3>
+
+<table>
+  <thead>
+    <tr><th>Topic</th><th>Unit</th><th>Years</th><th>Question numbers</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cyclomatic complexity / basis path testing</td><td>6</td><td>2022, 2023, 2024, 2025</td><td>Q4 · Q2 · Q6(a) · Q6(a)</td></tr>
+    <tr><td>Boundary value test cases (black-box)</td><td>6</td><td>2022, 2023, 2024, 2025</td><td>Q7(b) · Q8(b) · Q5 · Q6(b)</td></tr>
+    <tr><td>Context + Level-1 DFD from scenario</td><td>2</td><td>2022, 2023, 2024, 2025</td><td>Q3 · Q4 · Q4(a) · Q3(b)</td></tr>
+    <tr><td>Gantt chart / Timeline chart (scheduling)</td><td>4</td><td>2022, 2023, 2024, 2025</td><td>Q1(ii) · Q1(ii) · Q3(b) · Q5(b)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>These four topics are effectively guaranteed questions — prepare them thoroughly.</strong></p>
+
+<h3 id="part4-b">B. Topics appearing in multiple years (2–3 years)</h3>
+
+<table>
+  <thead>
+    <tr><th>Topic</th><th>Unit</th><th>Years</th><th>Count</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>SRS characteristics / purpose</td><td>2</td><td>2022, 2023, 2025</td><td>3×</td></tr>
+    <tr><td>Function Point computation</td><td>4</td><td>2022, 2023, 2025</td><td>3×</td></tr>
+    <tr><td>Defect Removal Efficiency (DRE)</td><td>4</td><td>2022, 2023, 2024</td><td>3×</td></tr>
+    <tr><td>CMMI / capability levels</td><td>5</td><td>2022, 2023, 2024</td><td>3×</td></tr>
+    <tr><td>Risk types &amp; characteristics</td><td>5</td><td>2023, 2024, 2025</td><td>3×</td></tr>
+    <tr><td>Use case diagram</td><td>2</td><td>2022, 2024, 2025</td><td>3× (1 shared)</td></tr>
+    <tr><td>Alpha vs beta testing</td><td>6</td><td>2023, 2024, 2025</td><td>3×</td></tr>
+    <tr><td>Verification vs Validation</td><td>6</td><td>2023, 2024, 2025</td><td>3×</td></tr>
+    <tr><td>"Software Engineering is a layered technology"</td><td>1</td><td>2022, 2024</td><td>2×</td></tr>
+    <tr><td>Agile basic assumptions</td><td>1</td><td>2022, 2023</td><td>2×</td></tr>
+    <tr><td>Agility principles</td><td>1</td><td>2023, 2024</td><td>2×</td></tr>
+    <tr><td>Scrum activities/process flow</td><td>1</td><td>2022, 2025</td><td>2×</td></tr>
+    <tr><td>Incremental model (direct + scenario)</td><td>1</td><td>2023, 2024</td><td>2×</td></tr>
+    <tr><td>Cohesion types</td><td>3</td><td>2022, 2025</td><td>2×</td></tr>
+    <tr><td>Coupling types</td><td>3</td><td>2024, 2025</td><td>2×</td></tr>
+    <tr><td>High cohesion &amp; low coupling / coupling vs cohesion</td><td>3</td><td>2023 (×2 forms)</td><td>2×</td></tr>
+    <tr><td>Structure charts</td><td>3</td><td>2024, 2025</td><td>2×</td></tr>
+    <tr><td>Conceptual vs technical design</td><td>3</td><td>2024, 2025</td><td>2×</td></tr>
+    <tr><td>Known/unknown/undreamt requirements</td><td>2</td><td>2022, 2024</td><td>2×</td></tr>
+    <tr><td>Requirement engineering steps</td><td>2</td><td>2024, 2025</td><td>2×</td></tr>
+    <tr><td>ISO 9126 quality factors</td><td>4</td><td>2022, 2024</td><td>2×</td></tr>
+    <tr><td>Software integrity (definition/computation)</td><td>4</td><td>2022, 2024</td><td>2×</td></tr>
+    <tr><td>Integration testing (+ stubs/drivers)</td><td>6</td><td>2022, 2024</td><td>2×</td></tr>
+    <tr><td>Quality Assurance vs Quality Control</td><td>5</td><td>2023, 2024</td><td>2×</td></tr>
+    <tr><td>Risk exposure (RE formula)</td><td>5</td><td>2022, 2023</td><td>2×</td></tr>
+  </tbody>
+</table>
+
+<h3 id="part4-c">C. Topics appearing only once</h3>
+
+<ul>
+  <li>Prototyping model — 2022 Q1(i) (Unit 1)</li>
+  <li>Spiral model — 2023 Q3(a) (Unit 1)</li>
+  <li>Waterfall model — 2025 Q2(a) (Unit 1)</li>
+  <li>Umbrella activities — 2023 Q1(i) (Unit 1)</li>
+  <li>Generic process framework activities — 2024 Q2(b) (Unit 1)</li>
+  <li>Process flows — 2024 Q1(v) (Unit 1)</li>
+  <li>Software characteristics — 2025 Q1(iii) (Unit 1)</li>
+  <li>Functional vs non-functional requirements significance — 2023 Q1(v) (Unit 2)</li>
+  <li>Design objectives + top-down/bottom-up design — 2025 Q4(a) (Unit 3)</li>
+  <li>Software Reliability + McCall's quality model — 2025 Q5(a) (Unit 4)</li>
+  <li>Milestone vs Deliverable — 2023 Q7(iv) (Unit 4)</li>
+  <li>Importance of testing / failure after acceptance testing — 2023 Q1(vii) (Unit 6)</li>
+  <li>Black-box testing approaches — 2024 Q5 (Unit 6)</li>
+  <li>Reactive vs Proactive risk strategies — 2023 Q7(iii) (Unit 5)</li>
+  <li>RMMM — 2024 Q7(c) (Unit 5)</li>
+</ul>
+
+<h3 id="part4-d">D. Units ranked by question count (in-syllabus items)</h3>
+
+<table>
+  <thead>
+    <tr><th>Rank</th><th>Unit</th><th>Items</th><th>Share</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Unit 6 — Software Testing</td><td><strong>18</strong></td><td>20.5%</td></tr>
+    <tr><td>2</td><td>Unit 1 — Introduction</td><td>17</td><td>19.3%</td></tr>
+    <tr><td>3</td><td>Unit 4 — Software Metrics &amp; Project Estimations</td><td>16</td><td>18.2%</td></tr>
+    <tr><td>4</td><td>Unit 2 — Software Requirements Analysis &amp; Specifications</td><td>14</td><td>15.9%</td></tr>
+    <tr><td>5</td><td>Unit 5 — Quality Control and Risk Management</td><td>12</td><td>13.6%</td></tr>
+    <tr><td>6</td><td>Unit 3 — Design Modeling</td><td>11</td><td>12.5%</td></tr>
+    <tr><td></td><td><strong>Total</strong></td><td><strong>88</strong></td><td>100%</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Structural note:</strong> Section A (short compulsory parts) draws evenly from all units, but Section B is dominated by Unit 6 computation questions (cyclomatic + BVT, ~20 marks together every year), one Unit 2 DFD/use-case question, and one Unit 4 FP/quality-metrics question — i.e., the <em>applied/computational</em> questions are the highest-yield preparation.</p>
+
+<h3 id="part4-e">E. Topics with NO questions in the provided PYQs</h3>
+
+<table>
+  <thead>
+    <tr><th>Unit</th><th>Un-asked syllabus topic</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Unit 1</td><td><em>(none — every listed topic area was touched at least once)</em></td></tr>
+    <tr><td>Unit 2</td><td><em>(none of the three topics — Use Case, SRS, DFD all heavily asked; note 3.3.4 is practical-only anyway)</em></td></tr>
+    <tr><td>Unit 3</td><td><strong>Abstraction</strong> and <strong>Modularity</strong> (explicitly named design concepts — zero questions)</td></tr>
+    <tr><td>Unit 4</td><td><strong>Software Measurement (Ch 23-23.1.1)</strong> — zero direct questions</td></tr>
+    <tr><td>Unit 5</td><td><em>(none — QC/QA, process assessment/CMMI, and risk all asked; risk projection asked only via the RE formula)</em></td></tr>
+    <tr><td>Unit 6</td><td><strong>Unit Testing (standalone)</strong>, <strong>Validation Testing (standalone)</strong>, <strong>White-box testing (general, beyond basis path)</strong></td></tr>
+  </tbody>
+</table>
+
+<h3 id="part4-f">F. Paper-pattern observations</h3>
+
+<ol>
+  <li><strong>Repetition is very high:</strong> 4 topics recur in all four years; ~25 topics recur across 2–3 years. Roughly 60% of each paper is recognizably recycled material.</li>
+  <li><strong>Computation bank:</strong> cyclomatic complexity (3-method computation), boundary value cases, FP computation, DRE, and integrity computation recur with only the numbers/scenarios changed.</li>
+  <li><strong>Scenario-drawing bank:</strong> DFD (+ data dictionary) and use case diagrams always come from a given scenario (salary → admission → restaurant → paint store).</li>
+  <li><strong>Comparison bank:</strong> a 5-part "differentiate between" question appeared in 2023 and (choose-4 "briefly explain") in 2024; alpha/beta and V&amp;V are the two most repeated pairs.</li>
+  <li><strong>2025 is the outlier year:</strong> different paper code (DSE/GE), 90 marks, and introduced two questions outside the DSC-15 syllabus (COCOMO, LOC) plus RAD — worth noting if your exam follows the 2026 DSC guidelines, these may not repeat.</li>
+  <li><strong>Process models:</strong> waterfall, prototyping, spiral and incremental have each been asked once each (except incremental twice) — a process-model question of some form appears every year.</li>
+</ol>
+
+<hr>
+
+<footer>
+<p><em>End of question bank. Sources: OCR-extracted text of the four papers and the official DSC-15 guidelines PDF; classification decisions confirmed with the user (CMMI → Unit 5 in-syllabus; COCOMO/LOC → out-of-syllabus; RAD → ambiguous).</em></p>
+</footer>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var btn = document.getElementById("themeToggle");
+
+  /* ---- 1. Theme toggle (button + "d" key) ---- */
+  function setTheme(t, save) {
+    root.dataset.theme = t;
+    btn.textContent = (t === "dark") ? "\u2600\uFE0F" : "\uD83C\uDF19";
+    if (save) { try { localStorage.setItem("pyq-theme", t); } catch (e) {} }
+  }
+  setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
+  btn.addEventListener("click", function () {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "d" || e.key === "D") &&
+        !e.ctrlKey && !e.metaKey && !e.altKey &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+    }
+  });
+
+  /* ---- 2. Question cards + year chips ----
+     Marks each <li> that carries a "20XX · Q…" tag; text is never moved. */
+  document.querySelectorAll("main li").forEach(function (li) {
+    li.querySelectorAll(":scope > strong").forEach(function (s) {
+      var m = /^(20\d\d)\s*\u00B7/.exec(s.textContent.trim());
+      if (m) { s.classList.add("tag"); li.classList.add("q"); li.setAttribute("data-year", m[1]); }
+    });
+  });
+
+  /* ---- 3. Frequency badges: relocate each "Frequency: …" line into its topic heading ---- */
+  var HOT = { "topic-2-3": 1, "topic-4-3": 1, "topic-6-3": 1, "topic-6-4": 1 }; // asked in all 4 years
+  document.querySelectorAll("main span.freq").forEach(function (sp) {
+    var p = sp.closest("p");
+    if (!p) return;
+    var h4 = p.previousElementSibling;
+    while (h4 && h4.tagName !== "H4") h4 = h4.previousElementSibling;
+    if (!h4) return;
+    var txt = sp.textContent.replace(/^Frequency:\s*/, "").replace(/\.$/, "").trim();
+    var b = document.createElement("span");
+    b.className = "freq-badge" + (HOT[h4.id] ? " hot" : "");
+    b.textContent = HOT[h4.id] ? ("\uD83D\uDD25 " + txt + " \u2014 every year") : txt;
+    h4.appendChild(document.createTextNode(" "));
+    h4.appendChild(b);
+    p.remove();
+  });
+
+  /* ---- 4. Sidebar: clone inline TOC + add per-unit topic links ---- */
+  var aside = document.getElementById("sidebar");
+  var inner = document.getElementById("sidebarInner");
+  var nav = document.querySelector("nav.toc");
+  if (aside && inner && nav) {
+    var clone = nav.cloneNode(true);
+    var t = clone.querySelector("h2");
+    if (t) { t.textContent = "Contents"; }
+    document.querySelectorAll('main h3[id^="unit"]').forEach(function (u) {
+      var num = u.id.replace("unit", "");
+      var ul = document.createElement("ul");
+      document.querySelectorAll('main h4[id^="topic-' + num + '-"]').forEach(function (h4) {
+        var a = document.createElement("a");
+        a.href = "#" + h4.id;
+        a.textContent = (h4.childNodes[0] ? h4.childNodes[0].textContent : h4.textContent).trim();
+        var li = document.createElement("li");
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      if (ul.children.length) {
+        var unitLink = clone.querySelector('a[href="#' + u.id + '"]');
+        if (unitLink) unitLink.parentNode.appendChild(ul);
+      }
+    });
+    inner.appendChild(clone);
+    aside.classList.add("ready");
+  }
+
+  /* ---- 5. Scroll-spy for the sidebar ---- */
+  var spyLinks = Array.prototype.slice.call(aside.querySelectorAll('a[href^="#"]'));
+  var byId = {};
+  spyLinks.forEach(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    (byId[id] = byId[id] || []).push(a);
+  });
+  if ("IntersectionObserver" in window && spyLinks.length) {
+    var current = null;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          current = en.target.id;
+          spyLinks.forEach(function (a) { a.classList.remove("active"); });
+          (byId[current] || []).forEach(function (a) { a.classList.add("active"); });
+        }
+      });
+    }, { rootMargin: "-10% 0px -80% 0px" });
+    document.querySelectorAll("main h2[id], main h3[id], main h4[id]").forEach(function (h) { obs.observe(h); });
+  }
+
+  /* ---- 6. Mobile drawer, scrim, progress bar, back-to-top ---- */
+  var sbToggle = document.getElementById("sbToggle");
+  var scrim = document.getElementById("scrim");
+  function closeSidebar() { aside.classList.remove("open"); scrim.classList.remove("show"); }
+  sbToggle.addEventListener("click", function () {
+    aside.classList.toggle("open"); scrim.classList.toggle("show");
+  });
+  scrim.addEventListener("click", closeSidebar);
+  aside.addEventListener("click", function (e) { if (e.target.tagName === "A") closeSidebar(); });
+
+  var toTop = document.getElementById("toTop");
+  var prog = document.getElementById("progress");
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    toTop.classList.toggle("show", h.scrollTop > 600);
+  }, { passive: true });
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>

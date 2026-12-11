@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML · Top 30 Priority PYQs</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#121821; --card:#161d27; --card2:#1b2431;
+    --line:#26303d; --line2:#33404f;
+    --tx:#e6edf3; --tx2:#9aa8b8; --tx3:#6b7a8c;
+    --acc:#7c9cff; --acc2:#4ade80; --warn:#fbbf24; --danger:#f87171;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+    --r:14px;
+  }
+  html[data-theme="light"]{
+    --bg:#f6f4ef; --bg2:#efece4; --card:#ffffff; --card2:#faf8f3;
+    --line:#e3ddd1; --line2:#d3cbbb;
+    --tx:#1c232b; --tx2:#5b6675; --tx3:#8b95a3;
+    --acc:#3b5bdb; --acc2:#15803d; --warn:#b45309; --danger:#b91c1c;
+    --shadow:0 1px 2px rgba(28,35,43,.06),0 10px 28px -14px rgba(28,35,43,.25);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--tx);
+    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input{font:inherit;color:inherit}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:44px 28px 34px;
+    border-bottom:1px solid var(--line);
+    background-color:var(--bg2);
+    background:
+      radial-gradient(1100px 340px at 12% -30%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%),
+      radial-gradient(800px 320px at 88% -10%, color-mix(in srgb, var(--acc2) 14%, transparent), transparent 70%),
+      var(--bg2);
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:44px 44px; opacity:.25;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 78%);
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 78%);
+  }
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--tx2);font-weight:600;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc2) 18%,transparent)}
+  h1{
+    margin:14px 0 8px; font-size:clamp(28px,4.4vw,46px); line-height:1.08;
+    letter-spacing:-.025em; font-weight:750;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(92deg,var(--acc),var(--acc2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{color:var(--tx2);max-width:64ch;margin:0 0 26px;font-size:15.5px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{
+    display:flex;align-items:baseline;gap:8px;
+    padding:9px 14px;border:1px solid var(--line);border-radius:999px;
+    background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(6px);
+    font-size:13px;color:var(--tx2);
+  }
+  .stat b{color:var(--tx);font-size:15px;font-variant-numeric:tabular-nums}
+
+  /* ---------- layout ---------- */
+  .layout{
+    max-width:1180px;margin:0 auto;padding:28px;
+    display:grid;grid-template-columns:246px minmax(0,1fr);gap:30px;align-items:start;
+  }
+  .rail{position:sticky;top:20px;display:flex;flex-direction:column;gap:18px}
+  .panel{
+    border:1px solid var(--line);border-radius:var(--r);background:var(--card);
+    padding:15px;box-shadow:var(--shadow);
+  }
+  .panel h2{
+    margin:0 0 11px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--tx3);font-weight:700;
+  }
+
+  /* progress */
+  .prog-num{display:flex;align-items:baseline;gap:6px;margin-bottom:9px}
+  .prog-num b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .prog-num span{color:var(--tx3);font-size:13px}
+  .bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));
+    transition:width .45s cubic-bezier(.4,0,.2,1);
+  }
+  .prog-sub{margin-top:8px;font-size:12px;color:var(--tx3)}
+
+  /* filters */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line2);
+    font-size:12.5px;color:var(--tx2);transition:.16s;white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--acc);color:var(--tx)}
+  .chip[aria-pressed="true"]{
+    background:color-mix(in srgb,var(--acc) 18%,transparent);
+    border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--tx);font-weight:600;
+  }
+  .search{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line2);border-radius:10px;padding:8px 11px;background:var(--bg);
+  }
+  .search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)}
+  .search input{border:0;background:none;outline:none;width:100%;font-size:13.5px}
+  .search svg{flex:0 0 auto;opacity:.5}
+  .kbd{
+    font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx3);
+    border:1px solid var(--line2);border-radius:5px;padding:1px 5px;
+  }
+
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--tx2);padding:3px 0}
+  .switch{position:relative;width:38px;height:21px;flex:0 0 auto}
+  .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .switch i{
+    position:absolute;inset:0;border-radius:99px;background:var(--line2);transition:.2s;
+  }
+  .switch i::after{
+    content:"";position:absolute;top:2.5px;left:2.5px;width:16px;height:16px;border-radius:50%;
+    background:#fff;transition:.2s cubic-bezier(.4,0,.2,1);
+  }
+  .switch input:checked + i{background:var(--acc2)}
+  .switch input:checked + i::after{transform:translateX(17px)}
+  .switch input:focus-visible + i{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+
+  /* ---------- cards ---------- */
+  .list{display:flex;flex-direction:column;gap:13px;min-width:0}
+  .tier-head{
+    display:flex;align-items:center;gap:12px;margin:6px 0 2px;padding-bottom:9px;
+    border-bottom:1px dashed var(--line2);
+  }
+  .tier-head h2{margin:0;font-size:15px;letter-spacing:-.01em}
+  .tier-head .tag{
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border-radius:6px;
+    background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);
+  }
+  .tier-head[data-t="2"] .tag{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+  .tier-head .count{margin-left:auto;font-size:12px;color:var(--tx3)}
+
+  .card{
+    border:1px solid var(--line);border-radius:var(--r);background:var(--card);
+    box-shadow:var(--shadow);overflow:hidden;transition:border-color .18s,opacity .18s;
+  }
+  .card:hover{border-color:var(--line2)}
+  .card.done{border-color:color-mix(in srgb,var(--acc2) 40%,var(--line))}
+  .card.done .title{color:var(--tx3);text-decoration:line-through;text-decoration-thickness:1px}
+
+  .head{display:flex;align-items:flex-start;gap:12px;padding:14px 15px;cursor:pointer;user-select:none}
+  .head:focus-visible{outline:2px solid var(--acc);outline-offset:-2px;border-radius:var(--r)}
+  .num{
+    flex:0 0 auto;width:27px;height:27px;border-radius:8px;
+    display:grid;place-items:center;font-size:12px;font-weight:700;
+    font-variant-numeric:tabular-nums;color:var(--tx2);
+    background:var(--card2);border:1px solid var(--line);
+  }
+  .card.done .num{background:color-mix(in srgb,var(--acc2) 16%,transparent);border-color:transparent;color:var(--acc2)}
+  .htext{flex:1 1 auto;min-width:0}
+  .title{font-weight:600;font-size:15px;letter-spacing:-.005em;transition:color .18s}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .badge{
+    font-size:11px;font-weight:600;padding:2.5px 8px;border-radius:999px;
+    background:var(--card2);border:1px solid var(--line);color:var(--tx2);white-space:nowrap;
+  }
+  .badge.marks{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 30%,transparent);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+  .badge.time{color:var(--tx3)}
+  .badge.topic{color:var(--tx2)}
+  .chev{flex:0 0 auto;color:var(--tx3);transition:transform .22s;margin-top:2px;font-size:12px}
+  .card.open .chev{transform:rotate(180deg)}
+
+  .check{flex:0 0 auto;display:grid;place-items:center;padding-top:1px}
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .check span{
+    width:21px;height:21px;border-radius:6px;border:1.5px solid var(--line2);
+    display:grid;place-items:center;transition:.16s;background:var(--bg);
+  }
+  .check span::after{
+    content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(-45deg) scale(0);transition:transform .16s;margin-top:-2px;
+  }
+  .check input:checked + span{background:var(--acc2);border-color:var(--acc2)}
+  .check input:checked + span::after{transform:rotate(-45deg) scale(1)}
+  .check input:focus-visible + span{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+
+  .body{display:none;padding:0 15px 17px 54px;border-top:1px solid transparent}
+  .card.open .body{display:block;border-top-color:var(--line)}
+  .body > *:first-child{margin-top:14px}
+  .q{font-size:15px;color:var(--tx);margin:0 0 12px}
+  .q p{margin:0 0 10px}
+  .body p{margin:0 0 12px;font-size:15px}
+  .body ul,.body ol{margin:0 0 12px;padding-left:22px}
+  .body li{margin:4px 0}
+
+  .tblwrap{overflow-x:auto;margin:0 0 14px;border-radius:10px;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 11px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--card2);font-weight:650;color:var(--tx2);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+
+  .note{
+    display:flex;gap:9px;font-size:13px;color:var(--tx2);
+    background:color-mix(in srgb,var(--warn) 8%,transparent);
+    border:1px solid color-mix(in srgb,var(--warn) 22%,transparent);
+    border-radius:9px;padding:10px 12px;margin:0 0 14px;
+  }
+  .note b{color:var(--warn);font-weight:700;flex:0 0 auto}
+  .note p{margin:0;font-size:13px}
+
+  .fig{
+    border:1px solid var(--line);border-radius:10px;background:var(--card2);
+    padding:12px 14px;margin:0 0 14px;font-size:13.5px;color:var(--tx2);
+  }
+  .fig strong{color:var(--tx);display:block;margin-bottom:6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+
+  .empty{
+    text-align:center;padding:56px 20px;color:var(--tx3);
+    border:1px dashed var(--line2);border-radius:var(--r);font-size:14px;
+  }
+
+  .footnote{
+    max-width:1180px;margin:0 auto;padding:22px 28px 60px;
+    color:var(--tx3);font-size:12.5px;line-height:1.7;
+  }
+  .footnote h3{color:var(--tx2);font-size:13px;margin:0 0 8px;letter-spacing:.02em}
+  .footnote ul{margin:0 0 14px;padding-left:20px}
+  .footnote code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--card2);padding:1px 5px;border-radius:4px}
+
+  .fab{
+    position:fixed;right:20px;bottom:20px;z-index:30;
+    display:flex;gap:8px;
+  }
+  .fab button{
+    padding:9px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    background:var(--card);border:1px solid var(--line2);box-shadow:var(--shadow);
+    transition:.16s;
+  }
+  .fab button:hover{border-color:var(--acc);transform:translateY(-1px)}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;padding:18px;gap:16px}
+    .rail{position:static;order:-1}
+    .rail .panel.filters{display:none}
+    .rail .panel.filters.show{display:block}
+    .body{padding-left:15px}
+    .hero{padding:30px 18px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    :root{--bg:#fff;--bg2:#fff;--card:#fff;--tx:#000;--tx2:#333;--line:#ccc;--line2:#bbb;--card2:#f7f7f7;--tx3:#555;--shadow:none;--acc:#1a3fd0;--acc2:#0a7a35;--warn:#8a5a00}
+    .rail,.fab,.hero::after,.check,.chev,.search,.switch{display:none!important}
+    .layout{display:block;padding:0}
+    .body{display:block!important;border-top:1px solid #ddd;padding-left:0}
+    .card{break-inside:avoid;page-break-inside:avoid;margin-bottom:10px}
+    .hero{padding:0 0 14px;border-bottom:2px solid #000}
+    a{text-decoration:none;color:inherit}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span>Machine Learning · DU · Semester V</div>
+    <h1>Top <em>30</em> priority PYQs</h1>
+    <p class="sub">
+      The highest-yield questions from six past papers, ordered by exam probability.
+      Tier 1 covers topics that appeared in 5–6 of 6 papers. Work top to bottom and stop
+      wherever you run out of time — the ordering is the plan.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>30</b> questions</div>
+      <div class="stat"><b>182</b> marks</div>
+      <div class="stat"><b>≈4h 15m</b> to solve all</div>
+      <div class="stat"><b>2</b> tiers</div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="rail">
+    <div class="panel">
+      <h2>Progress</h2>
+      <div class="prog-num"><b id="pDone">0</b><span>/ 30 done</span></div>
+      <div class="bar"><i id="pBar"></i></div>
+      <div class="prog-sub" id="pSub">0% complete</div>
+    </div>
+
+    <div class="panel filters" id="filters">
+      <h2>Filter</h2>
+      <div class="chips" id="tierChips">
+        <button class="chip" data-tier="all" aria-pressed="true">All</button>
+        <button class="chip" data-tier="1" aria-pressed="false">Tier 1</button>
+        <button class="chip" data-tier="2" aria-pressed="false">Tier 2</button>
+      </div>
+      <div style="height:12px"></div>
+      <div class="chips" id="topicChips"></div>
+      <div style="height:14px"></div>
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search questions…" aria-label="Search questions">
+        <span class="kbd">/</span>
+      </div>
+      <div style="height:12px"></div>
+      <div class="toggle-row">
+        <span>Hide completed</span>
+        <label class="switch"><input type="checkbox" id="hideDone"><i></i></label>
+      </div>
+      <div class="toggle-row">
+        <span>Light theme</span>
+        <label class="switch"><input type="checkbox" id="themeSw"><i></i></label>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<div class="footnote">
+  <h3>Not covered by this list</h3>
+  <p>Syllabus topics with no past-paper question — worth one quick notes pass each:</p>
+  <ul>
+    <li>Feature scaling: normalization vs standardization</li>
+    <li>Regression evaluation metrics: MSE, RMSE, MAE, R²</li>
+    <li>Clustering approaches and distance metrics</li>
+    <li>Perceptron weight-update rule (partly covered by the 2023 and 2019 papers in the full bank)</li>
+  </ul>
+  <p>Source: <code>ML_PYQ_Question_Bank.md</code>. Questions reproduced as printed; printing slips are noted inline.</p>
+</div>
+
+<div class="fab">
+  <button id="expandAll">Expand all</button>
+  <button id="collapseAll">Collapse all</button>
+</div>
+
+<script>
+const DATA = [
+{tier:1,topic:"Naive Bayes",year:2025,q:"Q2(b)",marks:10,mins:12,
+ title:"Naive Bayes — predict purchase for a new customer",
+ body:`
+ <p class="q">Consider the following table of customer transaction data, with the "Purchase" attribute representing the class label:</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Day</th><th>Purchase</th></tr></thead>
+ <tbody>
+ <tr><td>Laptop</td><td>high</td><td>1</td><td>Weekday</td><td>Yes</td></tr>
+ <tr><td>Headphones</td><td>low</td><td>2</td><td>Weekend</td><td>No</td></tr>
+ <tr><td>Mouse</td><td>low</td><td>3</td><td>Weekday</td><td>Yes</td></tr>
+ <tr><td>Keyboard</td><td>low</td><td>1</td><td>Weekend</td><td>Yes</td></tr>
+ <tr><td>Monitor</td><td>high</td><td>1</td><td>Weekday</td><td>No</td></tr>
+ <tr><td>Laptop</td><td>high</td><td>1</td><td>Weekend</td><td>Yes</td></tr>
+ <tr><td>Headphones</td><td>low</td><td>1</td><td>Weekday</td><td>No</td></tr>
+ <tr><td>Mouse</td><td>low</td><td>2</td><td>Weekend</td><td>Yes</td></tr>
+ <tr><td>Keyboard</td><td>low</td><td>1</td><td>Weekday</td><td>No</td></tr>
+ <tr><td>Monitor</td><td>high</td><td>1</td><td>Weekend</td><td>Yes</td></tr>
+ </tbody></table></div>
+ <p>Using this dataset, train a Naive Bayes classifier and predict the class label "Purchase" for a new instance with the following attribute values: <strong>Product = Headphones, Price = low, Quantity = 1, Day = Weekday</strong>.</p>`},
+
+{tier:1,topic:"Naive Bayes",year:2019,q:"Q2",marks:10,mins:12,
+ title:"Naive Bayes — buys-computer dataset",
+ body:`
+ <p class="q">Using Naive Bayes classification rule for the following training data, predict whether an old student having high income and excellent credit rating will buy a computer or not.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Id</th><th>Age</th><th>Income</th><th>Student</th><th>Credit Rating</th><th>Buys Computer</th></tr></thead>
+ <tbody>
+ <tr><td>1</td><td>Young</td><td>High</td><td>No</td><td>Fair</td><td>No</td></tr>
+ <tr><td>2</td><td>Young</td><td>High</td><td>No</td><td>Excellent</td><td>No</td></tr>
+ <tr><td>3</td><td>Middle</td><td>High</td><td>No</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>4</td><td>Old</td><td>Medium</td><td>No</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>5</td><td>Old</td><td>Low</td><td>Yes</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>6</td><td>Old</td><td>Low</td><td>Yes</td><td>Excellent</td><td>No</td></tr>
+ <tr><td>7</td><td>Middle</td><td>Low</td><td>Yes</td><td>Excellent</td><td>Yes</td></tr>
+ <tr><td>8</td><td>Young</td><td>Medium</td><td>No</td><td>Fair</td><td>No</td></tr>
+ <tr><td>9</td><td>Young</td><td>Low</td><td>Yes</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>10</td><td>Old</td><td>Medium</td><td>Yes</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>11</td><td>Young</td><td>Medium</td><td>Yes</td><td>Excellent</td><td>Yes</td></tr>
+ <tr><td>12</td><td>Middle</td><td>Medium</td><td>No</td><td>Excellent</td><td>Yes</td></tr>
+ <tr><td>13</td><td>Middle</td><td>High</td><td>Yes</td><td>Fair</td><td>Yes</td></tr>
+ <tr><td>14</td><td>Old</td><td>Medium</td><td>No</td><td>Excellent</td><td>No</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Note</b><p>"An old student" gives Age = Old and Student = Yes, so all four attributes are specified.</p></div>`},
+
+{tier:1,topic:"Naive Bayes",year:2024,q:"Q4(a)",marks:5,mins:8,
+ title:"Naive Bayes — car theft, classify {RED, DOMESTIC, SUV}",
+ body:`
+ <p class="q">Apply Naive Bayesian Classifier to predict whether a car is stolen or not with features <strong>{Color: RED, Origin: Domestic, Typer: SUV}</strong> based on given dataset.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Color</th><th>Type</th><th>Origin</th><th>Stolen</th></tr></thead>
+ <tbody>
+ <tr><td>RED</td><td>SPORTS</td><td>DOMESTIC</td><td>YES</td></tr>
+ <tr><td>RED</td><td>SPORTS</td><td>DOMESTIC</td><td>NO</td></tr>
+ <tr><td>RED</td><td>SPORTS</td><td>DOMESTIC</td><td>YES</td></tr>
+ <tr><td>YELLOW</td><td>SPORTS</td><td>DOMESTIC</td><td>NO</td></tr>
+ <tr><td>YELLOW</td><td>SPORTS</td><td>IMPORTED</td><td>YES</td></tr>
+ <tr><td>YELLOW</td><td>SUV</td><td>IMPORTED</td><td>NO</td></tr>
+ <tr><td>YELLOW</td><td>SUV</td><td>IMPORTED</td><td>YES</td></tr>
+ <tr><td>YELLOW</td><td>SUV</td><td>DOMESTIC</td><td>NO</td></tr>
+ <tr><td>RED</td><td>SUV</td><td>IMPORTED</td><td>NO</td></tr>
+ <tr><td>RED</td><td>SPORTS</td><td>IMPORTED</td><td>YES</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Note</b><p>"Typer" is a printing typo for "Type". Same dataset as the 2023 Q7(b) version, whose query is Red Domestic SUV.</p></div>`},
+
+{tier:1,topic:"Naive Bayes",year:2025,q:"Q2(a)",marks:5,mins:6,
+ title:"Naive Bayes — definition, formulation and key assumption",
+ body:`
+ <p class="q">Define the Naive Bayes Classifier and its mathematical formulation. Enumerate the key assumption underlying the Naive Bayes classifier.</p>
+ <p>Write out the posterior form P(C|X) ∝ P(C) · ∏ P(x<sub>i</sub>|C), then state conditional independence of features given the class.</p>`},
+
+{tier:1,topic:"Classification metrics",year:2025,q:"Q1(c)",marks:5,mins:8,
+ title:"Confusion matrix — medical test, TPR, specificity, accuracy",
+ body:`
+ <p class="q">A medical test was conducted on 500 individuals, out of which 400 were healthy, and 100 were truly sick. Among the sick individuals, only 70 tested positive test result, while the rest received a negative result. For the healthy individuals, 25 tested positive, and 375 received a negative result. Construct a confusion matrix for the results mentioned above. Calculate the True Positive Rate (TPR), Specificity, and Accuracy of the test.</p>`},
+
+{tier:1,topic:"Classification metrics",year:2023,q:"Q1(i)",marks:6,mins:8,
+ title:"Confusion matrix — accuracy, precision, recall",
+ body:`
+ <p class="q">Consider the Confusion matrix given below:</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th></th><th></th><th>Actual: True</th><th>Actual: False</th></tr></thead>
+ <tbody>
+ <tr><td rowspan="2"><strong>Predicted</strong></td><td>True</td><td>10</td><td>11</td></tr>
+ <tr><td>False</td><td>4</td><td>20</td></tr>
+ </tbody></table></div>
+ <p>Compute: (i) Accuracy &nbsp; (ii) Precision &nbsp; (iii) Recall</p>
+ <div class="note"><b>Note</b><p>Rows are predicted values and columns are actual values — the transpose of the layout many textbooks use. Read the table that way or every metric flips.</p></div>`},
+
+{tier:1,topic:"Classification metrics",year:2022,q:"Q7(ii)",marks:6,mins:8,
+ title:"Confusion matrix — influenza, precision and recall",
+ body:`
+ <p class="q">Assume a total of 1,000 patients are tested for influenza; 900 are found to be healthy, while 100 are found to be sick. A test resulted in 60 being positive and 40 being negative for the sick persons. The same test was positive for 120 and negative for 780 in healthy adults. Construct a confusion matrix for the data and determine precision and recall.</p>`},
+
+{tier:1,topic:"Classification metrics",year:2024,q:"Q1(a)",marks:5,mins:8,
+ title:"Confusion matrix — Covid, TPR / FPR / specificity / sensitivity",
+ body:`
+ <p class="q">Consider a scenario where 6000 patients are tested for Covid positive. Out of which 5000 are actually Covid negative and 1000 are actually Covid positive. For covid positive patients the test however gave positive indication for 700 only and for covid negative patients, the test gave positive indication for 200 patients. Construct a confusion matrix for above scenario and find the values of True Positive Rate (TPR), False Positive Rate (FPR), Specificity, Sensitivity metrics.</p>`},
+
+{tier:1,topic:"Cross-validation",year:2025,q:"Q4(a)",marks:5,mins:8,
+ title:"Cross-validation vs hold-out; 5-fold on 50 instances",
+ body:`
+ <p class="q">What do you understand by Cross-Validation? How is it different from the Hold-out method?</p>
+ <p>Consider a dataset consisting of 50 instances. In the context of 5-fold cross-validation, answer the following:</p>
+ <ol><li>How many iterations of training will be conducted?</li><li>What will be the size of the training and testing sets for each iteration?</li><li>Describe how the accuracy of the classifier is calculated during 5-fold cross-validation.</li></ol>
+ <div class="note"><b>Note</b><p>The 5 marks are printed after the first two sentences; sub-parts (i)–(iii) carry no separate marks.</p></div>`},
+
+{tier:1,topic:"Neural networks",year:2022,q:"Q5",marks:10,mins:12,
+ title:"Backpropagation — 2-2-2 network, sigmoid outputs and error",
+ body:`
+ <p class="q">Consider the following neural network with initial weights, biases, and training input / outputs as mentioned. Given the inputs i1 = 0.05, i2 = 0.10, determine the values of output nodes o1 and o2. Also calculate the prediction error E<sub>total</sub> if the actual output values o1 and o2 are 0.01 and 0.99 respectively. Use Sigmoid as the activation function for the hidden as well as the output layers.</p>
+ <div class="fig"><strong>Figure (described)</strong>
+ 2-2-2 feed-forward network. Inputs i1 (0.05) and i2 (0.10); hidden nodes h1, h2; outputs o1 (target 0.01) and o2 (target 0.99).<br><br>
+ Input → hidden: i1→h1 = 0.15, i1→h2 = 0.20, i2→h1 = 0.25, i2→h2 = 0.30.<br>
+ Hidden → output: h1→o1 = 0.40, h1→o2 = 0.45, h2→o1 = 0.50, h2→o2 = 0.55.<br>
+ Bias b1 = 0.35 feeds h1 and h2; bias b2 = 0.60 feeds o1 and o2.
+ </div>
+ <div class="note"><b>Note</b><p>This is Matt Mazur's standard worked example. Read by label position: i1→h2 = 0.20, i2→h1 = 0.25, h1→o2 = 0.45, h2→o1 = 0.50, giving o1 = 0.7569, o2 = 0.7677, E<sub>total</sub> = 0.3037. State which reading you use.</p></div>`},
+
+{tier:1,topic:"Neural networks",year:2024,q:"Q6(a)",marks:7,mins:10,
+ title:"Feedforward network — two inputs, sigmoid, two outputs",
+ body:`
+ <p class="q">For given input values of x1 and x2 as 0.3 and 0.5 respectively, determine the values of output nodes y1 and y2. Use bias b1 = 0.5 and b2 = 0.5. Use sigmoid as the activation function for hidden as well as output layer.</p>
+ <div class="fig"><strong>Figure (described)</strong>
+ 2-2-2 feed-forward network: inputs x1, x2; hidden nodes h1, h2; outputs y1, y2.<br><br>
+ Input → hidden: x1→h1 "w1=0.1", x1→h2 "w2=0.2", x2→h1 "w3=0.3", x2→h2 "w4=0.4".<br>
+ Hidden → output (labels exactly as printed, reusing w2–w4): h1→y1 "w4=0.4", h1→y2 "w2=0.2", h2→y1 "w3=0.3", h2→y2 "w4=0.4".<br>
+ No bias nodes are drawn; the text gives b1 = 0.5 and b2 = 0.5.
+ </div>
+ <div class="note"><b>Note</b><p>Use the number printed on each edge — the weight names are reused, so go by value not by name. b1 is presumably the hidden-layer bias and b2 the output-layer bias.</p></div>`},
+
+{tier:1,topic:"Neural networks",year:2019,q:"Q7(a)",marks:6,mins:9,
+ title:"Backpropagation algorithm for a multilayer perceptron",
+ body:`
+ <p class="q">Explain Back-propagation algorithm for multilayer perceptron.</p>
+ <p>Structure it as: forward pass → output error → backward error propagation → weight update. Write the delta rule and the chain-rule derivative of the sigmoid.</p>
+ <div class="note"><b>Note</b><p>Identical question to 2023 Q5(b) — near-certain to appear in some form.</p></div>`},
+
+{tier:1,topic:"Neural networks",year:2025,q:"Q7(c)",marks:5,mins:6,
+ title:"Single-layer network — compute output with sigmoid",
+ body:`
+ <p class="q">Calculate the output of a single-layer neural network with two input neurons and one output neuron. The input feature vector is (x1, x2) = (0.7, 0.3), the weight vector is [w1, w2] = [0.5, -0.2], and the bias is 0.1. Use the sigmoid function as the activation function.</p>`},
+
+{tier:1,topic:"Neural networks",year:2023,q:"Q1(b)",marks:3,mins:5,
+ title:"Binary sigmoid — formula and first derivative",
+ body:`
+ <p class="q">Give a formula for the binary sigmoid activation function. Also obtain the first derivative of this function.</p>
+ <p>Expect σ(x) = 1/(1+e<sup>−x</sup>) and σ′(x) = σ(x)(1−σ(x)).</p>
+ <div class="note"><b>Note</b><p>Same question as 2019 Q1(j).</p></div>`},
+
+{tier:1,topic:"Logistic regression",year:2022,q:"Q2(ii)",marks:6,mins:9,
+ title:"Logistic regression — one gradient-descent update, two features",
+ body:`
+ <p class="q">Consider the dataset given below having two input variables x1, x2 and one output variable y. Update the coefficients θ<sub>0</sub>, θ<sub>1</sub> and θ<sub>2</sub> using gradient descent for the logistic regression model. Assume the learning rate = 0.3 and the initial values of coefficients as θ<sub>0</sub> = −0.5, θ<sub>1</sub> = 1, and θ<sub>2</sub> = −1. Perform one iteration of gradient descent.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>x1</th><th>1</th><th>3</th><th>8</th><th>6</th></tr></thead>
+ <tbody>
+ <tr><td>x2</td><td>2</td><td>5</td><td>3</td><td>2</td></tr>
+ <tr><td>y</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+ </tbody></table></div>`},
+
+{tier:1,topic:"Logistic regression",year:2025,q:"Q5(c)",marks:5,mins:8,
+ title:"Logistic regression — predicted probability from coefficients",
+ body:`
+ <p class="q">The provided regression coefficients show a multiple logistic regression model used to predict the risk of sudden death. Using these coefficients calculate the predicted probability of death for a man with Diastolic blood pressure of 130 mmHg, Cholesterol of 280 mg/100mL, and Glucose of 120 mg/100mL.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Risk Factor</th><th>Regression Coefficient</th></tr></thead>
+ <tbody>
+ <tr><td>Constant term (β<sub>0</sub>)</td><td>−17.2</td></tr>
+ <tr><td>Blood Pressure (mm Hg) (β<sub>1</sub>)</td><td>0.112</td></tr>
+ <tr><td>Cholesterol (mg/100 mL) (β<sub>2</sub>)</td><td>0.0071</td></tr>
+ <tr><td>Glucose (mg/100 mL) (β<sub>3</sub>)</td><td>0.0075</td></tr>
+ </tbody></table></div>
+ <p>Compute z = β<sub>0</sub> + β<sub>1</sub>x<sub>1</sub> + β<sub>2</sub>x<sub>2</sub> + β<sub>3</sub>x<sub>3</sub>, then p = 1/(1+e<sup>−z</sup>).</p>
+ <div class="note"><b>Note</b><p>The site URL stamped after "120 mg/100mL." is a watermark, not part of the question.</p></div>`},
+
+{tier:2,topic:"Logistic regression",year:2023,q:"Q1(a)",marks:3,mins:5,
+ title:"Logistic regression — cost function",
+ body:`
+ <p class="q">Explain the cost function of logistic regression.</p>
+ <p>Cross-entropy: J(θ) = −(1/m) Σ [ y log h<sub>θ</sub>(x) + (1−y) log(1−h<sub>θ</sub>(x)) ]. Say why squared error is a poor choice here (non-convex in θ).</p>
+ <div class="note"><b>Note</b><p>Same as 2019 Q1(e): "Write the expression for cost function of logistic regression and explain it."</p></div>`},
+
+{tier:2,topic:"Decision trees",year:2025,q:"Q6(b)",marks:10,mins:12,
+ title:"Decision tree — build by entropy criterion",
+ body:`
+ <p class="q">Consider the following customer purchase dataset for an e-commerce platform:</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Customer ID</th><th>Purchase</th><th>Age Group</th><th>Income Level</th><th>Purchase</th></tr></thead>
+ <tbody>
+ <tr><td>1</td><td>Yes</td><td>Young</td><td>High</td><td>Yes</td></tr>
+ <tr><td>2</td><td>No</td><td>Middle</td><td>Low</td><td>No</td></tr>
+ <tr><td>3</td><td>Yes</td><td>Senior</td><td>High</td><td>Yes</td></tr>
+ <tr><td>4</td><td>No</td><td>Young</td><td>Low</td><td>No</td></tr>
+ <tr><td>5</td><td>Yes</td><td>Middle</td><td>High</td><td>No</td></tr>
+ <tr><td>6</td><td>No</td><td>Senior</td><td>Low</td><td>Yes</td></tr>
+ <tr><td>7</td><td>Yes</td><td>Young</td><td>High</td><td>Yes</td></tr>
+ <tr><td>8</td><td>No</td><td>Middle</td><td>Low</td><td>No</td></tr>
+ </tbody></table></div>
+ <p>Using the Entropy criterion construct a decision tree.</p>
+ <div class="note"><b>Note</b><p>The paper prints two columns both headed "Purchase". The second is an input attribute and the last is the class label — they differ only for customers 5 and 6. Watch this trap.</p></div>`},
+
+{tier:2,topic:"Decision trees",year:2023,q:"Q1(e)",marks:6,mins:9,
+ title:"Decision tree — information gain when A2 is the root",
+ body:`
+ <p class="q">Consider the following data. Find the information gain if A2 is selected as the root of the decision tree.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>A1</th><th>A2</th><th>A3</th><th>Class</th></tr></thead>
+ <tbody>
+ <tr><td>True</td><td>Hot</td><td>High</td><td>No</td></tr>
+ <tr><td>True</td><td>Hot</td><td>High</td><td>No</td></tr>
+ <tr><td>False</td><td>Hot</td><td>High</td><td>Yes</td></tr>
+ <tr><td>False</td><td>Cool</td><td>Normal</td><td>Yes</td></tr>
+ <tr><td>False</td><td>Cool</td><td>Normal</td><td>Yes</td></tr>
+ <tr><td>True</td><td>Cool</td><td>High</td><td>No</td></tr>
+ <tr><td>True</td><td>Hot</td><td>High</td><td>No</td></tr>
+ <tr><td>True</td><td>Hot</td><td>Normal</td><td>Yes</td></tr>
+ <tr><td>False</td><td>Cool</td><td>Normal</td><td>Yes</td></tr>
+ <tr><td>False</td><td>Cool</td><td>High</td><td>Yes</td></tr>
+ </tbody></table></div>`},
+
+{tier:2,topic:"Linear regression",year:2025,q:"Q3(b)",marks:10,mins:12,
+ title:"Linear regression — OLS fit, residual error, predict at age 21",
+ body:`
+ <p class="q">Given the following dataset of ages and test scores for a group of students, fit a linear regression model using the ordinary least squares method. Determine the residual error for the best-fit line. Create a linear regression model for this data and predict the test score for a student with an age of 21.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Age (x)</th><th>Test Score (y)</th></tr></thead>
+ <tbody>
+ <tr><td>16</td><td>85</td></tr>
+ <tr><td>18</td><td>90</td></tr>
+ <tr><td>20</td><td>92</td></tr>
+ <tr><td>22</td><td>88</td></tr>
+ <tr><td>24</td><td>95</td></tr>
+ <tr><td>26</td><td>92</td></tr>
+ </tbody></table></div>`},
+
+{tier:2,topic:"Linear regression",year:2023,q:"Q1(g)",marks:4,mins:7,
+ title:"Least squares — line of best fit, predict at x = 11",
+ body:`
+ <p class="q">Find the line of best fit using least square regression method, given the following data:</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>x</th><th>y</th></tr></thead>
+ <tbody>
+ <tr><td>2</td><td>6</td></tr>
+ <tr><td>6</td><td>13</td></tr>
+ <tr><td>10</td><td>28</td></tr>
+ <tr><td>12</td><td>30</td></tr>
+ </tbody></table></div>
+ <p>Predict the value of y for the test data x = 11.</p>`},
+
+{tier:2,topic:"Regularization",year:2025,q:"Q3(a)",marks:5,mins:7,
+ title:"Ridge regularization — λ → 0 and λ → ∞",
+ body:`
+ <p class="q">Explain how changing the tuning parameter (X) in ridge regression affects the model.</p>
+ <ol><li>What happens if λ → 0?</li><li>What happens if λ → ∞?</li></ol>
+ <div class="note"><b>Note</b><p>The tuning parameter is printed as "(X)"; parts (i) and (ii) make clear it is λ. Answer: λ→0 becomes plain OLS (overfit risk); λ→∞ shrinks all coefficients to zero (underfit, flat model).</p></div>`},
+
+{tier:2,topic:"Gradient descent",year:2019,q:"Q4(a)",marks:5,mins:9,
+ title:"Gradient descent — linear regression, two iterations",
+ body:`
+ <p class="q">Find the linear regression coefficients using gradient descent method for the following dataset when learning rate = 0.1. Carry out the process for 2 iterations.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>X</th><th>Y</th></tr></thead>
+ <tbody>
+ <tr><td>0</td><td>2</td></tr>
+ <tr><td>1</td><td>3</td></tr>
+ <tr><td>2</td><td>5</td></tr>
+ <tr><td>3</td><td>4</td></tr>
+ <tr><td>4</td><td>6</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Note</b><p>No initial coefficient values are given — state your starting values (commonly 0) and carry them through.</p></div>`},
+
+{tier:2,topic:"PCA",year:2025,q:"Q7(a)",marks:5,mins:8,
+ title:"PCA — concept and the steps involved",
+ body:`
+ <p class="q">What do you understand by Principal Component Analysis (PCA)? Enumerate the steps involved in performing PCA.</p>
+ <p>Standard chain: standardize → covariance matrix → eigenvalues/eigenvectors → sort by eigenvalue → pick top k → project.</p>`},
+
+{tier:2,topic:"PCA",year:2024,q:"Q1(e)",marks:5,mins:7,
+ title:"PCA — how it reduces dimensions, and the algorithm steps",
+ body:`
+ <p class="q">How PCA (Principal Component Analysis) algorithm helps in dimension reduction in machine learning? Write the steps of PCA algorithm.</p>
+ <div class="note"><b>Note</b><p>Effectively the same answer as 2025 Q7(a) — memorise one version and reuse it.</p></div>`},
+
+{tier:2,topic:"SVM",year:2025,q:"Q5(a)",marks:5,mins:7,
+ title:"SVM — support vectors and non-linearly-separable data",
+ body:`
+ <p class="q">For a maximal margin classifier, which points of the training set are called as support vectors? Discuss the capability of this classifier for data which is not linearly separable.</p>
+ <p>The second half wants the kernel trick / soft margin, not just a definition.</p>`},
+
+{tier:2,topic:"K-means",year:2025,q:"Q1(f)",marks:5,mins:7,
+ title:"K-means — algorithm steps and main drawback",
+ body:`
+ <p class="q">Describe the steps followed to cluster data using k-means algorithm. What is the main drawback of this algorithm?</p>
+ <p>Drawback expected: sensitive to initial centroids and to k; converges to a local optimum; assumes roughly spherical, equally sized clusters.</p>`},
+
+{tier:2,topic:"K-means",year:2024,q:"Q1(c)",marks:5,mins:9,
+ title:"K-means — one iteration with objects 2 and 5 as centres",
+ body:`
+ <p class="q">Cluster the following set of data objects in two clusters by applying one iteration of k-means algorithm. Treat objects 2 and 5 as initial cluster centres. Use Euclidean distance as the distance metric. Determine updated cluster centre coordinates.</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Object Number</th><th>X-coordinate</th><th>Y-coordinate</th></tr></thead>
+ <tbody>
+ <tr><td>1</td><td>2</td><td>4</td></tr>
+ <tr><td>2</td><td>4</td><td>6</td></tr>
+ <tr><td>3</td><td>6</td><td>8</td></tr>
+ <tr><td>4</td><td>10</td><td>4</td></tr>
+ <tr><td>5</td><td>12</td><td>4</td></tr>
+ </tbody></table></div>`},
+
+{tier:2,topic:"Hierarchical clustering",year:2025,q:"Q4(b)",marks:10,mins:12,
+ title:"Hierarchical clustering — complete linkage and dendrogram",
+ body:`
+ <p class="q">Consider the following dataset representing customer behaviour metrics for an online retail platform:</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Customer</th><th>Average Order Value</th><th>Purchase Frequency</th></tr></thead>
+ <tbody>
+ <tr><td>C1</td><td>0.85</td><td>0.62</td></tr>
+ <tr><td>C2</td><td>0.45</td><td>0.78</td></tr>
+ <tr><td>C3</td><td>0.92</td><td>0.55</td></tr>
+ <tr><td>C4</td><td>0.38</td><td>0.43</td></tr>
+ <tr><td>C5</td><td>0.73</td><td>0.81</td></tr>
+ <tr><td>C6</td><td>0.56</td><td>0.67</td></tr>
+ </tbody></table></div>
+ <p>Using the Complete Linkage hierarchical clustering method calculate the distance matrix using Euclidean distance and construct a dendrogram showing the hierarchical clustering process.</p>
+ <div class="note"><b>Note</b><p>If this feels long under time pressure, practise the 2024 Q2(b) version instead — same method, only 4 points.</p></div>`},
+
+{tier:2,topic:"k-NN",year:2025,q:"Q1(e)",marks:5,mins:7,
+ title:"k-NN — k = 3, Euclidean distance",
+ body:`
+ <p class="q">Apply the K-nearest neighbor algorithm on the following dataset with K=3 to predict the class label for a new data point X with Feature A=3 ad Feature B = 6. (Use the Euclidean distance metric)</p>
+ <div class="tblwrap"><table>
+ <thead><tr><th>Feature A</th><th>Feature B</th><th>Class</th></tr></thead>
+ <tbody>
+ <tr><td>5</td><td>8</td><td>Negative</td></tr>
+ <tr><td>6</td><td>5</td><td>Negative</td></tr>
+ <tr><td>2</td><td>3</td><td>Positive</td></tr>
+ <tr><td>1</td><td>4</td><td>Positive</td></tr>
+ </tbody></table></div>
+ <div class="note"><b>Note</b><p>The paper prints "ad" for "and".</p></div>`}
+];
+
+/* ---------- state ---------- */
+const KEY_DONE='ml30.done.v1', KEY_THEME='ml30.theme.v1';
+const store={
+  get(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+  set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+};
+let done = new Set(JSON.parse(store.get(KEY_DONE)||'[]'));
+let open = new Set();
+let tier='all', topic='all', query='', hideDone=false;
+
+const $=s=>document.querySelector(s);
+const list=$('#list');
+
+/* ---------- theme ---------- */
+(function initTheme(){
+  const saved=store.get(KEY_THEME);
+  const dark = saved ? saved==='dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+  setTheme(dark?'dark':'light');
+})();
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  store.set(KEY_THEME,t);
+  $('#themeSw').checked = t==='light';
+}
+$('#themeSw').addEventListener('change',e=>setTheme(e.target.checked?'light':'dark'));
+
+/* ---------- topic chips ---------- */
+const topics=[...new Set(DATA.map(d=>d.topic))].sort();
+const tc=$('#topicChips');
+const allChip=document.createElement('button');
+allChip.className='chip'; allChip.textContent='All topics'; allChip.dataset.topic='all';
+allChip.setAttribute('aria-pressed','true');
+tc.appendChild(allChip);
+topics.forEach(t=>{
+  const b=document.createElement('button');
+  b.className='chip'; b.textContent=t; b.dataset.topic=t;
+  b.setAttribute('aria-pressed','false');
+  tc.appendChild(b);
+});
+tc.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  topic=b.dataset.topic;
+  [...tc.children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.topic===topic)));
+  render();
+});
+$('#tierChips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  tier=b.dataset.tier;
+  [...$('#tierChips').children].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.tier===tier)));
+  render();
+});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+$('#hideDone').addEventListener('change',e=>{hideDone=e.target.checked;render();});
+
+/* ---------- rendering ---------- */
+function strip(html){const d=document.createElement('div');d.innerHTML=html;return d.textContent||'';}
+
+function visible(){
+  return DATA.map((d,i)=>({d,id:i})).filter(({d})=>{
+    if(tier!=='all' && String(d.tier)!==tier) return false;
+    if(topic!=='all' && d.topic!==topic) return false;
+    if(hideDone && done.has(d.id)) return false;
+    if(query){
+      const hay=(d.title+' '+d.topic+' '+d.year+' '+d.q+' '+strip(d.body)).toLowerCase();
+      if(!hay.includes(query)) return false;
+    }
+    return true;
+  });
+}
+
+function render(){
+  const rows=visible();
+  list.innerHTML='';
+  if(!rows.length){
+    list.innerHTML='<div class="empty">No questions match these filters.</div>';
+    updateProgress(); return;
+  }
+  let lastTier=null;
+  rows.forEach(({d,id})=>{
+    if(d.tier!==lastTier){
+      lastTier=d.tier;
+      const n=rows.filter(r=>r.d.tier===d.tier).length;
+      const h=document.createElement('div');
+      h.className='tier-head'; h.dataset.t=d.tier;
+      h.innerHTML = d.tier===1
+        ? '<span class="tag">Tier 1</span><h2>Asked in 5–6 of 6 papers</h2><span class="count">'+n+' shown</span>'
+        : '<span class="tag">Tier 2</span><h2>High-frequency topics</h2><span class="count">'+n+' shown</span>';
+      list.appendChild(h);
+    }
+    list.appendChild(card(d,id));
+  });
+  updateProgress();
+}
+
+function card(d,id){
+  const el=document.createElement('article');
+  el.className='card'+(done.has(id)?' done':'')+(open.has(id)?' open':'');
+  el.dataset.id=id;
+  const num=String(id+1).padStart(2,'0');
+  el.innerHTML=`
+    <div class="head" role="button" tabindex="0" aria-expanded="${open.has(id)}">
+      <label class="check" title="Mark as done">
+        <input type="checkbox" ${done.has(id)?'checked':''} aria-label="Mark question ${id+1} complete">
+        <span></span>
+      </label>
+      <div class="num">${num}</div>
+      <div class="htext">
+        <div class="title">${d.title}</div>
+        <div class="meta">
+          <span class="badge marks">${d.marks} marks</span>
+          <span class="badge">${d.year} · ${d.q}</span>
+          <span class="badge topic">${d.topic}</span>
+          <span class="badge time">~${d.mins} min</span>
+        </div>
+      </div>
+      <span class="chev">▾</span>
+    </div>
+    <div class="body">${d.body}</div>`;
+
+  const head=el.querySelector('.head');
+  const toggle=()=>{
+    const isOpen=el.classList.toggle('open');
+    head.setAttribute('aria-expanded',String(isOpen));
+    isOpen?open.add(id):open.delete(id);
+  };
+  head.addEventListener('click',e=>{
+    if(e.target.closest('.check')) return;
+    toggle();
+  });
+  head.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
+  });
+  el.querySelector('.check input').addEventListener('change',e=>{
+    e.target.checked?done.add(id):done.delete(id);
+    el.classList.toggle('done',e.target.checked);
+    persist(); updateProgress();
+    if(hideDone && e.target.checked) render();
+  });
+  return el;
+}
+
+function persist(){store.set(KEY_DONE,JSON.stringify([...done]));}
+
+function updateProgress(){
+  const n=done.size;
+  $('#pDone').textContent=n;
+  $('#pBar').style.width=(n/DATA.length*100)+'%';
+  $('#pSub').textContent=Math.round(n/DATA.length*100)+'% complete · '+(DATA.length-n)+' left';
+}
+
+/* ---------- controls ---------- */
+$('#expandAll').addEventListener('click',()=>{
+  visible().forEach(({id})=>{open.add(id);});
+  document.querySelectorAll('.card').forEach(c=>{c.classList.add('open');c.querySelector('.head').setAttribute('aria-expanded','true');});
+});
+$('#collapseAll').addEventListener('click',()=>{
+  open.clear();
+  document.querySelectorAll('.card').forEach(c=>{c.classList.remove('open');c.querySelector('.head').setAttribute('aria-expanded','false');});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/' && document.activeElement!==$('#q')){e.preventDefault();$('#q').focus();}
+  if(e.key==='Escape' && document.activeElement===$('#q')){$('#q').blur();}
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Data Privacy — Viva Notes</title>
+<style>
+:root{
+  --ink:#15181d; --body:#22262e; --muted:#5d6673; --line:#e2e5ea;
+  --paper:#fcfcfa; --card:#ffffff;
+  --u1:#1d4ed8; --u2:#b45309; --u3:#0f766e; --u4:#6d28d9; --uf:#b91c1c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{
+  margin:0; background:var(--paper); color:var(--body);
+  font:16px/1.62 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);align-items:start}
+
+/* ---------- progress ---------- */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#0f766e,#1d4ed8);z-index:99}
+
+/* ---------- sidebar ---------- */
+.toc{
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:26px 18px 60px;
+  border-right:1px solid var(--line);background:#f7f7f4;font-size:12.6px;
+}
+.toc-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 14px 8px}
+.toc-unit{display:block;font-weight:700;color:var(--ink);text-decoration:none;padding:8px 10px;border-radius:7px;margin:12px 0 2px;line-height:1.3;font-size:12.4px;border-left:3px solid var(--line)}
+.toc-unit:hover{background:#eceee9}
+.toc-subs{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px}
+.toc-subs a{color:#545e6b;text-decoration:none;padding:3.5px 10px 3.5px 14px;border-radius:6px;line-height:1.3}
+.toc-subs a:hover{background:#eceee9;color:var(--ink)}
+.toc-subs a.active{background:#e6ecf7;color:var(--u1);font-weight:600}
+.u1{border-left-color:var(--u1)} .u2{border-left-color:var(--u2)}
+.u3{border-left-color:var(--u3)} .u4{border-left-color:var(--u4)}
+.u-final{border-left-color:var(--uf)}
+.toc-unit.u1{color:var(--u1)} .toc-unit.u2{color:var(--u2)}
+.toc-unit.u3{color:var(--u3)} .toc-unit.u4{color:var(--u4)}
+.toc-unit.u-final{color:var(--uf)}
+
+/* ---------- main ---------- */
+main{padding:56px 60px 140px;max-width:940px;margin:0 auto}
+.doc-title{font-size:38px;line-height:1.14;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink);font-weight:800}
+main>.unit:first-of-type{margin-top:0}
+p{margin:0 0 13px}
+strong{color:var(--ink);font-weight:650}
+em{color:#3a414b}
+code{font:13.2px/1.4 "JetBrains Mono","SFMono-Regular",Consolas,monospace;background:#eef0f3;border:1px solid #e2e5ea;border-radius:4px;padding:1px 5px;color:#1f2937;white-space:nowrap}
+.k{display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;background:#e8ebef;color:#3d4653;border-radius:4px;padding:1px 6px;vertical-align:1px}
+a{color:var(--u1)}
+hr{border:0;border-top:1px solid var(--line);margin:38px 0}
+
+/* ---------- cover ---------- */
+.cover{padding:0 0 22px;margin:0 0 4px;border-bottom:1px solid var(--line)}
+.cover p{color:#4a5361}
+.cover p:first-of-type{margin-top:16px}
+
+/* ---------- unit headers ---------- */
+.unit{margin:0 0 46px;padding-top:6px}
+.unit-head{margin:0 0 26px;padding:22px 26px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgba(18,24,35,.04);position:relative;overflow:hidden}
+.unit-head::before{content:"";position:absolute;inset:0 auto 0 0;width:6px}
+.u1 .unit-head::before{background:var(--u1)} .u2 .unit-head::before{background:var(--u2)}
+.u3 .unit-head::before{background:var(--u3)} .u4 .unit-head::before{background:var(--u4)}
+.u-final .unit-head::before{background:var(--uf)}
+.unit-chip{display:inline-block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;padding:4px 9px;border-radius:5px;margin-bottom:9px;color:#fff}
+.u1 .unit-chip{background:var(--u1)} .u2 .unit-chip{background:var(--u2)}
+.u3 .unit-chip{background:var(--u3)} .u4 .unit-chip{background:var(--u4)}
+.u-final .unit-chip{background:var(--uf)}
+.unit-head h1{font-size:25px;line-height:1.22;margin:0;letter-spacing:-.015em;color:var(--ink);font-weight:780}
+.unit-sub{margin:-12px 0 26px;color:var(--muted);font-size:13.4px;font-family:"JetBrains Mono",Consolas,monospace;line-height:1.6}
+
+/* ---------- headings ---------- */
+h2{font-size:19.5px;line-height:1.28;margin:38px 0 14px;padding:0 0 0 13px;border-left:4px solid var(--line);color:var(--ink);letter-spacing:-.01em;font-weight:740;scroll-margin-top:24px}
+.u1 h2{border-left-color:#c7d2fe} .u2 h2{border-left-color:#fcd9a8}
+.u3 h2{border-left-color:#a7d8d1} .u4 h2{border-left-color:#ddd0fb}
+.u-final h2{border-left-color:#f7c6c6}
+h3{font-size:15.6px;margin:24px 0 9px;color:var(--ink);font-weight:700;letter-spacing:-.005em}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.6px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line)}
+th{font-size:11.6px;letter-spacing:.07em;text-transform:uppercase;font-weight:750;background:#f4f5f2;color:#39414d;white-space:nowrap}
+tbody tr:nth-child(even){background:#fbfbf9}
+tbody tr:last-child td{border-bottom:0}
+td strong{color:var(--ink)}
+
+/* ---------- lists ---------- */
+ul,ol{margin:0 0 15px;padding-left:22px}
+li{margin:0 0 5px}
+li::marker{color:#9aa3b0}
+ul ul,ol ul,ul ol{margin:5px 0 4px}
+
+/* ---------- callouts ---------- */
+.box{margin:20px 0;padding:13px 17px 13px 16px;border-left:4px solid;border-radius:0 10px 10px 0;break-inside:avoid}
+.box p{margin:0}
+.box p:not(:last-child){margin-bottom:7px}
+.box .tag{display:block;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:5px}
+.hand{background:#fff9e9;border-color:#d97706}
+.hand .tag{color:#b45309}
+.say{background:#eef8f5;border-color:#0f766e}
+.say .tag{color:#0f766e}
+.test{background:#eef2ff;border-color:#4338ca}
+.test .tag{color:#4338ca}
+.warn{background:#fef3f3;border-color:#dc2626}
+.warn .tag{color:#b91c1c}
+
+/* ---------- misc ---------- */
+.topbar{display:none}
+@media (max-width:1080px){
+  .layout{grid-template-columns:1fr}
+  .toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 18px}
+  .toc-subs{display:none}
+  main{padding:30px 20px 100px}
+  .doc-title{font-size:29px}
+}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{
+  html,body{background:#fff;font-size:10.2pt;line-height:1.45}
+  .layout{display:block}
+  .toc,#prog,.topbar{display:none !important}
+  main{max-width:none;padding:0;margin:0}
+  .doc-title{font-size:23pt;margin-bottom:6pt}
+  .unit{break-before:page;margin:0 0 14pt}
+  .unit:first-of-type{break-before:auto}
+  .unit-head{padding:9pt 12pt;box-shadow:none;break-inside:avoid;margin-bottom:12pt}
+  .unit-head h1{font-size:15pt}
+  .unit-sub{margin:-4pt 0 12pt}
+  h2{font-size:12.6pt;margin:16pt 0 6pt;break-after:avoid}
+  h3{font-size:10.8pt;margin:11pt 0 4pt;break-after:avoid}
+  p,li{orphans:2;widows:2}
+  .box,tr{break-inside:avoid}
+  .tw{break-inside:auto}
+  thead{display:table-header-group}
+  table{break-inside:auto}
+  .tw{overflow:visible}
+  table{font-size:8.9pt}
+  th,td{padding:4.5pt 6pt}
+  code{font-size:8.6pt}
+  a{color:inherit;text-decoration:none}
+  hr{margin:14pt 0}
+}
+</style>
+</head><body>
+<div id="prog"></div>
+<div class="layout">
+<nav class="toc" id="toc"><div class="toc-title">Contents</div><a class="toc-unit " href="#one-page-viva-arsenal-print-this-keep-beside-your-notebook">ONE-PAGE VIVA ARSENAL (print this / keep beside your notebook)</a><div class="toc-subs"><a href="#1-numbers-cover-the-column-recite-the-other">1. NUMBERS — cover the column, recite the other</a><a href="#2-traps-one-wrong-line-costs-the-answer">2. TRAPS — one wrong line costs the answer</a><a href="#3-the-60-second-course-summary-rehearse-last-say-first">3. THE 60-SECOND COURSE SUMMARY (rehearse last, say first)</a><a href="#4-five-hand-drawn-diagrams-draw-once-during-study-redraw-in-your-head-">4. FIVE HAND-DRAWN DIAGRAMS (draw once during study, redraw in your head before the viva)</a><a href="#5-the-five-lines-you-must-not-miss">5. THE FIVE LINES YOU MUST NOT MISS</a></div></nav>
+<main>
+<section class="unit u-final" id="one-page-viva-arsenal-print-this-keep-beside-your-notebook">
+<div class="unit-head"><h1>ONE-PAGE VIVA ARSENAL (print this / keep beside your notebook)</h1></div>
+<h2 id="1-numbers-cover-the-column-recite-the-other">1. NUMBERS — cover the column, recite the other</h2>
+<div class="tw"><table><thead><tr><th>Topic</th><th>Numbers</th></tr></thead><tbody><tr><td>GDPR</td><td>Regulation 2016/679 · force <strong>25-5-2018</strong> · repeals Directive <strong>95/46/EC</strong> · <strong>99</strong> articles · <strong>11</strong> chapters · <strong>173</strong> recitals · <strong>7</strong> principles · <strong>6</strong> lawful bases · <strong>10</strong> Art 9 conditions · <strong>8</strong> subject rights · <strong>7</strong> DPIA steps · breach notice <strong>72 h</strong> · child <strong>16</strong> · records exemption &lt; <strong>250</strong> employees · max fine <strong>€20 m / 4% turnover</strong></td></tr><tr><td>Crypto (Stallings)</td><td>AES <strong>128/192/256</strong> · SHA-2 &amp; SHA-3 <strong>224–512</strong> · DSA <strong>2048</strong> · RSA <strong>2048</strong> · ECDSA <strong>224</strong> · FIPS 140-2 = <strong>4 levels</strong> · certificate format <strong>X.509</strong></td></tr><tr><td>Anonymization</td><td>Sweeney: ZIP+DOB+gender re-identifies <strong>87%</strong> of US · ε ≈ <strong>1</strong> · δ ≤ <strong>1/n or 2⁻³⁰</strong> · Laplace scale = <strong>sensitivity/ε</strong> · Gaussian noise ∝ <strong>√k</strong> (Laplace ∝ k) · k-anon → l-div → t-closeness → <strong>empty table</strong></td></tr><tr><td>DPDP 2023</td><td>Act No. <strong>22 of 2023</strong> (11 Aug 2023) · Rules 13-1-2025 · force <strong>13-11-2025</strong> · phase 2 (Consent Managers) <strong>13-11-2026</strong> · fiduciary duties <strong>13-5-2027</strong> · child <strong>&lt; 18</strong> · <strong>4</strong> rights · ₹<strong>250 cr</strong> security / ₹<strong>200 cr</strong> breach-notice / ₹<strong>200 cr</strong> children / ₹<strong>150 cr</strong> SDF / ₹<strong>50 cr</strong> other / ₹<strong>10 k</strong> principal duties</td></tr><tr><td>Puttaswamy</td><td><strong>2017</strong> · <strong>9 judges</strong> · unanimous · Arts <strong>14, 19, 21</strong> · test = <strong>legality – legitimate State aim – proportionality</strong></td></tr><tr><td>History</td><td><strong>HEW 1973</strong> (5 FIPPs) · <strong>OECD 1980</strong> (8 principles) · <strong>Warren &amp; Brandeis 1890</strong> · <strong>Prosser 1960</strong> (4 torts) · <strong>Puttaswamy 2017</strong></td></tr><tr><td>Unit-3 evidence</td><td>melanoma apps <strong>3/4 misclassify ≥30%</strong> · Census reconstruction <strong>38%</strong> national / <strong>72%</strong> small blocks · breast screening <strong>Cochrane 2013</strong> = possible net harm</td></tr></tbody></table></div>
+<h2 id="2-traps-one-wrong-line-costs-the-answer">2. TRAPS — one wrong line costs the answer</h2>
+<ol><li>Privacy ≠ security — security protects data; privacy also governs <strong>authorised</strong> processing.</li><li>Encryption / hashing / pseudonymization ≠ anonymization.</li><li>k-anonymity protects identity, not attributes; DP protects individuals, not groups.</li><li>Consent is <strong>one of six</strong> GDPR bases; under DPDP it coexists with <strong>legitimate uses</strong>.</li><li>Recital ≠ article; Directive ≠ Regulation.</li><li>ISO <strong>29100</strong> framework · <strong>29151</strong> controls · <strong>27701</strong> certifiable PIMS · <strong>20889</strong> de-identification vocabulary.</li><li>NIST <strong>Privacy</strong> Framework = Identify–Protect–<strong>Control–Inform–Respond</strong> (NOT Detect/Recover).</li><li>The GDPR "right to explanation" <strong>does not exist</strong> (Wachter/Mittelstadt/Floridi).</li><li>DPDP: <strong>no portability, no right to object, no compensation</strong> to principals.</li><li>Sensitivity is contextual: a names list is SPII for police rosters, not for a public meeting.</li></ol>
+<h2 id="3-the-60-second-course-summary-rehearse-last-say-first">3. THE 60-SECOND COURSE SUMMARY (rehearse last, say first)</h2>
+<p><em>"Data privacy is an individual's control over information about them. Regulation — OECD FIPPs, GDPR, and now India's DPDP Act — governs lawful purpose, minimisation, and rights. Security and cryptography enforce confidentiality and integrity; but the deeper problem is that authorised processing can still harm people, either through insecurity or through imprecision. Anonymization tries to cut identifiers from sensitive data, but k-anonymity's ladder dead-ends, and differential privacy is now the only quantifiable standard — bounding each individual's influence with calibrated noise at the cost of utility. The frontier, ethically, is that consent cannot price what it cannot inspect: so the real asks are independent audit of algorithmic outcomes, consent that separates intervention from monitoring, and limits on monopoly control of population-scale data."</em></p>
+<h2 id="4-five-hand-drawn-diagrams-draw-once-during-study-redraw-in-your-head-">4. FIVE HAND-DRAWN DIAGRAMS (draw once during study, redraw in your head before the viva)</h2>
+<ol><li><strong>Passive | Active</strong> attack table (2 | 4 types) + "prevent↔detect" mirror row.</li><li><strong>Symmetric cipher</strong> 5-ingredient flow: Plaintext + E(K) → Ciphertext → D(K) → Plaintext; adversary below.</li><li><strong>Asymmetric two directions:</strong> Alice→Bob with Bob's PUBLIC key (confidentiality); Bob signs with PRIVATE key, verified with PUBLIC key (authentication).</li><li><strong>Signature flow:</strong> M → H → h; h + Kpriv → S; {M, S} → verify with Kpub → valid/invalid (origin, integrity, nonrepudiation).</li><li><strong>k-ladder:</strong> k-anonymity (identity; fails: homogeneity) → l-diversity (attribute variety; fails: skew) → t-closeness (distribution match; fails: no data left).</li></ol>
+<h2 id="5-the-five-lines-you-must-not-miss">5. THE FIVE LINES YOU MUST NOT MISS</h2>
+<ul><li>"ZIP + DOB + gender re-identifies 87% of the US population." (Sweeney)</li><li>"A description of the purposes of breast screening could never reveal that it may be doing more harm than good — only false-positive and false-negative rates can."</li><li>"Pseudonymization is not anonymization — the more data you can link, the easier re-identification becomes."</li><li>"k-anonymity is a hatchet where you need a chisel: no quantifiable guarantee, dataset-specific, bias-injecting."</li><li>"DPDP gives four rights where GDPR gives eight — no portability, no objection, no explanation — and the Board, not the citizen, is the enforcement channel."</li></ul>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  function upd(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    prog.style.width=(p*100)+'%';
+  }
+  addEventListener('scroll',upd,{passive:true});upd();
+  if('IntersectionObserver' in window){
+    var links=[].slice.call(document.querySelectorAll('.toc-subs a'));
+    var map={};links.forEach(function(a){map[decodeURIComponent(a.hash.slice(1))]=a;});
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting&&map[e.target.id]){
+          links.forEach(function(l){l.classList.remove('active')});
+          map[e.target.id].classList.add('active');
+        }
+      });
+    },{rootMargin:'-10% 0px -80% 0px'});
+    document.querySelectorAll('h2[id]').forEach(function(h){obs.observe(h)});
+  }
+})();
+</script>
+</body></html>

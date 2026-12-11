@@ -1,0 +1,94 @@
+<section class="chapter" id="u4a" data-title="Unit 4A · Trees, Bayes, Logistic, k-NN" data-time="45 min">
+  <h2>Unit 4A — Classification I: Trees, Naïve Bayes, Logistic Regression, k-NN</h2>
+  <p class="lead">Four classifiers, four different intuitions: recursive partitioning, conditional probability, a linear log-odds boundary, and instance-based voting. Know the split criterion, the assumption, and the failure mode for each.</p>
+
+  <h3>4.1 Decision trees</h3>
+  <p>A decision tree recursively partitions the feature space. At each node it chooses the split that makes the children purest, then recurses; stopping/pruning controls overfitting.</p>
+  <div class="formula">
+    Entropy: H(S) = −Σ_c p_c log₂ p_c<br>
+    Gini impurity: Gini(S) = 1 − Σ_c p_c²<br>
+    Information gain: IG = H(parent) − Σ_k (n_k/n) H(child_k)
+  </div>
+  <p><strong>Entropy intuition:</strong> 0 for a pure node; 1 bit for a balanced binary node. <strong>Gini</strong> is the probability of misclassifying a random element if labelled by the node’s class distribution; it is cheaper (no log) and behaves similarly.</p>
+  <ol class="steps">
+    <li>Start with all training examples at the root.</li>
+    <li>For every candidate feature/threshold, compute the weighted child impurity.</li>
+    <li>Choose the split with maximum information gain (or minimum weighted Gini).</li>
+    <li>Split and recurse on each child.</li>
+    <li>Stop when the node is pure, too small, at maximum depth, or no split improves impurity. Prune or limit depth to reduce variance.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Advantages</th><th>Limitations</th></tr></thead>
+    <tbody>
+      <tr><td>Interpretable rules; no scaling needed; captures nonlinear boundaries and interactions; handles mixed data</td><td>Unstable (small data changes → different tree); prone to overfitting; biased toward features with many levels; axis-aligned splits only</td></tr>
+    </tbody>
+  </table>
+  <p><strong>ID3</strong> uses information gain and categorical features. <strong>CART</strong> uses Gini and binary splits (classification) or squared error (regression). <strong>Pruning</strong> removes branches that do not improve validation performance (pre-pruning: max_depth, min_samples_leaf; post-pruning: cost-complexity).</p>
+
+  <h3>4.2 Naïve Bayes</h3>
+  <div class="formula">
+    Bayes: P(C|X) = P(X|C) P(C) / P(X)<br>
+    Naïve assumption: P(X|C) = Πⱼ P(xⱼ|C)<br>
+    Predict: Ĉ = argmax_C P(C) Πⱼ P(xⱼ|C)
+  </div>
+  <p><strong>Why “naïve”:</strong> it assumes features are conditionally independent given the class. This is almost never true (symptoms correlate), yet the classifier often works because the ranking of posteriors is robust even when the probabilities are miscalibrated.</p>
+  <ul>
+    <li><strong>Categorical features:</strong> estimate P(xⱼ|C) by frequency.</li>
+    <li><strong>Continuous features:</strong> Gaussian NB estimates a mean and variance per class and uses the Gaussian density.</li>
+    <li><strong>Laplace smoothing:</strong> add 1 to every count (add-one) so an unseen category does not give probability zero and wipe out the product. General form: <code>(count + α)/(N + α·K)</code>.</li>
+    <li><strong>Log-space:</strong> sum log-probabilities instead of multiplying many small numbers, to avoid underflow.</li>
+  </ul>
+  <p><strong>Worked logic:</strong> compute each prior P(C); for the query compute each conditional; multiply prior × conditionals; compare. The denominator P(X) is common to all classes, so it can be omitted when you only need the winner.</p>
+
+  <h3>4.3 Logistic regression</h3>
+  <p>Logistic regression models the <strong>log-odds</strong> as a linear function, then maps it to a probability with the sigmoid:</p>
+  <div class="formula">
+    z = θᵀx &nbsp;&nbsp; σ(z) = 1 / (1 + e⁻ᶻ)<br>
+    P(y=1|x) = σ(θᵀx) &nbsp;&nbsp; σ′(z) = σ(z)(1 − σ(z))<br>
+    Binary cross-entropy: J = −(1/m) Σ [y log p + (1−y) log(1−p)]
+  </div>
+  <p><strong>Decision rule:</strong> predict 1 if p ≥ threshold (commonly 0.5, which is z ≥ 0). The boundary is linear in the feature space, but the output is a probability — that is the key difference from a perceptron.</p>
+  <p><strong>Gradient descent update:</strong> <code>θⱼ ← θⱼ − α (1/m) Σ(pᵢ − yᵢ) xᵢⱼ</code>. The form looks like linear regression but <code>p</code> is the sigmoid output. Include the intercept as <code>x₀ = 1</code>.</p>
+  <ul>
+    <li><strong>Why cross-entropy, not MSE:</strong> with the sigmoid, MSE gives a non-convex cost in θ and vanishing gradients when the model is confidently wrong; cross-entropy is convex and punishes confident errors strongly.</li>
+    <li><strong>Multiclass:</strong> one-vs-rest (K binary classifiers) or softmax (multinomial) with cross-entropy.</li>
+    <li><strong>Regularisation:</strong> add λΣ|θⱼ| (L1) or λΣθⱼ² (L2), excluding the intercept.</li>
+    <li><strong>Class imbalance:</strong> use class weights, resampling, or a threshold chosen for the desired precision/recall trade-off.</li>
+  </ul>
+
+  <h3>4.4 k-nearest neighbours (k-NN)</h3>
+  <p>k-NN stores the training data and predicts from the labels of the k closest points. It is a <strong>lazy, instance-based</strong> learner: almost no training cost, expensive prediction, no explicit parameter vector.</p>
+  <ol class="steps">
+    <li>Choose k and a distance metric.</li>
+    <li>Compute the distance from the query to every training point.</li>
+    <li>Select the k nearest.</li>
+    <li>Majority vote (classification) or average (regression).</li>
+  </ol>
+  <div class="formula">
+    Euclidean: d(x,z) = √Σⱼ (xⱼ − zⱼ)²<br>
+    Manhattan: d(x,z) = Σⱼ |xⱼ − zⱼ|<br>
+    Cosine: 1 − (x·z)/(‖x‖‖z‖)
+  </div>
+  <ul>
+    <li><strong>Small k:</strong> low bias, high variance, sensitive to noise. <strong>Large k:</strong> smoother, higher bias, may wash out local structure.</li>
+    <li><strong>Scaling is essential</strong> because distance is dominated by large-range features. Use an odd k in binary classification to reduce ties.</li>
+    <li><strong>Curse of dimensionality:</strong> in high dimensions distances concentrate, so “nearest” becomes unreliable. Reduce dimensions or use a learned metric.</li>
+    <li><strong>Cost:</strong> O(m·d) per prediction; no compact model; memory grows with data.</li>
+  </ul>
+
+  <div class="callout exam">
+    <h4>Classifier selection in one line each</h4>
+    <p><strong>Tree:</strong> interpretable nonlinear rules, no scaling, unstable. <strong>Naïve Bayes:</strong> fast probabilistic baseline, strong independence assumption, needs smoothing. <strong>Logistic:</strong> calibrated linear probability, convex, interpretable coefficients. <strong>k-NN:</strong> non-parametric, no training, needs scaling and meaningful distances.</p>
+  </div>
+
+  <details class="qa star"><summary>What is the basic assumption of Naïve Bayes, and what is its advantage?</summary><div class="ans">Features are conditionally independent given the class. This reduces the joint likelihood to a product of one-dimensional conditionals, so it needs far less data and is very fast, while remaining a strong baseline for text and small datasets.</div></details>
+  <details class="qa"><summary>How do you fix a zero likelihood in Naïve Bayes?</summary><div class="ans">Laplace/additive smoothing: add a small count (often 1) to every feature-value count, so no conditional probability is exactly zero. Also compute in log space to avoid underflow.</div></details>
+  <details class="qa"><summary>Why is the logistic-regression boundary linear?</summary><div class="ans">The decision depends on z = θᵀx compared with a threshold; z is linear in x, so the set where z = threshold is a hyperplane. The sigmoid changes probabilities, not the boundary’s shape.</div></details>
+  <details class="qa"><summary>k-NN vs k-means?</summary><div class="ans">k-NN is supervised: it predicts a label from labelled neighbours. k-means is unsupervised: it partitions unlabelled points into k clusters around centroids. The “k” means different things.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 10 minutes</h4>
+    <p>Close the page. Write: (1) entropy, Gini, and information gain; (2) the Naïve Bayes prediction formula and the independence assumption; (3) the sigmoid and cross-entropy; (4) the k-NN algorithm and the effect of small vs large k.</p>
+    <p>Then classify one row from <a href="#numericals">Worked #5</a> by hand before checking the answer.</p>
+  </div>
+</section>

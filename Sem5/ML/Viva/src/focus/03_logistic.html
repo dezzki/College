@@ -1,0 +1,56 @@
+<section class="chapter" id="logistic" data-title="2 · Logistic Regression" data-time="20 min">
+  <h2>2 — Logistic Regression</h2>
+  <p class="lead">A linear score pushed through a sigmoid to produce a probability. It is the default binary classifier, and the examiner will ask why it is not just linear regression.</p>
+
+  <h3>2.1 The model</h3>
+  <div class="formula">
+    Log-odds: log(p/(1−p)) = θᵀx<br>
+    z = θᵀx &nbsp;&nbsp; σ(z) = 1 / (1 + e⁻ᶻ)<br>
+    P(y=1|x) = σ(θᵀx)<br>
+    Derivative: σ′(z) = σ(z)(1 − σ(z))<br>
+    Binary cross-entropy: J = −(1/m) Σ [y log p + (1−y) log(1−p)]
+  </div>
+  <p><strong>Decision rule:</strong> predict 1 if p ≥ threshold (usually 0.5, equivalent to z ≥ 0). The boundary is linear in x; the sigmoid changes the probability, not the shape of the boundary.</p>
+  <p><strong>Why not linear regression:</strong> linear regression is unbounded, can output values outside [0,1], and its squared-error loss does not model class probabilities. Logistic regression optimises cross-entropy, which is convex for this model and punishes confident wrong probabilities.</p>
+
+  <h3>2.2 Gradient descent</h3>
+  <div class="formula">
+    θⱼ ← θⱼ − α (1/m) Σ (pᵢ − yᵢ) xᵢⱼ &nbsp;&nbsp;(xᵢ₀ = 1)<br>
+    b ← b − α (1/m) Σ (pᵢ − yᵢ)
+  </div>
+  <p>The update looks like linear regression, but <code>p</code> is the sigmoid output. The bias is a parameter and must be updated too.</p>
+
+  <h3>2.3 Worked PYQ — 2021 Q4, one iteration</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> time x₁ = [2.7, 3, 5.9, 7.7], sentences x₂ = [2.5, 3, 2.2, 3.5] (thousands), y = [0, 0, 1, 1]. Initial θ₀ = θ₁ = 0, bias b = 1, α = 0.3, with <code>z = θ₀x₁ + θ₁x₂ + b</code>.</p>
+    <div class="formula">
+      z = 1 for all rows → p = σ(1) = 0.7311<br>
+      p − y = [0.7311, 0.7311, −0.2689, −0.2689]<br>
+      g₀ = 0.1274 &nbsp; g₁ = 0.6220 &nbsp; g_b = 0.2311<br>
+      θ₀ = −0.0382 &nbsp; θ₁ = −0.1866 &nbsp; b = 0.9307
+    </div>
+    <p>After a second iteration the values settle near θ₀ ≈ 0.196, θ₁ ≈ −0.221, b ≈ 0.914. For a 6.2-hour, 3100-sentence article, z = 1.441 and p = 0.809 → predict class 1.</p>
+    <div class="answer">One iteration: θ₀ = −0.038, θ₁ = −0.187, b = 0.931. Two iterations: p ≈ 0.81 for the query → technical.</div>
+  </div>
+
+  <h3>2.4 Multiclass and regularisation</h3>
+  <ul>
+    <li><strong>One-vs-rest:</strong> train K binary classifiers, one per class, and take the highest score.</li>
+    <li><strong>Softmax:</strong> a single model with K outputs, trained with categorical cross-entropy.</li>
+    <li><strong>Regularisation:</strong> add λΣ|θ| (L1) or λΣθ² (L2), excluding the intercept. λ = 0 is unregularised; a very large λ underfits.</li>
+    <li><strong>Imbalance:</strong> use class weights, resampling, or a threshold chosen for the precision/recall trade-off.</li>
+  </ul>
+
+  <h3>2.5 Viva answers</h3>
+  <details class="qa star"><summary>Why the sigmoid?</summary><div class="ans">It maps any real score to (0,1) monotonically, so the output can be interpreted as P(y=1|x). Its derivative σ(1−σ) is convenient for gradient descent. The cost is saturation and vanishing gradients for extreme scores.</div></details>
+  <details class="qa star"><summary>Why cross-entropy instead of MSE?</summary><div class="ans">With the sigmoid, MSE is non-convex in θ and its gradient vanishes when the model is confidently wrong. Cross-entropy is convex for logistic regression and penalises confident errors strongly.</div></details>
+  <details class="qa"><summary>Is the decision boundary linear?</summary><div class="ans">Yes. The prediction depends on z = θᵀx compared with a threshold, so the boundary is the hyperplane z = threshold. The sigmoid changes probabilities, not the boundary shape.</div></details>
+  <details class="qa"><summary>What happens if you set the threshold to 0.3?</summary><div class="ans">Recall usually increases and precision usually decreases: more points are predicted positive. The right threshold depends on the relative cost of false negatives and false positives.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> forgetting to update the bias, or applying the sigmoid after every gradient step. Compute all gradients from the current parameters, update simultaneously, and only then recompute p.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the sigmoid, its derivative, the cross-entropy and the update rule. Then redo the first iteration above with the four rows. Say aloud why linear regression is the wrong tool for classification.</p>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+<section class="chapter" id="formulas" data-title="Formula Sheet" data-time="5 min">
+  <h2>One-Page Formula Sheet</h2>
+  <p class="lead">If you remember nothing else, remember this page. Read it top to bottom in the last ten minutes before you enter.</p>
+
+  <h3>Preprocessing</h3>
+  <div class="formula">
+    Standardisation: z = (x − μ)/σ<br>
+    Min–max: x′ = (x − xmin)/(xmax − xmin)<br>
+    Robust: (x − median)/IQR<br>
+    PCA: standardise → centre → covariance Σ = (1/(m−1))XᶜᵀXᶜ → eigen → sort → project Z = XᶜWₖ<br>
+    Explained variance: λᵢ / Σⱼλⱼ
+  </div>
+
+  <h3>Regression</h3>
+  <div class="formula">
+    ŷ = θ₀ + θ₁x &nbsp;&nbsp; ŷ = Xθ<br>
+    MSE = (1/m)Σ(yᵢ−ŷᵢ)² &nbsp;&nbsp; RMSE = √MSE &nbsp;&nbsp; MAE = (1/m)Σ|yᵢ−ŷᵢ|<br>
+    J = (1/2m)Σ(ŷᵢ−yᵢ)² &nbsp;&nbsp; θⱼ ← θⱼ − α(1/m)Σ(ŷᵢ−yᵢ)xᵢⱼ<br>
+    Normal equation: θ̂ = (XᵀX)⁻¹Xᵀy<br>
+    Ridge: RSS + λΣθⱼ² &nbsp;&nbsp; Lasso: RSS + λΣ|θⱼ|<br>
+    R² = 1 − RSS/TSS, TSS = Σ(yᵢ−ȳ)²<br>
+    Adjusted R² = 1 − (1−R²)(m−1)/(m−p−1)
+  </div>
+
+  <h3>Classification</h3>
+  <div class="formula">
+    Entropy: H(S) = −Σ p_c log₂ p_c<br>
+    Gini: 1 − Σ p_c²<br>
+    IG = H(parent) − Σ_k (n_k/n)H(child_k)<br>
+    Bayes: P(C|X) = P(X|C)P(C)/P(X)<br>
+    Naïve Bayes: P(X|C) = ΠⱼP(xⱼ|C)<br>
+    Sigmoid: σ(z) = 1/(1+e⁻ᶻ) &nbsp;&nbsp; σ′ = σ(1−σ)<br>
+    Logistic loss: −(1/m)Σ[y log p + (1−y)log(1−p)]<br>
+    Euclidean: √Σ(xⱼ−zⱼ)² &nbsp;&nbsp; Manhattan: Σ|xⱼ−zⱼ|<br>
+    Perceptron: w ← w + α(y−ŷ)x
+  </div>
+
+  <h3>SVM</h3>
+  <div class="formula">
+    Hyperplane: wᵀx + b = 0<br>
+    Margin = 2/‖w‖<br>
+    Hard: min ½‖w‖² s.t. yᵢ(wᵀxᵢ+b) ≥ 1<br>
+    Soft: min ½‖w‖² + CΣξᵢ, subject to yᵢ(wᵀxᵢ+b) ≥ 1−ξᵢ and ξᵢ ≥ 0
+  </div>
+
+  <h3>Clustering</h3>
+  <div class="formula">
+    k-means objective: J = ΣₖΣ_{xᵢ∈Cₖ}‖xᵢ−μₖ‖²<br>
+    Centroid: μₖ = (1/|Cₖ|)Σ_{xᵢ∈Cₖ}xᵢ<br>
+    Silhouette: s = (b−a)/max(a,b)
+  </div>
+
+  <h3>Metrics</h3>
+  <div class="formula">
+    Accuracy = (TP+TN)/N &nbsp;&nbsp; Error = (FP+FN)/N<br>
+    Precision = TP/(TP+FP) &nbsp;&nbsp; Recall/TPR = TP/(TP+FN)<br>
+    Specificity/TNR = TN/(TN+FP) &nbsp;&nbsp; FPR = FP/(FP+TN)<br>
+    F1 = 2PR/(P+R) &nbsp;&nbsp; Jaccard = TP/(TP+FP+FN)
+  </div>
+
+  <div class="callout exam">
+    <h4>The five definitions to say word-for-word</h4>
+    <p><strong>Overfitting:</strong> low training error, high test error — the model has learned noise.<br>
+    <strong>Regularisation:</strong> adding a penalty on coefficient magnitude to the loss to reduce variance.<br>
+    <strong>Support vectors:</strong> the closest training points to the SVM boundary; they determine it.<br>
+    <strong>PCA:</strong> unsupervised linear projection onto orthogonal directions of maximum variance.<br>
+    <strong>Data leakage:</strong> test information influencing training, producing an optimistic score.</p>
+  </div>
+</section>

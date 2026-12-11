@@ -1,0 +1,73 @@
+<section class="chapter" id="u2" data-title="Unit 2 · Preprocessing & PCA" data-time="40 min">
+  <h2>Unit 2 — Preprocessing, Feature Selection, and PCA</h2>
+  <p class="lead">Preprocessing is where practical viva marks are won or lost. The examiner is checking two things: do you know <em>why</em> each transform exists, and do you know the leakage rule.</p>
+
+  <h3>2.1 Feature scaling</h3>
+  <table>
+    <thead><tr><th>Method</th><th>Formula</th><th>Result</th><th>Use when</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Standardisation</strong> (z-score)</td><td><code>z = (x − μ) / σ</code></td><td>Mean 0, standard deviation 1</td><td>Default for distance/gradient/regularised models; features roughly Gaussian</td></tr>
+      <tr><td><strong>Min–max normalisation</strong></td><td><code>x′ = (x − xmin) / (xmax − xmin)</code></td><td>Maps to [0, 1]</td><td>Bounded inputs, neural networks; <em>sensitive to outliers</em></td></tr>
+      <tr><td><strong>Robust scaling</strong></td><td><code>(x − median) / IQR</code></td><td>Median 0, IQR 1</td><td>Outliers present</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Who needs scaling:</strong> k-NN, SVM, k-means, PCA, gradient descent, ridge/lasso, neural networks. <strong>Who mostly does not:</strong> decision trees and random forests, because a split compares values within one feature and is invariant to monotonic rescaling.</p>
+  <div class="callout warn"><strong>Leakage rule:</strong> fit the scaler on the training set only; transform the test set with the training mean/σ. Otherwise the test statistics leak into training and the score is optimistic.</div>
+
+  <h3>2.2 Feature selection vs feature extraction</h3>
+  <table>
+    <thead><tr><th>Approach</th><th>Idea</th><th>Examples</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Filter</strong></td><td>Rank features before training, model-independent, fast</td><td>Variance threshold, correlation, χ², mutual information</td><td>Subset of original columns</td></tr>
+      <tr><td><strong>Wrapper</strong></td><td>Try subsets and score a chosen model; expensive</td><td>Forward selection, backward elimination, RFE</td><td>Subset of original columns</td></tr>
+      <tr><td><strong>Embedded</strong></td><td>Selection happens during fitting</td><td>Lasso (L1) zero coefficients, tree importance</td><td>Subset + fitted model</td></tr>
+      <tr><td><strong>Extraction</strong></td><td>Create new transformed features</td><td>PCA, LDA</td><td>New columns, not original ones</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Filter disadvantage:</strong> it ignores the model and feature interactions, so it may keep a feature that is useless in combination, or drop one that only helps jointly. <strong>Wrapper disadvantage:</strong> combinatorial cost and overfitting to the validation set if not cross-validated.</p>
+
+  <h3>2.3 The curse of dimensionality</h3>
+  <p>With a small number of samples and a large number of features, the feature space becomes sparse: distances between points concentrate, nearest neighbours stop being meaningfully “near”, and the model can separate training data by chance. Symptoms: overfitting, unstable coefficients, distance-based methods collapsing. Fixes: more data, feature selection, PCA, regularisation, simpler models.</p>
+  <p><em>This is the 2024 Section-A question:</em> “small dataset with a large number of features” → curse of dimensionality → overfitting and unreliable distance; use selection/PCA/regularisation.</p>
+
+  <h3>2.4 Principal Component Analysis (PCA)</h3>
+  <p><strong>Definition:</strong> PCA is an unsupervised, linear dimensionality-reduction method that projects data onto orthogonal directions of maximum variance. The first component captures the greatest variance, the second the greatest remaining variance subject to being orthogonal, and so on.</p>
+
+  <h4>The algorithm — memorise the six steps</h4>
+  <ol class="steps">
+    <li><strong>Standardise</strong> the features when their units/scales differ. Without this, a feature measured in thousands dominates the variance.</li>
+    <li><strong>Centre</strong> the data: subtract each column mean. (If standardised, this is already done.)</li>
+    <li><strong>Compute the covariance matrix</strong> <code>Σ = (1/(m−1)) Xᶜᵀ Xᶜ</code>.</li>
+    <li><strong>Eigen-decompose</strong> Σ (or use SVD): eigenvalues λ and eigenvectors.</li>
+    <li><strong>Sort</strong> eigenvectors by decreasing eigenvalue.</li>
+    <li><strong>Select the top k</strong> eigenvectors <code>Wₖ</code> and project: <code>Z = Xᶜ Wₖ</code>. Choose k by cumulative explained variance.</li>
+  </ol>
+
+  <div class="formula">
+    Explained variance ratio of component i: λᵢ / Σⱼ λⱼ<br>
+    Cumulative variance for k components: Σᵢ₌₁ᵏ λᵢ / Σⱼ λⱼ<br>
+    Reconstruction: X ≈ Z Wₖᵀ
+  </div>
+
+  <p><strong>What the largest eigenvalue means:</strong> the variance of the data along its eigenvector. The eigenvector is the direction; the eigenvalue is the spread.</p>
+  <p><strong>Choosing k:</strong> keep enough components for 90–95% cumulative explained variance, or use the scree plot elbow, or treat k as a hyperparameter tuned by cross-validation on the downstream model.</p>
+
+  <h4>What PCA is not, and what it costs</h4>
+  <ul>
+    <li><strong>Not feature selection.</strong> It creates new features (linear combinations); selection keeps original columns.</li>
+    <li><strong>Not supervised.</strong> It maximises variance, not class separation — a low-variance direction can still be highly predictive.</li>
+    <li><strong>Sensitive</strong> to feature scale and outliers.</li>
+    <li><strong>Interpretability</strong> drops because components mix features.</li>
+    <li><strong>Information loss</strong> when k is too small.</li>
+  </ul>
+
+  <details class="qa star"><summary>Why must you standardise before PCA?</summary><div class="ans">PCA maximises variance. If one feature has a larger unit/range, its variance dominates and the first component mostly reflects that feature rather than the shared structure. Standardising puts every feature on a comparable scale.</div></details>
+  <details class="qa"><summary>Is PCA feature selection?</summary><div class="ans">No. Selection keeps a subset of original features; PCA is extraction — it creates new orthogonal features that are linear combinations of the originals.</div></details>
+  <details class="qa"><summary>Can PCA hurt a classifier?</summary><div class="ans">Yes. It keeps high-variance directions, which are not necessarily class-discriminative, and it discards low-variance directions that may separate classes. It also makes features harder to interpret.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 8 minutes</h4>
+    <p>Close the page. Write: (1) standardisation and min–max formulas; (2) the three feature-selection families; (3) the six PCA steps in order; (4) one line each on why PCA is unsupervised and why it is not feature selection.</p>
+    <p>Then explain PCA aloud in 60 seconds as if the examiner asked “walk me through it”.</p>
+  </div>
+</section>

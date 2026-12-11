@@ -1,0 +1,99 @@
+<section class="chapter" id="u4b" data-title="Unit 4B · ANN, SVM, Metrics" data-time="40 min">
+  <h2>Unit 4B — Classification II: Perceptron, Neural Networks, SVM, Metrics</h2>
+  <p class="lead">This is the section students skip and then regret. The numerical patterns are simple: a weighted sum, a sigmoid, a margin, and a 2×2 table. Learn to execute them calmly.</p>
+
+  <h3>4.5 Perceptron</h3>
+  <p>A perceptron computes a weighted sum and applies a step activation: <code>z = wᵀx + b</code>, <code>ŷ = 1 if z ≥ 0 else 0</code>. It learns a linear boundary and converges if the data are linearly separable.</p>
+  <div class="formula">
+    Perceptron update: w ← w + α(y − ŷ)x &nbsp;&nbsp; b ← b + α(y − ŷ)
+  </div>
+  <p>When the prediction is correct, <code>y − ŷ = 0</code> and nothing changes. On a false negative (y=1, ŷ=0) the update adds αx, moving the weight vector toward the point; on a false positive it subtracts, moving away. This is error-driven learning, not gradient descent on a smooth loss.</p>
+  <p><strong>The XOR problem:</strong> XOR is not linearly separable — no single straight line separates (0,1) and (1,0) from (0,0) and (1,1). A single perceptron therefore cannot represent XOR. A hidden layer maps the inputs into a new space where the classes <em>are</em> separable; the output neuron then draws the boundary.</p>
+
+  <h4>Boolean gates with a step activation (z &gt; 0 → 1)</h4>
+  <table>
+    <thead><tr><th>Gate</th><th>Weights (w₁, w₂)</th><th>Bias b</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td>AND</td><td>(1, 1)</td><td>−1.5</td><td>Only (1,1) gives 2−1.5 &gt; 0</td></tr>
+      <tr><td>OR</td><td>(1, 1)</td><td>−0.5</td><td>(0,0) gives −0.5; any 1 gives &gt; 0</td></tr>
+      <tr><td>NOT (single input)</td><td>(−1)</td><td>0.5</td><td>x=0 → 0.5; x=1 → −0.5</td></tr>
+      <tr><td>NOR</td><td>(−1, −1)</td><td>0.5</td><td>Only (0,0) gives 0.5</td></tr>
+    </tbody>
+  </table>
+  <p><strong>XOR with a hidden layer (classic construction):</strong> use two hidden units, one for OR (w = 1,1; b = −0.5) and one for NAND (w = −1,−1; b = 1.5), then an output AND of those two. XOR = (x₁ OR x₂) AND NOT(x₁ AND x₂). Draw the three-layer network and label the weights; that is a full-mark answer.</p>
+
+  <h3>4.6 Multilayer perceptron and backpropagation</h3>
+  <div class="formula">
+    Neuron: z = Σⱼ wⱼxⱼ + b &nbsp;&nbsp; a = g(z)<br>
+    Layer: a⁽ˡ⁾ = g(W⁽ˡ⁾a⁽ˡ⁻¹⁾ + b⁽ˡ⁾)<br>
+    Update: w ← w − α ∂J/∂w
+  </div>
+  <p><strong>Forward pass:</strong> compute each layer’s weighted sum, apply the activation, pass it on, and compute the output loss.</p>
+  <p><strong>Backpropagation</strong> is the chain rule applied efficiently: compute the output error, propagate it backward layer by layer to obtain ∂J/∂w for every weight, then update each weight opposite its gradient. It is not a different algorithm from gradient descent; it is how the gradients are computed.</p>
+  <table>
+    <thead><tr><th>Activation</th><th>Formula</th><th>Use / note</th></tr></thead>
+    <tbody>
+      <tr><td>Sigmoid</td><td><code>1/(1+e⁻ᶻ)</code></td><td>Probability output; saturates → vanishing gradient</td></tr>
+      <tr><td>Tanh</td><td><code>(eᶻ−e⁻ᶻ)/(eᶻ+e⁻ᶻ)</code></td><td>Zero-centred; still saturates</td></tr>
+      <tr><td>ReLU</td><td><code>max(0, z)</code></td><td>Default hidden activation; cheap, mitigates vanishing gradient</td></tr>
+      <tr><td>Softmax</td><td><code>eᶻᵏ/Σeᶻⱼ</code></td><td>Multiclass probabilities</td></tr>
+      <tr><td>Linear</td><td><code>z</code></td><td>Regression output</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Task</th><th>Output activation</th><th>Loss</th></tr></thead>
+    <tbody>
+      <tr><td>Binary classification</td><td>Sigmoid</td><td>Binary cross-entropy</td></tr>
+      <tr><td>Multiclass classification</td><td>Softmax</td><td>Categorical cross-entropy</td></tr>
+      <tr><td>Regression</td><td>Linear</td><td>MSE / MAE</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Sigmoid derivative:</strong> <code>σ′(z) = σ(z)(1 − σ(z))</code>. At saturation σ ≈ 0 or 1, so the derivative ≈ 0 and gradients vanish. Fixes: ReLU, better initialisation (Xavier/He), normalisation, residual connections, lower depth.</p>
+
+  <h3>4.7 Support Vector Machine (SVM)</h3>
+  <p>SVM finds the separating hyperplane with the <strong>maximum margin</strong>. The closest training points are the <strong>support vectors</strong>; they alone determine the boundary. Points farther away do not affect it.</p>
+  <div class="formula">
+    Hyperplane: wᵀx + b = 0<br>
+    Margin width = 2 / ‖w‖<br>
+    Hard margin: min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1<br>
+    Soft margin: min ½‖w‖² + C Σᵢ ξᵢ, subject to yᵢ(wᵀxᵢ+b) ≥ 1 − ξᵢ, ξᵢ ≥ 0
+  </div>
+  <ul>
+    <li><strong>Hard margin</strong> requires perfect separation; it fails on noisy/overlapping data.</li>
+    <li><strong>Soft margin</strong> allows violations ξᵢ and trades margin width against them via C.</li>
+    <li><strong>C large:</strong> violations are expensive → narrower margin, fits training points more strictly, higher variance. <strong>C small:</strong> wider, smoother margin, more bias.</li>
+    <li><strong>Kernels</strong> (linear, polynomial, RBF) let SVM draw nonlinear boundaries without explicitly computing the high-dimensional mapping — the kernel trick computes inner products in that space. RBF has a γ parameter controlling locality.</li>
+    <li><strong>Scale features first</strong>; SVM is distance/margin based.</li>
+  </ul>
+  <p><strong>Why maximise the margin:</strong> a larger margin gives more room for unseen points and typically lower generalisation error; the solution is determined by the hardest points, not the easy ones.</p>
+
+  <h3>4.8 Classification metrics</h3>
+  <table>
+    <thead><tr><th></th><th>Predicted positive</th><th>Predicted negative</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Actual positive</strong></td><td>TP — correctly detected</td><td>FN — missed positive</td></tr>
+      <tr><td><strong>Actual negative</strong></td><td>FP — false alarm</td><td>TN — correctly rejected</td></tr>
+    </tbody>
+  </table>
+  <div class="formula">
+    Accuracy = (TP + TN) / N &nbsp;&nbsp; Error = (FP + FN) / N<br>
+    Precision = TP / (TP + FP) &nbsp;&nbsp; Recall = TPR = TP / (TP + FN)<br>
+    Specificity = TNR = TN / (TN + FP) &nbsp;&nbsp; FPR = FP / (FP + TN) = 1 − Specificity<br>
+    F1 = 2PR / (P + R) &nbsp;&nbsp; Jaccard = TP / (TP + FP + FN)
+  </div>
+  <p><strong>Choose the metric by the cost of errors.</strong> Medical screening: maximise recall (missing a sick patient is worse), while watching specificity. Spam filter: maximise precision (false alarms are annoying). Balanced importance: F1. Threshold-independent ranking: ROC-AUC.</p>
+  <p><strong>ROC curve:</strong> plots TPR against FPR as the threshold moves. <strong>AUC</strong> is the area under it: 0.5 ≈ random, 1.0 = perfect ranking. AUC is threshold-independent and useful for imbalanced data, but it does not tell you the operating point.</p>
+  <div class="callout warn"><strong>Accuracy trap:</strong> with 99% negatives, predicting “negative” always gives 99% accuracy and zero recall. Always report the confusion matrix and a class-sensitive metric.</div>
+
+  <details class="qa star"><summary>What is backpropagation?</summary><div class="ans">The efficient application of the chain rule that propagates the output error backward through the network to compute the gradient of the loss with respect to every weight, which is then used in a gradient-descent update.</div></details>
+  <details class="qa star"><summary>What are support vectors, and what is the margin?</summary><div class="ans">Support vectors are the training points closest to the separating hyperplane; they alone determine it. The distance from the hyperplane to a support vector is 1/‖w‖, so the full margin band between the two supporting hyperplanes is 2/‖w‖; SVM maximises it.</div></details>
+  <details class="qa"><summary>Effect of increasing C in SVM?</summary><div class="ans">The penalty for margin violations increases, so the model tolerates fewer training errors and the margin narrows — lower bias, higher variance.</div></details>
+  <details class="qa"><summary>Why can’t a single perceptron solve XOR?</summary><div class="ans">XOR is not linearly separable. A perceptron can only implement a single linear boundary; a hidden layer is needed to map the inputs into a space where a linear boundary works.</div></details>
+  <details class="qa"><summary>Why is AUC useful?</summary><div class="ans">It evaluates ranking across all thresholds, so it is insensitive to the chosen cut-off and to class imbalance, unlike accuracy at a single threshold.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 10 minutes</h4>
+    <p>Close the page. Draw and label: (1) a neuron; (2) an XOR network with weights; (3) the SVM margin with support vectors. Then write the confusion-matrix metric formulas and the three output-activation/loss pairs.</p>
+    <p>Do one ANN forward pass from <a href="#numericals">Worked #9</a> before checking.</p>
+  </div>
+</section>

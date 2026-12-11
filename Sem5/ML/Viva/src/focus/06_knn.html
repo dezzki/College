@@ -1,0 +1,61 @@
+<section class="chapter" id="knn" data-title="5 · k-Nearest Neighbours" data-time="18 min">
+  <h2>5 — k-Nearest Neighbours (k-NN)</h2>
+  <p class="lead">No training, no parameters — just distances and a vote. It is the simplest classifier to explain and the easiest place to lose marks by forgetting scaling.</p>
+
+  <h3>5.1 The algorithm</h3>
+  <ol class="steps">
+    <li>Store the labelled training set.</li>
+    <li>Choose k and a distance metric.</li>
+    <li>Compute the distance from the query to every training point.</li>
+    <li>Select the k nearest points.</li>
+    <li>Majority vote for classification, or average for regression.</li>
+  </ol>
+  <div class="formula">
+    Euclidean: d(x,z) = √Σⱼ(xⱼ−zⱼ)²<br>
+    Manhattan: d(x,z) = Σⱼ|xⱼ−zⱼ|<br>
+    Cosine: 1 − (x·z)/(‖x‖‖z‖)
+  </div>
+  <p><strong>Lazy learner:</strong> it does almost no work at training time and all the work at prediction time. There is no compact parameter vector; the model <em>is</em> the data.</p>
+
+  <h3>5.2 Choosing k</h3>
+  <ul>
+    <li><strong>Small k:</strong> low bias, high variance; sensitive to noise and outliers.</li>
+    <li><strong>Large k:</strong> smoother boundary, higher bias; can wash out local structure.</li>
+    <li>Use odd k in binary classification to reduce ties. Tune k by cross-validation.</li>
+    <li><strong>Scale features first</strong> — otherwise a feature measured in thousands dominates the distance.</li>
+    <li><strong>Curse of dimensionality:</strong> in high dimensions distances concentrate, so “nearest” becomes unreliable. Reduce dimensions or learn a metric.</li>
+  </ul>
+
+  <h3>5.3 Worked PYQ — 2024 Q1(g)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> 8 training rows; query (CGPA 7.6, Assessment 60, Project 7); k = 3; Euclidean distance.</p>
+    <table>
+      <thead><tr><th>Row</th><th>(CGPA, Assess, Project)</th><th>Result</th><th>Distance</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>(6.5, 50, 4)</td><td>Fail</td><td>10.498</td></tr>
+        <tr><td>6</td><td>(8.2, 72, 7)</td><td>Pass</td><td>12.015</td></tr>
+        <tr><td>4</td><td>(6.0, 45, 5)</td><td>Fail</td><td>15.217</td></tr>
+        <tr><td>2</td><td>(8.0, 80, 7)</td><td>Pass</td><td>20.004</td></tr>
+        <tr><td>3</td><td>(8.5, 81, 8)</td><td>Pass</td><td>21.043</td></tr>
+        <tr><td>7</td><td>(5.8, 38, 5)</td><td>Fail</td><td>22.164</td></tr>
+        <tr><td>1</td><td>(9.2, 85, 8)</td><td>Pass</td><td>25.071</td></tr>
+        <tr><td>8</td><td>(8.9, 91, 9)</td><td>Pass</td><td>31.092</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Three nearest:</strong> Fail (10.498), Pass (12.015), Fail (15.217) → 2 Fail, 1 Pass.</p>
+    <div class="answer">Prediction: <strong>Fail</strong>. Note that the large Assessment values dominate — the reason scaling matters.</div>
+  </div>
+
+  <h3>5.4 Viva answers</h3>
+  <details class="qa star"><summary>Why is k-NN called a lazy learner?</summary><div class="ans">It stores the training data and defers computation to prediction time. There is no explicit training phase or parameter vector, so prediction is expensive: O(m·d) per query.</div></details>
+  <details class="qa star"><summary>Why must you scale features for k-NN?</summary><div class="ans">Distance sums squared differences. A feature with a range of thousands contributes far more than a feature in [0,1], so “nearest” is effectively decided by that one feature unless every feature is on a comparable scale.</div></details>
+  <details class="qa"><summary>How does k affect bias and variance?</summary><div class="ans">Small k follows the training data closely: low bias, high variance. Large k averages over more neighbours: higher bias, lower variance. Choose k by cross-validation.</div></details>
+  <details class="qa"><summary>What distance would you use for text?</summary><div class="ans">Cosine distance, because it compares direction rather than magnitude and is robust to document length. Euclidean is common for scaled numeric features; Manhattan is less dominated by a single coordinate.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> interpreting “k = 3” as “all points within distance 3”. It means exactly the three nearest points, however far they are. Also state whether you scaled before computing distances — the neighbour set can change.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 5 minutes</h4>
+    <p>Close the page. Write the algorithm, the Euclidean and Manhattan formulas, and the effect of small vs large k. Then redo the distance table for three rows of the query above.</p>
+  </div>
+</section>

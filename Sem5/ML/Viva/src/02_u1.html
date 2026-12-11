@@ -1,0 +1,109 @@
+<section class="chapter" id="u1" data-title="Unit 1 · Introduction" data-time="40 min">
+  <h2>Unit 1 — Introduction to Machine Learning</h2>
+  <p class="lead">This unit is definitions and framing. Examiners use it to check whether you can talk like someone who understands learning, not just algorithms. Learn the vocabulary cold; the rest of the syllabus reuses it.</p>
+
+  <h3>1.1 The one clean definition</h3>
+  <p><strong>Machine learning</strong> is the study of algorithms that improve their performance on a task by learning a function from data, so that the learned function <em>generalises</em> to unseen examples rather than merely memorising the training set.</p>
+  <p>Three words carry the definition: <strong>task</strong> (what to predict), <strong>experience</strong> (the data), <strong>performance</strong> (the metric). If asked for a definition, give all three.</p>
+
+  <h3>1.2 Key elements and vocabulary</h3>
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Instance / sample / row</td><td>One observation</td><td>One patient record</td></tr>
+      <tr><td>Feature / attribute / input</td><td>A measurable input variable</td><td>Age, blood pressure, CGPA</td></tr>
+      <tr><td>Target / label / output</td><td>What we predict</td><td>Disease: yes/no; salary</td></tr>
+      <tr><td>Model / hypothesis</td><td>A parameterised function mapping inputs to outputs</td><td>ŷ = θ₀ + θ₁x</td></tr>
+      <tr><td>Parameter</td><td>Learned from data</td><td>Weights θ, bias b</td></tr>
+      <tr><td>Hyperparameter</td><td>Chosen before training, tuned by validation</td><td>k, α, λ, tree depth, C</td></tr>
+      <tr><td>Loss / cost</td><td>How wrong the model is; the thing we minimise</td><td>Squared error, cross-entropy</td></tr>
+      <tr><td>Epoch</td><td>One full pass through the training data</td><td>ANN training</td></tr>
+      <tr><td>Generalisation</td><td>Performance on unseen data</td><td>Test score</td></tr>
+      <tr><td>Overfitting</td><td>Low training error, high test error</td><td>Deep tree memorising noise</td></tr>
+      <tr><td>Underfitting</td><td>High training and test error</td><td>Straight line on a curved trend</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 The three learning settings</h3>
+  <table>
+    <thead><tr><th>Setting</th><th>Data</th><th>Goal</th><th>Methods</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Supervised</strong></td><td>Labelled pairs (X, y)</td><td>Learn X → y</td><td>Regression, classification, k-NN, trees, SVM, ANN</td></tr>
+      <tr><td><strong>Unsupervised</strong></td><td>Only X, no labels</td><td>Find structure or a compact representation</td><td>k-means, hierarchical clustering, PCA</td></tr>
+      <tr><td><strong>Reinforcement</strong></td><td>Agent interacts with an environment; reward signal, often delayed</td><td>Learn a policy that maximises cumulative reward</td><td>Q-learning, policy gradients (concept only)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Regression</strong> predicts a continuous value (salary, temperature, price). <strong>Classification</strong> predicts a discrete class (spam/not spam, disease/no disease). <strong>Clustering</strong> creates groups without known labels. The distinction is about the <em>target type</em>, not the algorithm.</p>
+
+  <div class="callout exam">
+    <h4>40-second answer: supervised vs unsupervised vs reinforcement</h4>
+    <p>“Supervised learning uses labelled input–output pairs and learns a mapping from features to target. Unsupervised learning uses only inputs and looks for structure such as clusters or lower-dimensional representations. Reinforcement learning uses an agent that takes actions in states and learns from rewards, often delayed, to maximise long-run return.”</p>
+  </div>
+
+  <h3>1.4 Applications (know three, with the task type)</h3>
+  <ul>
+    <li><strong>Medical diagnosis:</strong> classification from scans/symptoms; cost-sensitive because a false negative is dangerous.</li>
+    <li><strong>Spam and fraud detection:</strong> binary classification on text/transaction features; precision matters when false alarms are expensive.</li>
+    <li><strong>Recommendation systems:</strong> ranking/prediction from user–item interactions; often collaborative filtering.</li>
+    <li><strong>Demand and sales forecasting:</strong> regression on time-series features.</li>
+    <li><strong>Customer segmentation:</strong> unsupervised clustering of behaviour.</li>
+    <li><strong>Image/speech recognition:</strong> high-dimensional classification (deep networks).</li>
+    <li><strong>Anomaly detection:</strong> unsupervised or one-class classification.</li>
+    <li><strong>Autonomous control:</strong> reinforcement learning / control.</li>
+  </ul>
+
+  <h3>1.5 Concept learning, hypothesis space, inductive bias</h3>
+  <p><strong>Concept learning</strong> is learning a Boolean-valued target concept from labelled positive and negative examples, by searching a space of candidate rules for one consistent with the data.</p>
+  <ul>
+    <li><strong>Hypothesis space</strong> — the set of all candidate models/rules the learner is allowed to consider. If the true concept is outside this space, the learner cannot recover it exactly.</li>
+    <li><strong>Inductive bias</strong> — the learner’s built-in preference among hypotheses that agree with the data. It is what makes generalisation possible: without a preference, every unseen example is a coin flip. Examples: prefer simpler trees, prefer linear boundaries, prefer small weights (regularisation).</li>
+    <li><strong>Version space</strong> — the subset of hypotheses still consistent with all examples seen so far. Each new example shrinks it.</li>
+  </ul>
+  <p><strong>Why concept learning is “search”:</strong> the learner moves through the hypothesis space, retaining candidates consistent with positives and rejecting those that cover negatives, until it finds a hypothesis that fits. That is search with a consistency criterion, not gradient descent.</p>
+
+  <h3>1.6 Cartesian-product feature construction</h3>
+  <p>A Cartesian product creates interaction features by combining the values of two or more existing features. If <code>Colour ∈ {red, blue}</code> and <code>Shape ∈ {circle, square}</code>, the product is four combined values: (red, circle), (red, square), (blue, circle), (blue, square). One-hot encoding turns them into four interaction columns.</p>
+  <ul>
+    <li><strong>Advantage:</strong> represents interactions that individual features cannot express (e.g. “red AND circle” may matter even if neither alone does).</li>
+    <li><strong>Disadvantage:</strong> the number of combinations explodes multiplicatively; sparsity increases and overfitting risk rises. Use feature selection or regularisation.</li>
+  </ul>
+  <p>This is exactly the 2022/2023/2024 PYQ. Say “interaction feature”, “multiplicative growth”, and “sparsity/overfitting” and you have the full-mark answer.</p>
+
+  <h3>1.7 The safe end-to-end workflow</h3>
+  <ol class="steps">
+    <li>Define the task, target, features, metric, and the cost of each error type.</li>
+    <li>Inspect shape, dtypes, missing values, outliers, duplicates, class balance.</li>
+    <li>Split into train and test; stratify for classification.</li>
+    <li>Fit imputation, encoding, scaling, selection, PCA on <strong>training data only</strong>.</li>
+    <li>Train the model by minimising a loss; tune hyperparameters with k-fold CV on the training set.</li>
+    <li>Evaluate once on the untouched test set; report the metric, variation, and limitations.</li>
+  </ol>
+
+  <div class="callout warn">
+    <h4>Data leakage — the most examined trap</h4>
+    <p>If the mean, variance, selected features, PCA components, or the model sees test data during fitting, the test score is optimistic and no longer an estimate of generalisation. <strong>Fix:</strong> split first, then fit every transform inside a pipeline on the training fold only. In scikit-learn, use <code>Pipeline</code> so CV re-fits the transform on each fold.</p>
+  </div>
+
+  <h3>1.8 Bias–variance, previewed</h3>
+  <p>Expected test error decomposes into <strong>bias²</strong> (systematic error from an over-simple model), <strong>variance</strong> (sensitivity to the particular training sample), and irreducible noise. Complex models reduce bias and raise variance; simple models do the reverse. Regularisation, more data, and ensembling are the standard levers.</p>
+  <table>
+    <thead><tr><th>Model state</th><th>Training error</th><th>Test error</th><th>Diagnosis</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Underfitting</td><td>High</td><td>High</td><td>High bias, model too simple</td><td>Add capacity/features, reduce regularisation</td></tr>
+      <tr><td>Good fit</td><td>Low</td><td>Low, close to train</td><td>Balanced</td><td>—</td></tr>
+      <tr><td>Overfitting</td><td>Very low</td><td>High</td><td>High variance</td><td>More data, simpler model, regularise, prune, dropout, CV</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.9 Unit 1 viva prompts</h3>
+  <details class="qa star"><summary>Why can’t a model with zero training error be trusted?</summary><div class="ans">It may have memorised noise. What matters is error on unseen data; zero training error with high test error is the signature of overfitting (high variance).</div></details>
+  <details class="qa"><summary>What is inductive bias, and why is it necessary?</summary><div class="ans">It is the learner’s preference among hypotheses consistent with the data. Without it, generalisation is impossible because infinitely many functions fit the training set but disagree off it.</div></details>
+  <details class="qa"><summary>Is clustering supervised or unsupervised?</summary><div class="ans">Unsupervised: there are no labels to predict. We look for structure by grouping similar points; “accuracy” is unavailable without ground truth.</div></details>
+  <details class="qa"><summary>Give an example of reinforcement learning.</summary><div class="ans">A robot learning to walk: states are joint configurations, actions are motor torques, reward is forward progress; the policy is improved from delayed reward.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 8 minutes</h4>
+    <p>Close the page. On one page write: (1) the three learning settings with one example each; (2) the six-step workflow; (3) the definition of hypothesis space and inductive bias; (4) one advantage and one disadvantage of Cartesian-product features.</p>
+    <p>Then say the 40-second supervised/unsupervised/RL answer aloud once without looking.</p>
+  </div>
+</section>

@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAWA Case Playbook — Marketing &amp; Sales for Entrepreneurs</title>
+<style>
+  :root{
+    --paper:#f7f4ec; --ink:#15211f; --muted:#66736d; --rule:#d9d3c3;
+    --teal:#0d6b5d; --teal-soft:#e2efe9; --rust:#b25a2c; --rust-soft:#f7e8dd;
+    --gold:#9a7626; --white:#fffdf8;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden;background:#18211e}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  #stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+  .deck{width:1280px;height:720px;position:relative;transform-origin:center center}
+
+  /* ---------- slide ---------- */
+  .slide{
+    position:absolute;inset:0;display:none;flex-direction:column;
+    background:var(--paper);padding:50px 64px 40px;overflow:hidden;
+  }
+  .slide.active{display:flex}
+  .slide::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+    background:linear-gradient(180deg,var(--teal),var(--teal) 55%,var(--rust));
+  }
+  .eyebrow{
+    font-size:11px;letter-spacing:.17em;text-transform:uppercase;font-weight:700;
+    color:var(--rust);margin:0 0 12px;flex:none;
+  }
+  h1,h2,h3,h4{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"DejaVu Serif",Georgia,serif;font-weight:600}
+  h2{font-size:39px;line-height:1.08;margin:0 0 16px;letter-spacing:-.012em;flex:none}
+  h3{font-family:inherit;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;
+     color:var(--teal);margin:0 0 5px;font-weight:700}
+  h4{font-size:15px;margin:0 0 4px}
+  .slide h3:not(:first-child){margin-top:13px}
+  p{margin:0 0 10px;font-size:18px;line-height:1.44}
+  ul{margin:0 0 8px;padding-left:17px}
+  li{font-size:17.5px;line-height:1.4;margin-bottom:6px}
+  strong{font-weight:650}
+  .lede{font-size:20px;color:#374641;max-width:900px}
+  .small{font-size:14.5px;color:var(--muted);line-height:1.4}
+  .mono{font-variant-numeric:tabular-nums}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;min-height:0}
+  .cols.wide-left{grid-template-columns:1.18fr .82fr}
+  .cols.wide-right{grid-template-columns:.82fr 1.18fr}
+  .stack{display:flex;flex-direction:column;gap:12px;min-height:0}
+
+  .case-box{
+    background:var(--white);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;
+    padding:15px 19px;box-shadow:0 1px 2px rgba(21,33,31,.05);
+  }
+  .case-box p{font-size:17.5px;margin:0 0 9px}
+  .case-box p:last-child{margin-bottom:0}
+  .case-box .q{font-size:16.5px;color:#2b3a36;border-top:1px solid var(--rule);padding-top:9px;margin-top:10px}
+
+  .card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:13px 16px}
+  .card.alt{background:var(--rust-soft);border-color:#e8c9b4}
+  .card.teal{background:var(--teal-soft);border-color:#c6ded5}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+
+  .kpi{display:inline-block;background:var(--teal-soft);color:#0a5a4e;font-size:11.5px;
+       font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+  .pill{display:inline-block;border:1px solid var(--rule);border-radius:99px;padding:4px 11px;
+        font-size:11px;color:var(--muted);letter-spacing:.03em;background:rgba(255,255,255,.5)}
+  .foot{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:14px;flex:none}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:15.25px}
+  .tbl th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+          color:var(--muted);border-bottom:1.5px solid var(--ink);padding:5px 8px;font-weight:700}
+  .tbl td{padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.3}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td:first-child{font-weight:650;white-space:nowrap}
+
+  .num{font-family:"Iowan Old Style",Palatino,"DejaVu Serif",Georgia,serif;font-size:44px;
+       line-height:1;color:var(--teal);letter-spacing:-.02em}
+
+  .quote{font-family:"Iowan Old Style",Palatino,"DejaVu Serif",Georgia,serif;
+         font-size:21px;line-height:1.35;color:#22322e;border-left:3px solid var(--gold);
+         padding:2px 0 2px 16px;margin:0 0 12px;font-style:italic}
+  .script{background:#1d2a27;color:#eef4f1;border-radius:10px;padding:15px 18px;
+          font-size:15.5px;line-height:1.5;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .script b{color:#8fd3c2;font-weight:600}
+
+  /* funnel */
+  .funnel{display:flex;flex-direction:column;gap:6px}
+  .funnel div{
+    color:#fff;border-radius:7px;padding:9px 14px;font-size:14.5px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--teal);
+  }
+  .funnel div span{font-weight:400;font-size:12px;opacity:.85}
+  .funnel div:nth-child(1){width:100%;background:#0b5a4e}
+  .funnel div:nth-child(2){width:90%;background:#0f6b5d}
+  .funnel div:nth-child(3){width:80%;background:#2a7f70}
+  .funnel div:nth-child(4){width:70%;background:#4a9383}
+  .funnel div:nth-child(5){width:60%;background:#6ea899}
+
+  .steps{display:flex;gap:6px;margin:2px 0 6px}
+  .steps div{flex:1;background:var(--white);border:1px solid var(--rule);border-radius:8px;
+             padding:8px 7px;font-size:11.5px;line-height:1.25;font-weight:600}
+  .steps div b{display:block;font-size:15px;color:var(--teal);font-family:"Iowan Old Style",Palatino,serif;margin-bottom:1px}
+  .steps div span{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.1}
+
+  /* cover */
+  .slide.cover{background:var(--ink);color:#f3efe3;justify-content:center;padding:64px 72px}
+  .slide.cover::after{width:10px;background:linear-gradient(180deg,#22a08c,#0d6b5d 60%,#b25a2c)}
+  .slide.cover::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 88% 12%,rgba(34,160,140,.20),transparent 60%),
+      radial-gradient(600px 380px at 8% 92%,rgba(178,90,44,.14),transparent 60%);
+  }
+  .cover .mark{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8fc7ba;margin-bottom:22px}
+  .cover h1{font-size:66px;line-height:1.02;margin:0 0 18px;color:#f7f4ec;letter-spacing:-.02em}
+  .cover .sub{font-size:22px;color:#c8d6cf;margin:0 0 34px;font-family:"Iowan Old Style",Palatino,serif;font-style:italic}
+  .cover .meta{display:flex;gap:34px;font-size:13px;color:#9db0a8;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;max-width:760px}
+  .cover .meta b{display:block;color:#e7efe9;font-size:15px;font-weight:600;margin-bottom:2px}
+
+  /* chrome */
+  #chrome{position:fixed;inset:0;pointer-events:none;z-index:20}
+  #bar{position:absolute;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#1d8b78,#b25a2c);transition:width .18s ease}
+  #hud{position:absolute;right:16px;top:10px;display:flex;align-items:center;gap:6px;pointer-events:auto}
+  #hud button{
+    font:inherit;font-size:12px;color:#dfe7e2;background:rgba(24,33,30,.72);
+    border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:6px 10px;cursor:pointer;
+    backdrop-filter:blur(6px);
+  }
+  #hud button:hover{background:rgba(24,33,30,.92)}
+  #count{font-size:12px;color:#a9b8b1;font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+
+  /* contents */
+  #tocPanel{position:fixed;inset:0;z-index:40;background:#121a18;display:none;overflow:auto;padding:38px 54px}
+  #tocPanel.open{display:block}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+  .toc-head h2{color:#f3efe3;margin:0;font-size:30px}
+  .toc-head button{font:inherit;font-size:12px;color:#cddbd4;background:none;border:1px solid rgba(255,255,255,.2);
+                   border-radius:7px;padding:6px 11px;cursor:pointer}
+  .toc-group{margin-bottom:20px}
+  .toc-group h3{color:#79bdae;font-size:11px;letter-spacing:.16em;margin-bottom:8px}
+  .toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:5px 18px}
+  .toc-item{display:flex;gap:9px;align-items:baseline;text-align:left;font:inherit;font-size:13.5px;
+            color:#dbe6e0;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.07);
+            padding:6px 2px;cursor:pointer}
+  .toc-item:hover{color:#fff;border-color:#4f9c8c}
+  .toc-item i{font-style:normal;color:#6f847c;font-size:11px;min-width:24px;font-variant-numeric:tabular-nums}
+
+  #hint{position:fixed;left:16px;bottom:14px;z-index:20;font-size:11px;color:#7d8f88;
+        background:rgba(24,33,30,.7);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:5px 9px;
+        transition:opacity .8s ease}
+
+  /* ---------- phone / narrow screens ---------- */
+  @media (max-width: 820px), (max-height: 500px){
+    html,body{height:auto;overflow-x:hidden;overflow-y:auto;background:var(--paper);
+      -webkit-text-size-adjust:100%;text-size-adjust:100%}
+    #stage{position:static;display:block;overflow:visible;height:auto}
+    .deck{width:100%;height:auto;transform:none!important}
+    .slide{position:relative;height:auto;min-height:100vh;overflow:visible;padding:22px 18px 96px}
+    .slide::after{width:4px}
+    .slide.cover{min-height:100vh;padding:40px 22px 96px;justify-content:center}
+    .cover h1{font-size:clamp(30px,9vw,40px);margin-bottom:14px}
+    .cover .sub{font-size:17px;margin-bottom:22px}
+    .cover .mark{font-size:11px;letter-spacing:.16em;margin-bottom:16px}
+    .cover .meta{flex-direction:column;gap:12px;max-width:none}
+    .eyebrow{font-size:10.5px;margin-bottom:8px}
+    h2{font-size:24px;line-height:1.16;margin-bottom:12px}
+    h3{font-size:11px}
+    h4{font-size:14px}
+    p,li{font-size:16px;line-height:1.5}
+    .slide h3:not(:first-child){margin-top:14px}
+    .lede{font-size:17px;max-width:none}
+    .small{font-size:13.5px}
+    .num{font-size:30px}
+    .quote{font-size:17px;padding-left:12px}
+    .cols,.cols.wide-left,.cols.wide-right{grid-template-columns:1fr;gap:14px}
+    .stack{gap:10px}
+    .case-box{padding:12px 14px;border-radius:0 8px 8px 0}
+    .case-box p,.case-box .q{font-size:15.5px}
+    .card{padding:12px 14px}
+    .kpi,.pill{white-space:normal}
+    .script{font-size:13px;padding:12px 13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+    .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14px}
+    .tbl td:first-child{white-space:normal}
+    .tbl th{white-space:nowrap}
+    .steps{flex-wrap:wrap}
+    .steps div{flex:1 1 45%;min-width:130px}
+    .funnel div{font-size:13px;padding:8px 11px}
+    .funnel div span{font-size:11px}
+    .foot{padding-top:10px;flex-wrap:wrap;margin-top:18px}
+    #hint{display:none}
+    #hud{right:auto;left:50%;transform:translateX(-50%);top:auto;bottom:14px;
+      background:rgba(24,33,30,.88);border:1px solid rgba(255,255,255,.14);
+      border-radius:12px;padding:5px 6px;backdrop-filter:blur(8px)}
+    #hud button{font-size:14px;padding:9px 13px}
+    #count{min-width:52px}
+    #tocPanel{padding:24px 18px 40px}
+    .toc-head h2{font-size:22px}
+    .toc-grid{grid-template-columns:1fr}
+    .toc-item{font-size:14.5px;padding:9px 2px}
+  }
+
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{overflow:visible;background:#fff}
+    #stage{position:static;display:block;overflow:visible}
+    .deck{width:auto;height:auto;transform:none!important}
+    .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+    #chrome,#hint,#tocPanel{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div id="chrome">
+  <div id="bar"></div>
+  <div id="hud">
+    <button id="prev" aria-label="Previous slide">←</button>
+    <span id="count">1 / 1</span>
+    <button id="next" aria-label="Next slide">→</button>
+    <button id="toc" aria-label="Contents">Contents</button>
+  </div>
+</div>
+<div id="hint">← → navigate · C contents · P print</div>
+
+<div id="tocPanel" role="dialog" aria-label="Contents">
+  <div class="toc-head"><h2>Contents</h2><button id="tocClose">Close</button></div>
+  <div id="tocList"></div>
+</div>
+
+<main id="stage">
+<div class="deck" id="deck">
+
+<!-- ============ COVER ============ -->
+<section class="slide cover" data-part="0" data-title="Cover">
+  <div class="mark">University of Delhi · Generic Elective · UPC 6904000005</div>
+  <h1>Marketing &amp; Sales<br>for Entrepreneurs</h1>
+  <p class="sub">The VAWA case playbook</p>
+  <div class="meta">
+    <div><b>60 marks</b>5 questions · 15 each</div>
+    <div><b>Attempt 4</b>Q1 compulsory</div>
+    <div><b>2 hours</b>≈ 25 min per answer</div>
+    <div><b>Viva</b>speak the structure</div>
+  </div>
+</section>
+
+<!-- ============ HOW TO USE ============ -->
+<section class="slide" data-part="0" data-title="How to use this deck">
+  <div class="eyebrow">Start here</div>
+  <h2>How to use this deck</h2>
+  <div class="cols">
+    <div>
+      <h3>Order</h3>
+      <p>Part 0 teaches one answer structure. Part 1 rebuilds the 2025 paper line by line. Part 2 drills twelve new cases. Parts 3–4 are for the last hour.</p>
+      <h3>What to do out loud</h3>
+      <p>Read the case, close the answer, say your version, then compare. Three of these spoken beats are worth more than thirty read silently.</p>
+    </div>
+    <div>
+      <div class="card teal"><h3>If you only have two hours</h3>
+        <ul class="small">
+          <li>FreshSip 1a and 1b · the 90-day funnel · the EdTech sales plan</li>
+          <li>Then FreshBox numbers, Paytm loyalty, BigBasket retention, Paper Boat positioning</li>
+          <li>Finish on the formula sheet</li>
+        </ul>
+      </div>
+      <div class="card"><h3>Controls</h3>
+        <p class="small">← → to move · <b>C</b> for contents · <b>P</b> to print to PDF · works offline, no internet needed.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Built for a viva, not a written paper</span><span class="pill">Read the reasoning, not just the answer</span></div>
+</section>
+
+<section class="slide" data-part="0" data-title="The syllabus in one page">
+  <div class="eyebrow">The paper · UPC 6904000005 · DSSEED</div>
+  <h2>The syllabus in one page</h2>
+  <div class="cols wide-left">
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Unit</th><th>What it covers</th><th>Hrs</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Marketing basics and strategy — STP, USP, marketing mix</td><td>16</td></tr>
+          <tr><td>2</td><td>Digital marketing — social, SEO, content, email</td><td>16</td></tr>
+          <tr><td>3</td><td>Sales and business development — process, negotiation, partnerships</td><td>12</td></tr>
+          <tr><td>4</td><td>CRM and retention — loyalty, CSAT, CAC, CLV</td><td>16</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:10px">Generic Elective (GE-5), 4 credits · 2 lecture + 2 practical · Class XII pass, no prerequisite.</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Saved alongside this deck</h3><p class="small">Syllabus (Appendix-66) · NEP notification · SOL STP companion (EE-1) · practical exam notice.</p></div>
+      <div class="card alt"><h3>Why the map matters</h3><p class="small">A viva often opens with “which unit does this belong to?” Naming the unit before you answer buys you a second and shows command of the course.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Unit 1 → 2 → 3 → 4 is also the order of a customer's life</span></div>
+</section>
+
+<!-- ============ PART 0 ============ -->
+<section class="slide" data-part="1" data-title="Part 0 — The answer engine">
+  <div class="eyebrow">Part 0</div>
+  <h2>The answer engine</h2>
+  <p class="lede">Every case in this deck is answered with the same four moves. Learn the moves and you can walk into any question cold.</p>
+  <div class="cols" style="margin-top:18px">
+    <div class="card"><div class="num">01</div><h3 style="margin-top:8px">Diagnose</h3><p>Name the problem in the case's own words and numbers. Not "marketing is weak" — "churn spikes after month 1".</p></div>
+    <div class="card"><div class="num">02</div><h3 style="margin-top:8px">Frame</h3><p>Pick <strong>one</strong> framework and say why this one. STP, 4Ps, the funnel, or the CRM maths.</p></div>
+    <div class="card"><div class="num">03</div><h3 style="margin-top:8px">Act</h3><p>Three or four moves. Each one must fix a symptom you just named. No generic advice.</p></div>
+    <div class="card"><div class="num">04</div><h3 style="margin-top:8px">Prove</h3><p>A KPI or a number for every move. This is the difference between an opinion and a plan.</p></div>
+  </div>
+  <div class="foot"><span class="pill">Diagnose → Frame → Act → Prove</span></div>
+</section>
+
+<section class="slide" data-part="1" data-title="The 90-second opener">
+  <div class="eyebrow">Part 0 · script</div>
+  <h2>The 90-second opener</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="script">
+        “Let me restate the problem first. The case says <b>[fact]</b>, and the number that matters is <b>[number]</b>. So the real issue is <b>[diagnosis]</b>, not <b>[the decoy]</b>.<br><br>
+        I'll use <b>[framework]</b>, because it separates <b>[A]</b> from <b>[B]</b>.<br><br>
+        Three moves follow: <b>first</b> … <b>second</b> … <b>third</b> …<br><br>
+        The metric I'd watch is <b>[KPI]</b>, and I'd expect it to move within <b>[time]</b>.”
+      </div>
+      <p class="small" style="margin-top:10px">Say it slowly. The examiner is marking the shape of your thinking, not your speed.</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Three rules</h3><ul>
+        <li><strong>Three moves, not ten.</strong> Ten thin ideas read as no ideas.</li>
+        <li><strong>Every action has a symptom.</strong> Point back at the case.</li>
+        <li><strong>End on a number.</strong> A KPI, a ratio, a payback period.</li>
+      </ul></div>
+      <div class="card alt"><h3>The decoy</h3><p class="small">Cases usually name a tempting but wrong problem. FreshSip says “launch Build-Your-Box” — but the real problem is month-one churn. Naming the decoy shows judgement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="1" data-title="If you blank">
+  <div class="eyebrow">Part 0 · recovery</div>
+  <h2>If you blank in the room</h2>
+  <div class="cols">
+    <div>
+      <h3>1 · Buy time with the facts</h3>
+      <p>“Let me lay out what the case gives us.” Restating the numbers is not stalling — it is analysis, and it often reveals the answer.</p>
+      <h3>2 · Name what you do know</h3>
+      <p>“I'll approach this with the 4Ps.” A named framework gives you four places to look, immediately.</p>
+      <h3>3 · Hypothesis, then test</h3>
+      <p>“My hypothesis is that this is an activation problem, not an awareness problem. I'd test it by comparing trial starts with first-repeat purchases.”</p>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Never</h3><ul>
+        <li>Invent a statistic.</li>
+        <li>List frameworks without choosing one.</li>
+        <li>Apologise for thinking.</li>
+      </ul></div>
+      <div class="card"><h3>Always</h3><ul>
+        <li>Invent a <em>measurement plan</em> instead of a number.</li>
+        <li>Say the trade-off out loud.</li>
+        <li>Finish the sentence you started.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Structure under uncertainty is what is being marked</span></div>
+</section>
+
+<section class="slide" data-part="1" data-title="What earns the marks">
+  <div class="eyebrow">Part 0 · marking scheme</div>
+  <h2>What actually earns the marks</h2>
+  <table class="tbl">
+    <thead><tr><th>Element</th><th>Why it scores</th><th>Say it like this</th></tr></thead>
+    <tbody>
+      <tr><td>Framework named</td><td>Shows you have a method, not a mood</td><td>“I'll use STP first, then the 4Ps.”</td></tr>
+      <tr><td>Segment passes the tests</td><td>Separates analysis from listing</td><td>“Measurable, accessible, substantial, differentiable.”</td></tr>
+      <tr><td>Symptom → action</td><td>Proves you read the case</td><td>“Churn spikes after month 1, so the fix is habit, not discounts.”</td></tr>
+      <tr><td>KPI per action</td><td>Makes the plan operational</td><td>“I'd track trial-to-paid weekly.”</td></tr>
+      <tr><td>Trade-off named</td><td>Shows commercial maturity</td><td>“This costs margin for a quarter, but it buys retention.”</td></tr>
+      <tr><td>A number</td><td>Anchors the whole answer</td><td>“CLV:CAC is 0.75:1 — that growth destroys value.”</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="pill">Six ticks · most answers manage three</span></div>
+</section>
+
+<!-- ============ PART 1 ============ -->
+<section class="slide" data-part="2" data-title="Part 1 — The 2025 paper, decoded">
+  <div class="eyebrow">Part 1</div>
+  <h2>The 2025 paper, decoded</h2>
+  <p class="lede">Five questions, fifteen marks each. Q1 is compulsory; you choose three of the remaining four. Every one is a case or a case-flavoured short note.</p>
+  <div class="cols" style="margin-top:16px">
+    <div class="stack">
+      <div class="card"><h3>Q1 · 15 · compulsory</h3><p class="small">FreshSip — segmentation and positioning, then a 60-day retention plan across the 4Ps.</p></div>
+      <div class="card"><h3>Q2 · 15</h3><p class="small">Positioning and taglines for a learning app, then a two-week content calendar with an A/B test.</p></div>
+      <div class="card"><h3>Q3 · 15</h3><p class="small">The sales process, then an institutional sales plan for an EdTech venture.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Q4 · 15</h3><p class="small">A 90-day integrated digital funnel with four metrics including CAC or CLV.</p></div>
+      <div class="card"><h3>Q5 · 15</h3><p class="small">Short notes — any three of four: STP vs persona, SEO, the sales funnel, retention and CLV.</p></div>
+      <div class="card alt"><h3>The pattern</h3><p class="small">Units 1–3 carry most of the paper. Unit 4 appears as the measurement layer inside other answers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="Exam strategy — 2 hours, 60 marks">
+  <div class="eyebrow">Part 1 · strategy</div>
+  <h2>Two hours, four answers</h2>
+  <div class="cols wide-left">
+    <div>
+      <table class="tbl">
+        <thead><tr><th>Minutes</th><th>Do this</th></tr></thead>
+        <tbody>
+          <tr><td>0–5</td><td>Read all five. Mark the three you can <em>structure</em>, not the three you “know”.</td></tr>
+          <tr><td>5–30</td><td>Q1 FreshSip. Compulsory, and it sets the quality bar.</td></tr>
+          <tr><td>30–55</td><td>Strongest optional question.</td></tr>
+          <tr><td>55–80</td><td>Second optional.</td></tr>
+          <tr><td>80–105</td><td>Third optional.</td></tr>
+          <tr><td>105–120</td><td>Buffer. Add a KPI or a number to any answer that lacks one.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Marks per instruction word</h3><ul class="small">
+        <li><strong>“Identify”</strong> → name it and justify in one line.</li>
+        <li><strong>“Explain”</strong> → mechanism, not description.</li>
+        <li><strong>“Propose”</strong> → action + KPI.</li>
+        <li><strong>“Justify”</strong> → trade-off.</li>
+      </ul></div>
+      <div class="card"><h3>The 15-mark shape</h3><p class="small">Framework (2) → application to the case (6) → specific moves (4) → metrics and justification (3).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 1A -->
+<section class="slide" data-part="2" data-title="PYQ 1a — FreshSip: the case">
+  <div class="eyebrow">PYQ 2025 · Q1(a) · 7 marks · compulsory</div>
+  <h2>FreshSip: one segment, one line</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The situation.</strong> FreshSip sells cold-pressed juices through a subscription and kiosks near offices. Trials are strong, but churn is high after Month 1. Feedback says flavours feel repetitive and delivery windows are unclear. The team wants to launch a “Build-Your-Box” plan and test a workplace referral.</p>
+        <p class="q"><strong>Q.</strong> Identify one primary and one secondary segment using basic segmentation. Write a positioning line for the primary segment. <em>(7)</em></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>What is being tested</h3><ul class="small">
+        <li>Can you segment on <em>bases</em>, not adjectives?</li>
+        <li>Does your segment pass the usability tests?</li>
+        <li>Does the line contain all four positioning ingredients?</li>
+      </ul></div>
+      <div class="card alt"><h3>Your 20-second plan</h3><p class="small">1 · Pick primary by <strong>occasion + place</strong> (office, morning).<br>2 · Pick secondary by <strong>different behaviour</strong> (gym, evening).<br>3 · Write the line as: For … who … , FreshSip is the … that … because …</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 1a — the answer">
+  <div class="eyebrow">PYQ 2025 · Q1(a) · model answer</div>
+  <h2>FreshSip — the answer</h2>
+  <div class="cols wide-left">
+    <div class="stack">
+      <div class="card"><h3>Primary segment</h3><p class="small"><strong>Time-poor, health-conscious professionals, 25–40</strong>, working in metro office clusters, ₹6–10 lakh income, buying juice as a desk-side breakfast or snack substitute.</p></div>
+      <div class="card"><h3>Secondary segment</h3><p class="small"><strong>Fitness-oriented consumers, 20–35</strong>, buying post-workout recovery drinks in the evening — different occasion, different channel, lower frequency.</p></div>
+      <div class="card teal"><h3>Positioning line</h3><p style="font-size:18px"><em>“FreshSip — cold-pressed juice at your desk before 9 a.m., on a menu you build yourself.”</em></p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Why it scores</h3><ul class="small">
+        <li><strong>Bases named:</strong> geographic (office clusters), demographic (age, income), psychographic (health), behavioural (daily routine).</li>
+        <li><strong>Passes the tests:</strong> measurable by office headcount, accessible through the kiosks, substantial, differentiable, actionable, stable.</li>
+        <li><strong>Line has all four:</strong> who, category, benefit, reason to believe.</li>
+      </ul></div>
+      <div class="card alt"><h3>If they push back</h3><p class="small"><strong>“Why not gym-goers first?”</strong><br>Because the kiosk network and daily subscription are built around office footfall. Gym-goers buy less often and churn faster on a daily-juice plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 1B -->
+<section class="slide" data-part="2" data-title="PYQ 1b — FreshSip: the case">
+  <div class="eyebrow">PYQ 2025 · Q1(b) · 8 marks · compulsory</div>
+  <h2>FreshSip: the 60-day retention plan</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The ask.</strong> In the next 60 days, propose a customer retention mini-plan to reduce drop-offs or increase repeat purchases. Give <strong>exactly four actions</strong> — Product, Price/Offer, Place/Channel, Promotion. For each, say how it helps and one KPI you will track.</p>
+        <p class="q"><strong>Q.</strong> Four actions, four KPIs. <em>(8)</em></p>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Diagnose before you act</h3><p class="small">Churn after Month 1 means the <strong>habit never formed</strong>. The two named causes — flavour monotony and unclear delivery — are the only symptoms you need to fix.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>What is being tested</h3><ul class="small">
+        <li>Can you map one action to each P, exactly as asked?</li>
+        <li>Does each action trace to a named symptom?</li>
+        <li>Is each KPI measurable within 60 days?</li>
+      </ul></div>
+      <div class="card alt"><h3>Marks</h3><p class="small">4 actions × 2 marks = 8. One mark for the move, one for the mechanism or KPI. No KPI means half marks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 1b — the answer">
+  <div class="eyebrow">PYQ 2025 · Q1(b) · model answer</div>
+  <h2>Four actions, four KPIs</h2>
+  <table class="tbl">
+    <thead><tr><th>P</th><th>Action</th><th>Why it helps</th><th>KPI</th></tr></thead>
+    <tbody>
+      <tr><td>Product</td><td>Build-Your-Box: three flavour slots + a rotating weekly special</td><td>Kills the “repetitive” complaint and gives the customer agency over the menu</td><td>% of month-2 customers who customise</td></tr>
+      <tr><td>Price / Offer</td><td>Four-week prepaid “commit &amp; save” at ~10% off, with skip and pause</td><td>Converts a trial into a habit in the exact window where churn happens</td><td>Trial-to-paid conversion</td></tr>
+      <tr><td>Place / Channel</td><td>Fixed two-hour window chosen at checkout + a “10 minutes away” WhatsApp alert</td><td>Removes the uncertainty that makes an office delivery feel risky</td><td>On-time delivery %</td></tr>
+      <tr><td>Promotion</td><td>Workplace referral: both sides get a free week; day-7 and day-21 nudges</td><td>Cheap acquisition plus social proof inside the same office cluster</td><td>Referrals per 100 customers</td></tr>
+    </tbody>
+  </table>
+  <div class="cols" style="margin-top:12px">
+    <div class="card teal"><h3>Why it scores</h3><p class="small">Every action points back at a stated symptom, each P is used once, and each KPI is readable inside 60 days.</p></div>
+    <div class="card alt"><h3>If they push back</h3><p class="small"><strong>“Doesn't prepaid hurt trial?”</strong> Keep the 7-day trial free; prepaid starts only at conversion.</p></div>
+  </div>
+</section>
+
+<!-- CASE 2A -->
+<section class="slide" data-part="2" data-title="PYQ 2a — learning app: the case">
+  <div class="eyebrow">PYQ 2025 · Q2(a) · 5 marks</div>
+  <h2>Positioning a learning app</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The ask.</strong> Define brand positioning and write <strong>three alternative taglines</strong> for a learning app aimed at first-time managers. Pick one and justify it in one line.</p>
+        <p class="q"><strong>Q.</strong> Definition + three lines + a choice. <em>(5)</em></p>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>The trap</h3><p class="small">Most answers jump straight to taglines. Two of the five marks are for the definition and the positioning statement underneath it.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Anatomy to use</h3><p class="small"><strong>For</strong> [audience] <strong>who</strong> [need], [brand] <strong>is the</strong> [category] <strong>that</strong> [benefit], <strong>because</strong> [reason to believe].</p></div>
+      <div class="card alt"><h3>Definition</h3><p class="small">Positioning is the act of designing the offer and image so it occupies a distinct, valued place in the target customer's mind relative to competitors.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 2a — the answer">
+  <div class="eyebrow">PYQ 2025 · Q2(a) · model answer</div>
+  <h2>Three lines, one choice</h2>
+  <div class="cols wide-left">
+    <div class="stack">
+      <div class="card"><h3>Positioning statement</h3><p class="small">For newly promoted first-time managers in their first 18 months, who feel unprepared for people-management, <strong>[App]</strong> is the micro-learning app that builds confidence in ten minutes a day, because every lesson is built around real workplace scripts rather than theory.</p></div>
+      <div class="card"><h3>Three taglines</h3><ol class="small" style="margin:0;padding-left:18px">
+        <li>“From promoted to prepared — ten minutes a day.”</li>
+        <li>“Your first team shouldn't be your first lesson.”</li>
+        <li>“Manage people, not guesswork.”</li>
+      </ol></div>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Pick and justify</h3><p class="small"><strong>Number 2.</strong> It names the real fear — learning on live reports — and is the only line a manager would repeat to a colleague.</p></div>
+      <div class="card"><h3>Why it scores</h3><ul class="small">
+        <li>Definition before creative.</li>
+        <li>Audience and occasion are specific (first 18 months).</li>
+        <li>The choice is justified on memorability and differentiation, not taste.</li>
+      </ul></div>
+      <div class="card alt"><h3>If they push back</h3><p class="small"><strong>“Why not ‘Learn leadership’?”</strong> No audience, no benefit, no reason to choose you over a hundred free courses.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 2B -->
+<section class="slide" data-part="2" data-title="PYQ 2b — content calendar: the case">
+  <div class="eyebrow">PYQ 2025 · Q2(b) · 10 marks</div>
+  <h2>Two weeks, five posts, one funnel</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The ask.</strong> Create a content calendar for two weeks across LinkedIn and Instagram: five posts, each with a theme and a call to action. Add one email touchpoint and one WhatsApp touchpoint. Specify one simple A/B test you will run.</p>
+        <p class="q"><strong>Q.</strong> Calendar + two direct touchpoints + one test. <em>(10)</em></p>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Do not</h3><p class="small">Do not produce five unrelated posts. A calendar is a sequence with jobs — reach, trust, convert — feeding one goal.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>What is being tested</h3><ul class="small">
+        <li>Platform-native formats, not cross-posting.</li>
+        <li>Each post has a distinct job in the funnel.</li>
+        <li>The A/B test changes <em>one</em> variable.</li>
+      </ul></div>
+      <div class="card alt"><h3>Mark split</h3><p class="small">Calendar 6 · email 1 · WhatsApp 1 · A/B design 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 2b — the calendar">
+  <div class="eyebrow">PYQ 2025 · Q2(b) · model answer</div>
+  <h2>The two-week calendar</h2>
+  <table class="tbl">
+    <thead><tr><th>Day</th><th>Platform</th><th>Theme</th><th>Format</th><th>CTA</th></tr></thead>
+    <tbody>
+      <tr><td>Mon W1</td><td>LinkedIn</td><td>The promotion trap — five mistakes new managers make</td><td>Carousel, 6 slides</td><td>Download the 1:1 checklist</td></tr>
+      <tr><td>Wed W1</td><td>Instagram</td><td>Three sentences to use in your first 1:1</td><td>Reel, 30 seconds</td><td>Save this</td></tr>
+      <tr><td>Fri W1</td><td>LinkedIn</td><td>Case: a manager who cut attrition in 90 days</td><td>Text + photo</td><td>Join the waitlist</td></tr>
+      <tr><td>Tue W2</td><td>Instagram</td><td>Feedback that doesn't sting</td><td>Carousel, 5 slides</td><td>Share to a new manager</td></tr>
+      <tr><td>Thu W2</td><td>LinkedIn</td><td>Poll: your hardest conversation at work</td><td>Native poll</td><td>Vote + follow</td></tr>
+    </tbody>
+  </table>
+  <div class="cols" style="margin-top:12px">
+    <div class="card teal"><h3>Why this sequence</h3><p class="small">Two reach posts, two trust posts, one conversion post. The poll feeds next month's content from real answers.</p></div>
+    <div class="card"><h3>Platform logic</h3><p class="small">LinkedIn gets the career-stakes argument and the case study. Instagram gets the usable, saveable script.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 2b — email, WhatsApp, A/B test">
+  <div class="eyebrow">PYQ 2025 · Q2(b) · model answer</div>
+  <h2>Two touchpoints and one test</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>Email · Day 8</h3><p class="small"><strong>Subject:</strong> “Your first 90 days as a manager”<br><strong>Body:</strong> one problem, one promise, one link to the 5-day micro-course.<br><strong>CTA:</strong> Start free — 10 minutes a day.</p></div>
+      <div class="card"><h3>WhatsApp · Day 11</h3><p class="small">Opt-in broadcast only.<br>“You asked about difficult conversations — the 10-minute lesson is live. Want the link?”<br><strong>CTA:</strong> reply <b>YES</b>.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card alt"><h3>A/B test</h3><p class="small"><strong>Hypothesis:</strong> a pain-first hook beats a status-first hook on click-through.<br><strong>A:</strong> “You were promoted for being good at your job.”<br><strong>B:</strong> “Nobody trained you to manage people.”</p>
+        <p class="small" style="margin-top:6px"><strong>One variable:</strong> the hook. Same creative, audience, spend and timing.<br><strong>Metric:</strong> CTR primary; waitlist sign-ups secondary.<br><strong>Run:</strong> 7 days, at least 1,000 impressions per arm.</p>
+      </div>
+      <div class="card"><h3>Why it scores</h3><p class="small">The test isolates one variable, states a hypothesis, and names a decision metric — that is the whole mark.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 3A -->
+<section class="slide" data-part="2" data-title="PYQ 3a — sales process: the case">
+  <div class="eyebrow">PYQ 2025 · Q3(a) · 7 marks</div>
+  <h2>The sales process, end to end</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The ask.</strong> Describe the major stages of the sales process for an entrepreneurial venture, and explain how sales goals and basic negotiation techniques help close deals.</p>
+        <p class="q"><strong>Q.</strong> Stages + goals + negotiation. <em>(7)</em></p>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Trap</h3><p class="small">Listing seven stages with no purpose reads as recall. Each stage needs a one-line job, and negotiation needs a rule, not a vibe.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>What is being tested</h3><ul class="small">
+        <li>Sequence and purpose of each stage.</li>
+        <li>Goals that ladder from activity to outcome.</li>
+        <li>Negotiation as a prepared process.</li>
+      </ul></div>
+      <div class="card alt"><h3>Plan</h3><p class="small">7 stages · 4 goal types · 3 negotiation tools. That is 7 + 4 + 3 marks of material in three minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 3a — the answer">
+  <div class="eyebrow">PYQ 2025 · Q3(a) · model answer</div>
+  <h2>Seven stages, four goals, three tools</h2>
+  <div class="steps">
+    <div><b>1</b>Prospecting<br><span class="small">who</span></div>
+    <div><b>2</b>Qualify<br><span class="small">fit</span></div>
+    <div><b>3</b>Discovery<br><span class="small">why</span></div>
+    <div><b>4</b>Value<br><span class="small">proof</span></div>
+    <div><b>5</b>Proposal<br><span class="small">terms</span></div>
+    <div><b>6</b>Negotiate<br><span class="small">trade</span></div>
+    <div><b>7</b>Close<br><span class="small">next step</span></div>
+  </div>
+  <div class="cols" style="margin-top:10px">
+    <div class="card"><h3>Sales goals that ladder</h3><ul class="small">
+      <li><strong>Activity:</strong> 40 calls, 8 demos a month.</li>
+      <li><strong>Conversion:</strong> demo → proposal 60%.</li>
+      <li><strong>Outcome:</strong> revenue, new logos.</li>
+      <li><strong>Efficiency:</strong> CAC, cycle length.</li>
+      <li>Activity goals predict outcome goals — that is why you set both.</li>
+    </ul></div>
+    <div class="card teal"><h3>Negotiation tools</h3><ul class="small">
+      <li><strong>BATNA</strong> — your walk-away alternative; it sets your power.</li>
+      <li><strong>ZOPA</strong> — the overlap between your floor and their ceiling.</li>
+      <li><strong>Trade, never concede</strong> — every discount buys a term, a case study, or earlier payment.</li>
+      <li>Argue from objective criteria, not from pressure.</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span class="pill">Closing is the next step, not the hard sell</span></div>
+</section>
+
+<!-- CASE 3B -->
+<section class="slide" data-part="2" data-title="PYQ 3b — institutional sales: the case">
+  <div class="eyebrow">PYQ 2025 · Q3(b) · 8 marks</div>
+  <h2>Selling an EdTech platform to institutions</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The ask.</strong> You are the founder of a new EdTech start-up. Create a sales plan for institutional clients: define your ideal customer profile and outreach, write a short discovery script, outline one negotiation approach to handle price, and specify a clear close and follow-up.</p>
+        <p class="q"><strong>Q.</strong> ICP · outreach · script · price · close. <em>(8)</em></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>What is being tested</h3><ul class="small">
+        <li>Specificity — “schools” is not an ICP.</li>
+        <li>Discovery questions rather than a pitch.</li>
+        <li>A concession with a condition attached.</li>
+        <li>A close that names a date.</li>
+      </ul></div>
+      <div class="card alt"><h3>Mark split</h3><p class="small">ICP 2 · outreach 1 · script 2 · negotiation 2 · close 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 3b — the answer">
+  <div class="eyebrow">PYQ 2025 · Q3(b) · model answer</div>
+  <h2>The institutional sales plan</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>ICP</h3><p class="small">Private schools and coaching institutes, 200–2,000 students, Tier-2/3 cities, no incumbent LMS or a dated one. Buyer: principal or academic director. Trigger: new session, accreditation, or teacher attrition. Budget cycle January–March.</p></div>
+      <div class="card"><h3>Outreach</h3><p class="small">40 named accounts. Four touches in 12 days: intro email with one case study → LinkedIn to the principal → phone call → warm intro through a school association. Target: 8 discovery calls.</p></div>
+      <div class="card"><h3>Close &amp; follow-up</h3><p class="small">Mutual action plan with dates. A paid 30-day pilot with success criteria — 60% of teachers active weekly. Follow up on day 2, 7 and 14 with the pilot data, not a “just checking in”.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Discovery script</h3><p class="small">“Walk me through how you handle lesson planning today.”<br>“Where does it break down?”<br>“What does that cost you per term — teacher hours or fees?”<br>“Who else signs off, and what would make this a yes?”</p></div>
+      <div class="card alt"><h3>Handling price</h3><p class="small">Anchor on outcome first: teacher hours saved, placement lift. Offer three tiers. If they push for 40% off, <strong>reduce scope, not price per seat</strong> — one grade, one term. Every discount buys a multi-year term, case-study rights, or earlier payment. Know your BATNA before the call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 4 -->
+<section class="slide" data-part="2" data-title="PYQ 4 — SkillSprint: the case">
+  <div class="eyebrow">PYQ 2025 · Q4 · 15 marks</div>
+  <h2>SkillSprint: the 90-day funnel</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="case-box">
+        <p><strong>The situation.</strong> SkillSprint, an EdTech venture for first-time managers, runs a weekly webinar and a 14-day app trial. Sign-ups are healthy, but trial-to-paid conversion is weak. Posts are irregular, blogs lack CTAs, and email follow-ups are generic.</p>
+        <p class="q"><strong>Q.</strong> Build an integrated 90-day digital plan combining social, content and email into one funnel. Specify each channel's role, three touchpoints from awareness to purchase, and four metrics including CAC or CLV. Justify how the plan raises trial-to-paid conversion. <em>(15)</em></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Read the symptoms</h3><ul class="small">
+        <li>Sign-ups healthy → <strong>top of funnel works</strong>.</li>
+        <li>Conversion weak → the leak is <strong>activation and nurture</strong>.</li>
+        <li>Irregular posts, no CTAs, generic email → no sequence.</li>
+      </ul></div>
+      <div class="card alt"><h3>The trap</h3><p class="small">Answering with “more traffic”. More traffic into a leaking funnel just raises the cost of the leak.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 4 — the funnel and channel roles">
+  <div class="eyebrow">PYQ 2025 · Q4 · model answer</div>
+  <h2>One funnel, three jobs</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="funnel">
+        <div>Awareness <span>social reach, webinar promos</span></div>
+        <div>Interest <span>SEO articles, checklists</span></div>
+        <div>Consideration <span>email nurture, case studies</span></div>
+        <div>Activation <span>trial, first lesson</span></div>
+        <div>Purchase <span>demo, paid plan</span></div>
+      </div>
+      <p class="small" style="margin-top:10px">The leak is between <strong>activation</strong> and <strong>purchase</strong>. Everything below is aimed there.</p>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Social</h3><p class="small">Job: reach and proof. Short manager stories, one useful script per post, retargeting to the webinar audience.</p></div>
+      <div class="card"><h3>Content / SEO</h3><p class="small">Job: capture intent. “First-time manager checklist”, “1:1 template”, comparison pages. These rank for problems, not keywords.</p></div>
+      <div class="card"><h3>Email</h3><p class="small">Job: the conversion engine. Behaviour-triggered, not a newsletter. It is the only channel that knows what the user did last.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" data-title="PYQ 4 — touchpoints, metrics, justification">
+  <div class="eyebrow">PYQ 2025 · Q4 · model answer</div>
+  <h2>Three touchpoints, four metrics</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>Touchpoint 1 · Day 0</h3><p class="small">Webinar closes with a downloadable “first 1:1 script”. The download starts the trial — a real action, not a sign-up.</p></div>
+      <div class="card"><h3>Touchpoint 2 · Day 2</h3><p class="small">If lesson 1 is unopened, send the three-minute version. If it is opened, send the next lesson. Behaviour decides the email.</p></div>
+      <div class="card"><h3>Touchpoint 3 · Day 10</h3><p class="small">Case study plus a live demo slot, with a time-boxed onboarding incentive. One reason to decide now.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Four metrics</h3><ul class="small">
+        <li><strong>Trial-to-paid %</strong> — the outcome.</li>
+        <li><strong>Activation %</strong> — first lesson within 48 hours.</li>
+        <li><strong>CAC</strong> — cost per paying customer, not per lead.</li>
+        <li><strong>CLV:CAC</strong> — whether growth is worth funding.</li>
+      </ul></div>
+      <div class="card alt"><h3>The maths to say out loud</h3><p class="small">Cost per trial ₹300. At 8% conversion, CAC = 300 ÷ 0.08 = <strong>₹3,750</strong>. At 12%, CAC = <strong>₹2,500</strong>. With CLV ₹4,800, the ratio moves from 1.28:1 to 1.92:1.</p></div>
+      <div class="card"><h3>Why it raises conversion</h3><p class="small">Activation is the leading indicator. Fixing the first 48 hours lifts trial-to-paid; content and SEO lower blended CAC; email converts without extra spend. All three push the same ratio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 5 -->
+<section class="slide" data-part="2" data-title="PYQ 5 — short notes">
+  <div class="eyebrow">PYQ 2025 · Q5 · 15 marks · any three</div>
+  <h2>Short notes, 5 marks each</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>(a) STP vs persona</h3><p class="small"><strong>STP</strong> is market-level: segment the market, choose targets, position the offer. <strong>A persona</strong> is a researched archetype inside the chosen segment, used for messaging and UX. Use STP to decide <em>who</em>; use a persona to decide <em>how to speak</em>.</p></div>
+      <div class="card"><h3>(b) SEO and digital visibility</h3><p class="small">Earning unpaid search visibility through relevance, authority and technical health. <strong>On-page</strong>: titles, intent-matched content, internal links. <strong>Off-page</strong>: backlinks, mentions. <strong>Technical</strong>: speed, crawlability, mobile. It compounds and captures high-intent demand, but is slow to build.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>(c) The sales funnel</h3><p class="small">Awareness → interest → consideration → intent → purchase → retention. It matters because it locates the leak: a full top with a thin bottom is a conversion problem, not a traffic problem. It also aligns marketing and sales on one set of numbers.</p></div>
+      <div class="card"><h3>(d) Retention and CLV</h3><p class="small">Retention is the share of customers who repurchase in a period; churn is its complement. Retention extends lifespan, and lifespan multiplies CLV: <strong>CLV ≈ contribution ÷ (1 − retention)</strong>. Higher CLV justifies both acquisition spend and retention investment.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Each note: define → mechanism → why it matters → one number</span></div>
+</section>
+
+<!-- ============ PART 2 DIVIDER ============ -->
+<section class="slide" data-part="3" data-title="Part 2 — Twelve new cases">
+  <div class="eyebrow">Part 2</div>
+  <h2>Twelve cases you haven't seen</h2>
+  <p class="lede">Three per unit, built on the companies the syllabus itself recommends — Amul, Paper Boat, Zomato, Flipkart, Nykaa, Byju's, Ola, Lenskart, Zoho, Paytm, BigBasket, Swiggy.</p>
+  <div class="cols" style="margin-top:18px">
+    <div class="stack">
+      <div class="card"><h3>Unit 1</h3><p class="small">Amul · Paper Boat · Zomato<br><span style="color:var(--muted)">STP, USP, positioning, the mix</span></p></div>
+      <div class="card"><h3>Unit 2</h3><p class="small">Flipkart · Nykaa · Byju's<br><span style="color:var(--muted)">Funnel, content, paid acquisition</span></p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Unit 3</h3><p class="small">Ola · Lenskart · Zoho<br><span style="color:var(--muted)">Sales process, channels, negotiation</span></p></div>
+      <div class="card"><h3>Unit 4</h3><p class="small">Paytm · BigBasket · Swiggy<br><span style="color:var(--muted)">Loyalty, retention, CSAT/CAC/CLV</span></p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Each case: the situation → the questions → the answer → the reasoning</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Amul — the case">
+  <div class="eyebrow">Unit 1 · STP &amp; positioning · New case 1</div>
+  <h2>Amul: premium without losing the plot</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Amul turns over ₹72,000 crore and owns the ghee shelf in 10 lakh outlets. MilkRoot, a D2C rival, sells A2 milk and ghee on subscription at ₹2,400 an order — 2.2× Amul's price — to 1.1 lakh urban households. Its buyers are label-reading parents, 28–45, in the top eight cities. Amul's own research says 61% of them trust the brand but call it “everyday, not special”. Amul has the cold chain, the Gir cow tie-ups and the trust; what it lacks is permission to charge more on the same shelf.</p>
+    <p class="q"><strong>Q1.</strong> Segment the market; name primary and secondary segments.&nbsp; <strong>Q2.</strong> Write a positioning line for a premium sub-brand.&nbsp; <strong>Q3.</strong> Distinguish POP from POD.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: STP</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Amul — the answer">
+  <div class="eyebrow">Unit 1 · model answer</div>
+  <h2>Amul — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Positioning gap, not product gap: 61% trust Amul, few call it special.</p>
+      <h3>Frame</h3><p>Six-criteria screen: measurable, substantial, accessible, differentiable, actionable, stable.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Segment.</strong> Label-readers, 28–45, ₹1.5 lakh+ homes, top eight cities. <span class="kpi">KPI: 12% premium-ghee share</span></li>
+        <li><strong>Line.</strong> For label-reading parents, Amul Gir is the A2 ghee that tastes like home, because each batch traces to a Gir village. <span class="kpi">KPI: 60% recall</span></li>
+        <li><strong>Match POPs</strong> — purity, taste, cold chain; <strong>win on PODs</strong> — single-origin, batch QR, subscription. <span class="kpi">KPI: 45% repeat</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Screen shown, not asserted.</li><li>Every clause has a job.</li><li>POP/POD splits hygiene.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Won't Gir cannibalise ghee?<br><strong>A:</strong> At 2.2× it recruits lapsed premium buyers — cap at 8% of base, ₹ mix rises.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Paper Boat — the case">
+  <div class="eyebrow">Unit 1 · positioning &amp; the 4Ps · New case 2</div>
+  <h2>Paper Boat: is nostalgia still a moat?</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Paper Boat sells ₹700 crore of aam panna, jaljeera and other Indian flavours; 45% of volume comes from ₹20–30 packs. Repeat purchase is 28%, against 41% for cola. Gen Z is 18% of volume and flat for six quarters. Asked why they stopped, 34% of lapsed buyers cite sugar. Distribution is strong in 6 lakh stores, but the last two launches were flavours, not new need states. The brand's equity rests on one word: childhood.</p>
+    <p class="q"><strong>Q1.</strong> Is nostalgia still a defensible position?&nbsp; <strong>Q2.</strong> Reposition or line-extend?&nbsp; <strong>Q3.</strong> What changes in the 4Ps?</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: Ansoff + 4Ps</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Paper Boat — the answer">
+  <div class="eyebrow">Unit 1 · model answer</div>
+  <h2>Paper Boat — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Nostalgia is a reason to believe, not a need state — it caps you there.</p>
+      <h3>Frame</h3><p>Equity against relevance; Ansoff and the 4Ps.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Extend:</strong> Paper Boat Fizz, 30% less sugar, ₹20, same stores. <span class="kpi">Gen Z 18%→26%</span></li>
+        <li><strong>Campaign</strong> the need: light, real, not cola; nostalgia stays on the master brand. <span class="kpi">Objection 34%→20%</span></li>
+        <li><strong>Launch</strong> a 225 ml trial pack at ₹20 — a smaller entry pack, not a shrink of the core bottle. <span class="kpi">KPI: margin held at 48%</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Equity weighed before the choice.</li><li>Ansoff names the risk.</li><li>Trade-off stated.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Why not reposition the mother brand?<br><strong>A:</strong> Repeat rests on that childhood; repositioning spends equity you cannot buy back. Fizz risks reading as a cola me-too — accept 8% cannibalisation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Zomato — the case">
+  <div class="eyebrow">Unit 1 · funnel &amp; loyalty · New case 3</div>
+  <h2>Zomato: traffic is not the problem</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Zomato has 3.1 crore monthly active users, up 22% year on year. Orders per user have sat at 2.4 a month for six quarters. Discount-funded orders have risen from 38% to 52% of the mix. Gold costs ₹1,100 crore a year; members order 2.9× more often than non-members, but 61% of them say they would have ordered anyway. Spend is 70% acquisition, 30% retention, and push notifications go to everyone, twice a day.</p>
+    <p class="q"><strong>Q1.</strong> Which funnel stage is leaking, and how do you know?&nbsp; <strong>Q2.</strong> What is the job of each digital channel?&nbsp; <strong>Q3.</strong> Two metrics for the dashboard.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: funnel + cohorts</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="1" data-title="Zomato — the answer">
+  <div class="eyebrow">Unit 1 · model answer</div>
+  <h2>Zomato — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>MAU +22%, frequency flat at 2.4: acquisition works, retention leaks. Discounts are the symptom.</p>
+      <h3>Frame</h3><p>Funnel by stage — acquisition, activation, retention — read by cohort.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Define activation:</strong> one delivered order under 35 minutes, no ticket. <span class="kpi">KPI: D30 repeat by cohort</span></li>
+        <li><strong>Channel jobs:</strong> SEO discovery, paid app new pincodes, CRM frequency, Gold retention. <span class="kpi">2.4→2.8 orders</span></li>
+        <li><strong>Trade</strong> flat discounts for Gold perks on the incremental 39%. <span class="kpi">52%→44% discounted</span></li>
+      </ul>
+      <p class="small">Dashboard: D30 repeat by cohort; discount-funded share.</p>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Leak named before tactics.</li><li>Jobs, not a list.</li><li>61% sizes the saving.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Can you cut discounts without losing orders?<br><strong>A:</strong> 61% of members would have ordered anyway; protect them, price the 39%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Flipkart — the case">
+  <div class="eyebrow">Unit 2 · funnel maths &amp; testing · New case 4</div>
+  <h2>Flipkart: 4.2 lakh sessions, 1.9%</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Big Billion Days open with 4.2 lakh sessions, 1.9% conversion and 68% cart abandonment. 81% of traffic is mobile, and mobile converts at 1.4% against 4.0% on desktop. The app demands login before address, and the PIN code is re-entered on every screen. Paid search buys 44% of sessions at ₹9 a click. Recovery emails go out 24 hours after abandonment.</p>
+    <p class="q"><strong>Q1.</strong> Diagnose the funnel.&nbsp; <strong>Q2.</strong> Three fixes.&nbsp; <strong>Q3.</strong> Design an A/B test.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: funnel + A/B</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Flipkart — the answer">
+  <div class="eyebrow">Unit 2 · model answer</div>
+  <h2>Flipkart — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>4.2 lakh × 1.9% = 7,980 orders; 68% abandonment means ~24,900 carts — a 5.9% add-to-cart. Mobile checkout leaks.</p>
+      <h3>Frame</h3><p>Funnel arithmetic by device, then a one-variable test.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Guest checkout</strong> and UPI intent on PDP. <span class="kpi">Mobile 1.4%→2.1% = +2,380 orders</span></li>
+        <li><strong>Persist</strong> PIN and address; show delivery date on PDP. <span class="kpi">Abandonment 68%→58%</span></li>
+        <li><strong>Recover</strong> carts on WhatsApp at 45 minutes, not email. <span class="kpi">Recovery 4%→9%</span></li>
+      </ul>
+      <p class="small">A/B: guest checkout only; 2.1 lakh per arm; detects 0.10pp (~210 orders).</p>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Maths before ideas.</li><li>Blended 1.9% hides a 2.9× gap.</li><li>One variable, sample pre-computed.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Why not buy more traffic?<br><strong>A:</strong> ₹9 a click into a broken checkout; conversion gains cost nothing per session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Nykaa — the case">
+  <div class="eyebrow">Unit 2 · influencer &amp; content · New case 5</div>
+  <h2>Nykaa: paying more, getting less</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Nykaa raises influencer spend 40% for the festive quarter. Blended ROAS falls from 4.1× to 2.3× and organic Instagram reach is down 30%. Contribution margin is 30%, so paid media needs 3.3× to break even. The creator mix is 60% macro (1M+ followers), 30% micro, 10% nano, and 74% of conversions are credited to last click. Category growth is 18%.</p>
+    <p class="q"><strong>Q1.</strong> What is the content strategy?&nbsp; <strong>Q2.</strong> How do you rebalance the influencer mix?&nbsp; <strong>Q3.</strong> Which metric decides whether to continue?</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: content-by-job</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Nykaa — the answer">
+  <div class="eyebrow">Unit 2 · model answer</div>
+  <h2>Nykaa — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Revenue per ₹1 of old spend: ₹4.10 → ₹3.22, −21%; 2.3× is under the 3.3× floor.</p>
+      <h3>Frame</h3><p>Content by job — reach, engagement, conversion — on nano, micro, macro.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Three tracks:</strong> nano for reach and UGC, micro for engagement, macro for launches. <span class="kpi">40% of content nano</span></li>
+        <li><strong>Mix</strong> 60/30/10 → 25/45/30; pay 70% on performance. <span class="kpi">CAC −25%</span></li>
+        <li><strong>Attribute</strong> on 7-day view-through plus code cohorts. <span class="kpi">60% of spend measured</span></li>
+      </ul>
+      <p class="small">Decider: incremental contribution margin per cohort — not ROAS. Target 3.3×.</p>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Arithmetic shown.</li><li>Break-even from margin.</li><li>Mix in numbers.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Is nano just cheap reach?<br><strong>A:</strong> Nano buys 200 tests at ₹5,000 — scale the top decile, stop the rest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Byju's — the case">
+  <div class="eyebrow">Unit 2 · unit economics · New case 6</div>
+  <h2>Byju's: growth that costs money</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Byju's spends ₹12,000 to acquire one paying customer; lifetime revenue per customer is ₹9,000. Only 8% of free trials convert to paid. Sales runs on 1,400 tele-callers at 90 calls a day each, and 46% of trial starts never attend a second class. Refund requests run at 22% of sales. The board wants 40% more revenue next year and has asked for the plan.</p>
+    <p class="q"><strong>Q1.</strong> Is this growth sustainable — show the maths.&nbsp; <strong>Q2.</strong> Fix the funnel.&nbsp; <strong>Q3.</strong> What would you stop doing?</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: CLV:CAC</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="2" data-title="Byju's — the answer">
+  <div class="eyebrow">Unit 2 · model answer</div>
+  <h2>Byju's — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>CLV ÷ CAC = 9,000 ÷ 12,000 = 0.75:1. Every ₹1 spent returns 75 paise — growth destroys value.</p>
+      <h3>Frame</h3><p>Unit economics first: ratio, break-even conversion, then funnel and stop-list.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Cost per trial</strong> = 12,000 × 0.08 = ₹960; break-even conversion = 960 ÷ 9,000 = <strong>10.7%</strong>. At 8% you are below it.</li>
+        <li><strong>Teach before the paywall.</strong> A 14-day module lifts trial-to-paid to 14% → CAC = 960 ÷ 0.14 = ₹6,857 → <strong>1.31:1</strong>. <span class="kpi">KPI: 8%→14%</span></li>
+        <li><strong>Halve tele-sales.</strong> Self-serve the top of funnel; cost per trial ₹960→₹600 → CAC ₹4,286. Lift CLV to ₹13,000 by retaining a second year → <strong>3.0:1</strong>. <span class="kpi">KPI: CAC ₹4,286</span></li>
+      </ul>
+      <p class="small">Stop: paying for trials that miss class two (46%) and absorbing 22% refunds.</p>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Ratio answers “sustainable” first.</li><li>Break-even gives a target.</li><li>Answering (c) subtracts.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Won't cutting CAC stall growth?<br><strong>A:</strong> Growth at 0.75:1 is a faster loss; 46% never attend class two.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Ola — the case">
+  <div class="eyebrow">Unit 3 · sales &amp; business development · New case 7</div>
+  <h2>Ola: selling to corporates, not riders</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Ola's driver base is leaking: 18% of drivers leave every quarter, after incentives were cut to fund a 15% fare cut against a new entrant on the airport corridor. Riders are not the constraint. In Bengaluru, 400 corporates reimburse employee commute, yet Ola has no corporate desk, and 70% of that demand sits inside a rival's employee-transport contract. Corporate contracts run 12–36 months and pay per seat, not per trip. The city head has one quarter to open that channel and give drivers a predictable monthly floor.</p>
+    <p class="q"><strong>Q1.</strong> Run the sales process.&nbsp; <strong>Q2.</strong> Propose the partnership structure.&nbsp; <strong>Q3.</strong> Three KPIs.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: seven-stage sales process</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Ola — the answer">
+  <div class="eyebrow">Unit 3 · model answer</div>
+  <h2>Ola — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Churn is supply: no contract guarantees drivers hours.</p>
+      <h3>Frame</h3><p>Seven stages, each answering one buyer doubt: prospect (fit), qualify (budget), discover (pain), demo (proof), propose (scope), negotiate (trade), close (adoption).</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Qualify.</strong> Rank 400 corporates by pin-code overlap with drivers. <span class="kpi">KPI: 60 qualified</span></li>
+        <li><strong>Structure.</strong> Three-way MSA: corporate pays per seat, Ola floors driver hours, gain-share on utilisation. <span class="kpi">KPI: 70% annual terms</span></li>
+        <li><strong>Onboard.</strong> Driver assigned in 48 hours; weekly HR dashboard. <span class="kpi">KPI: churn 18%→10%</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Stages run in order, each with a purpose.</li><li>The partnership answers the stated churn.</li><li>KPIs split leading from lagging.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Why not just raise incentives?<br><strong>A:</strong> Incentives cost margin; seat floors are billed to corporates.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Lenskart — the case">
+  <div class="eyebrow">Unit 3 · channel &amp; sales goals · New case 8</div>
+  <h2>Lenskart: 300 stores, no shared script</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Lenskart began online and now runs 300 stores carrying 45% of revenue. Performance is uneven: the best convert 35% of eye-tests and attach a second pair 64% of the time; the average converts 22% and attaches 38%. Franchisees keep 18% margin but write their own scripts; company stores cost roughly three times more to open. The board wants 120 more stores in 18 months and has not decided who owns them. Online still undercuts store price on 40% of frames.</p>
+    <p class="q"><strong>Q1.</strong> Channel strategy?&nbsp; <strong>Q2.</strong> Goals at activity, conversion, outcome.&nbsp; <strong>Q3.</strong> Answer the price objection.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: channel economics + goal ladder</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Lenskart — the answer">
+  <div class="eyebrow">Unit 3 · model answer</div>
+  <h2>Lenskart — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Variance is a scripting gap, not a location gap.</p>
+      <h3>Frame</h3><p>Settle channel conflict with one price rule; own the flagship, franchise the density; goals ladder activity → conversion → outcome.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Own</strong> metro flagships for eye-test and price integrity; <strong>franchise</strong> tier-2 for speed. <span class="kpi">KPI: 80% of new stores franchised</span></li>
+        <li><strong>Ladder.</strong> 12 eye-tests per staff per day → 30% conversion → 55% second-pair attach. <span class="kpi">KPI: 55% attach</span></li>
+        <li><strong>Objection.</strong> Price-match the identical frame; the store premium buys the eye-test, fitting and warranty. <span class="kpi">KPI: 70% win rate</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Ownership follows control needs.</li><li>Each goal level has a named owner.</li><li>The objection is answered, not dodged.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Isn't price-matching margin suicide?<br><strong>A:</strong> ₹300 once beats losing the ₹2,000 second pair.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Zoho — the case">
+  <div class="eyebrow">Unit 3 · ICP, discovery, negotiation · New case 9</div>
+  <h2>Zoho: a long cycle it cannot afford</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Zoho is entering a geography where the local suite lists 40% below its price. Deals run seven to nine months: procurement owns the RFP, IT owns security, and 60% of pilots stall at the security review. Reps spend the same effort on 30-seat prospects as on 900-seat ones, because no ICP has been agreed. Each rep carries 40 accounts across three cities. Discounts above 15% need regional approval, which takes three weeks. The head must shorten the cycle without cutting list price, which headquarters treats as a global constant.</p>
+    <p class="q"><strong>Q1.</strong> ICP and territory?&nbsp; <strong>Q2.</strong> Discovery script.&nbsp; <strong>Q3.</strong> Negotiate price.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: ICP → discovery → BATNA/ZOPA</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="3" data-title="Zoho — the answer">
+  <div class="eyebrow">Unit 3 · model answer</div>
+  <h2>Zoho — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Long cycles mean reps call on buyers who cannot sign.</p>
+      <h3>Frame</h3><p>Who (ICP), why now (discovery), at what price (BATNA, ZOPA).</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>ICP:</strong> 200–2,000 seats in regulated services needing data residency; 40 accounts per rep. <span class="kpi">KPI: 50% of pipeline in ICP</span></li>
+        <li><strong>Ask:</strong> What breaks without switching? Who signs above ₹10L? Where did the last vendor fail? What gates Q1 go-live? <span class="kpi">KPI: 4/5 answered pre-demo</span></li>
+        <li><strong>Trade:</strong> BATNA = next account, walk-away 15%; ZOPA 8–15%; term for price. <span class="kpi">KPI: 15% cap, 3-year term</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Screens before selling.</li><li>Tests authority, not interest.</li><li>Discount becomes a contract asset.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> The local suite is 40% cheaper.<br><strong>A:</strong> Matching exits our ZOPA; we trade term.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="Paytm — the case">
+  <div class="eyebrow">Unit 4 · loyalty &amp; CLV · New case 10</div>
+  <h2>Paytm: cashback that buys nothing</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Paytm has 300 million registered users, but 40% transact only once a month, usually a single UPI transfer that earns no margin. Cashback costs ₹110 per active user per month and rivals match it within weeks. UPI is free and commoditised; wallet, bill-pay and merchant QR carry the margin. Finance has cut the cashback budget by a third and wants a loyalty programme that survives the cut without paying for transactions the user would have made anyway. Repeat use, not registration, is the constraint.</p>
+    <p class="q"><strong>Q1.</strong> Loyalty beyond cashback?&nbsp; <strong>Q2.</strong> Prove incrementality.&nbsp; <strong>Q3.</strong> Effect on CLV?</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: loyalty ladder + holdout test</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="Paytm — the answer">
+  <div class="eyebrow">Unit 4 · model answer</div>
+  <h2>Paytm — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>Cashback rewards the one transaction Paytm already gets.</p>
+      <h3>Frame</h3><p>Loyalty ladder: points (breadth) → tier (frequency) → paid (intent) → experiential (advocacy).</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Points</strong> on bill-pay, recharge and merchant QR; cash moves to fee waivers. <span class="kpi">KPI: 1.4→2.2 categories</span></li>
+        <li><strong>Paid tier</strong> ₹99 a quarter with ₹250 assured value; Gold adds movie and travel perks. <span class="kpi">KPI: 25% enrol, 60% renew</span></li>
+        <li><strong>Holdout.</strong> Members vs matched non-members; lifespan 36→60 months at ₹70 monthly contribution. <span class="kpi">CLV ₹2,520 → ₹4,200</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>Mechanic is separated from proof.</li><li>Each rung buys a named behaviour.</li><li>CLV follows frequency, not spend.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Isn't the ₹99 tier just cashback?<br><strong>A:</strong> A fee self-selects; cashback pays everyone equally.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="BigBasket — the case">
+  <div class="eyebrow">Unit 4 · churn &amp; payback · New case 11</div>
+  <h2>BigBasket: 65% never come back</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> BigBasket retains 35% of monthly buyers, so 65% churn every month. Quick-commerce rivals deliver in ten minutes and match any discount within a week, so promotions now buy a single order rather than a habit. Average basket is ₹1,450; monthly contribution per customer is ₹180; blended CAC is ₹900. The board has one budget and two claimants — growth marketing and retention — and wants a split it can defend to investors. Repeat purchase, not acquisition, is now the binding constraint.</p>
+    <p class="q"><strong>Q1.</strong> Diagnose the churn.&nbsp; <strong>Q2.</strong> Four retention moves, each with a KPI.&nbsp; <strong>Q3.</strong> Split the budget.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: payback period</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="BigBasket — the answer">
+  <div class="eyebrow">Unit 4 · model answer</div>
+  <h2>BigBasket — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>The second order is missing; habit never forms.</p>
+      <h3>Frame</h3><p>Payback floor: ₹900 ÷ ₹180 = 5 months; a 3-month customer returns ₹540, losing ₹360.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Nudge</strong> the second order on day 14, not day 30. <span class="kpi">KPI: 30-day repeat 45%→55%</span></li>
+        <li><strong>Membership</strong> with free delivery above ₹500. <span class="kpi">KPI: 60% of revenue from members</span></li>
+        <li><strong>Staples depth</strong> — atta, oil, dairy. <span class="kpi">KPI: 8+ categories monthly</span></li>
+        <li><strong>Win-back</strong> at day 45, category-specific. <span class="kpi">KPI: 12% reactivation</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>One payback number settles the split.</li><li>Every move attacks the second order.</li><li>KPIs track frequency.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> Why not match ten-minute delivery?<br><strong>A:</strong> ₹180 cannot fund that fleet; we own the weekly basket.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span class="pill">Split: 65 retention / 35 acquisition</span><span class="pill">12 months: 2.4× CAC</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="Swiggy — the case">
+  <div class="eyebrow">Unit 4 · CSAT, NPS &amp; CLV · New case 12</div>
+  <h2>Swiggy: a good score, a worse promise</h2>
+  <div class="case-box">
+    <p><strong>The situation.</strong> Swiggy's CSAT is 78% and NPS is +12. Average delivery time has slipped from 31 to 38 minutes as order density grew faster than rider supply. Discount-led orders are 62% of the mix, up from 41% a year earlier. Contribution per order is ₹80, customers order 30 times a year, and blended CAC is ₹800. Growth wants a larger discount budget; the city team wants more riders; the board wants one metric to manage by. Trust in the delivery promise is quietly eroding.</p>
+    <p class="q"><strong>Q1.</strong> Which metric leads?&nbsp; <strong>Q2.</strong> Three fixes.&nbsp; <strong>Q3.</strong> Compute CLV:CAC.</p>
+  </div>
+  <div class="foot"><span class="pill">Time: 90 seconds</span><span class="pill">Framework: metric → fix → unit economics</span></div>
+</section>
+
+<section class="slide" data-part="3" data-unit="4" data-title="Swiggy — the answer">
+  <div class="eyebrow">Unit 4 · model answer</div>
+  <h2>Swiggy — how to answer it</h2>
+  <div class="cols">
+    <div>
+      <h3>Diagnose</h3><p>CSAT is inflated by discounts; NPS predicts repeat, so NPS leads.</p>
+      <h3>Frame</h3><p>Metric → operational fix → verdict: annual contribution ₹80×30 = ₹2,400 ÷ ₹800 CAC = 3:1.</p>
+      <h3>Act</h3>
+      <ul>
+        <li><strong>Cap</strong> discount depth; offers on top-20% restaurants only. <span class="kpi">KPI: 62%→45% discounted</span></li>
+        <li><strong>Fix</strong> the promise: zone batching caps, honest ETAs. <span class="kpi">KPI: 88% on-time, 34 min</span></li>
+        <li><strong>Protect</strong> the 4+ orders-a-month cohort. <span class="kpi">KPI: NPS +12→+20</span></li>
+      </ul>
+      <p class="small">3:1 is healthy. Falling means CAC up or life down — subsidies buying orders, not customers.</p>
+    </div>
+    <div>
+      <div class="card"><h3>Why it scores</h3><ul><li>The metric is tied to a mechanism.</li><li>Fixes match the slippage, not the symptom.</li><li>The ratio is a verdict, not decoration.</li></ul></div>
+      <div class="card alt"><h3>If they push back</h3><p><strong>Q:</strong> CSAT 78% looks healthy.<br><strong>A:</strong> It is surveyed after a discounted order; NPS predicts retention.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PART 3 CRAM ============ -->
+<section class="slide" data-part="4" data-title="Part 3 — Numbers sheet">
+  <div class="eyebrow">Part 3 · cram sheet</div>
+  <h2>Every formula on one page</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>Satisfaction</h3><p class="small"><strong>CSAT</strong> = satisfied responses ÷ valid responses × 100<br><strong>NPS</strong> = % promoters (9–10) − % detractors (0–6)<br><strong>CES</strong> = total ease ratings ÷ respondents</p></div>
+      <div class="card"><h3>Acquisition</h3><p class="small"><strong>CAC</strong> = total acquisition cost ÷ new paying customers<br>Include ads, salaries, commissions, tools, agency fees.</p></div>
+      <div class="card"><h3>Retention</h3><p class="small"><strong>Retention rate</strong> = customers retained ÷ customers at start × 100<br><strong>Churn</strong> = 100 − retention</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>CLV — three ways</h3><p class="small"><strong>Revenue:</strong> avg purchase × frequency × lifespan<br><strong>Profit:</strong> (AOV × orders × margin × lifespan) − retention costs<br><strong>Retention model:</strong> contribution ÷ (1 − retention rate)</p></div>
+      <div class="card teal"><h3>The ratio that decides everything</h3><p style="font-size:19px"><strong>CLV : CAC</strong><br>Above 1 = value-creating. Above 3 = room to spend. Below 1 = each customer destroys value.</p></div>
+      <div class="card alt"><h3>Payback</h3><p class="small"><strong>Payback months</strong> = CAC ÷ monthly contribution per customer. If payback exceeds expected lifespan, the unit economics fail.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-title="Part 3 — Frameworks sheet">
+  <div class="eyebrow">Part 3 · cram sheet</div>
+  <h2>The frameworks, in the order you use them</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>STP</h3><p class="small"><strong>Segment</strong> on geographic, demographic, psychographic, behavioural bases. A usable segment is measurable, accessible, substantial, differentiable, actionable, stable. <strong>Target</strong> undifferentiated, differentiated, niche, or micro. <strong>Position</strong> on a benefit, not a feature.</p></div>
+      <div class="card"><h3>Positioning statement</h3><p class="small">For <em>[who]</em> who <em>[need]</em>, <em>[brand]</em> is the <em>[category]</em> that <em>[benefit]</em>, because <em>[reason to believe]</em>.<br><strong>POP</strong> = table stakes. <strong>POD</strong> = why you, and it must be desired, deliverable, defensible.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Marketing mix</h3><p class="small"><strong>4Ps</strong> — Product, Price, Place, Promotion. For services add <strong>People, Process, Physical evidence</strong>. Every mix decision must be consistent with the position.</p></div>
+      <div class="card"><h3>USP test</h3><p class="small">Can a competitor say it too? If yes, it is not a USP. A USP names a benefit the target wants, that you can deliver, that rivals cannot easily copy.</p></div>
+      <div class="card alt"><h3>The one-line test</h3><p class="small">If you cannot fill “For … who … , we are the … that … because …” without hedging, you do not have a position yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-title="Part 3 — Digital sheet">
+  <div class="eyebrow">Part 3 · cram sheet</div>
+  <h2>Digital marketing in one screen</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>Funnel and channel jobs</h3><p class="small"><strong>Social</strong> = reach and proof.<br><strong>Content/SEO</strong> = capture intent.<br><strong>Email</strong> = convert and retain.<br><strong>Paid</strong> = accelerate what already works.</p></div>
+      <div class="card"><h3>SEO</h3><p class="small"><strong>On-page</strong>: intent, titles, structure, internal links.<br><strong>Off-page</strong>: backlinks, mentions, authority.<br><strong>Technical</strong>: speed, crawlability, mobile, schema.</p></div>
+      <div class="card"><h3>Content ladder</h3><p class="small">Reach content (short, shareable) → trust content (how-to, case study) → conversion content (demo, comparison, offer).</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Email lifecycle</h3><p class="small">Welcome → activation → nurture → conversion → onboarding → win-back. Behaviour-triggered beats scheduled.</p></div>
+      <div class="card"><h3>A/B test rules</h3><p class="small">One variable. A written hypothesis. A primary metric. Enough volume. A decision rule agreed before you start.</p></div>
+      <div class="card alt"><h3>Metrics that matter</h3><p class="small">CTR, conversion rate, CAC by channel, ROAS, activation rate, trial-to-paid, CLV:CAC. Vanity: impressions, likes, followers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-title="Part 3 — Sales sheet">
+  <div class="eyebrow">Part 3 · cram sheet</div>
+  <h2>Sales and negotiation</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>The seven stages</h3><p class="small">Prospecting → qualification → discovery → value/demo → proposal → negotiation → close and onboarding. Each stage has an exit criterion; skip one and the deal stalls later.</p></div>
+      <div class="card"><h3>Qualification</h3><p class="small"><strong>BANT</strong>: Budget, Authority, Need, Timeline.<br><strong>MEDDIC</strong>: Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, Champion.</p></div>
+      <div class="card"><h3>Discovery questions</h3><p class="small">Current state → where it breaks → cost of the gap → desired future → who signs off → what makes it a yes.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card teal"><h3>Negotiation</h3><p class="small"><strong>BATNA</strong> — your best alternative if you walk.<br><strong>ZOPA</strong> — the range where a deal exists.<br><strong>Trade, never concede.</strong><br>Separate the people from the problem. Argue from objective criteria.</p></div>
+      <div class="card"><h3>Closes</h3><p class="small">Assumptive, alternative, summary, direct. A trial close throughout: “How does this compare to what you use now?”</p></div>
+      <div class="card alt"><h3>Business development</h3><p class="small">Partnerships work when each side brings a capability the other cannot build cheaply: distribution, content, technology, or trust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="4" data-title="Part 3 — Worked numbers">
+  <div class="eyebrow">Part 3 · cram sheet</div>
+  <h2>Numbers you should be able to say</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>CSAT</h3><p class="small">160 satisfied out of 200 responses → 160 ÷ 200 × 100 = <strong>80%</strong>.</p></div>
+      <div class="card"><h3>NPS</h3><p class="small">300 promoters, 75 detractors, 500 responses → 60% − 15% = <strong>+45</strong>.</p></div>
+      <div class="card"><h3>CAC</h3><p class="small">₹75,000 spent, 150 new customers → 75,000 ÷ 150 = <strong>₹500</strong> per customer.</p></div>
+      <div class="card"><h3>CLV (revenue)</h3><p class="small">₹250 average purchase × 48 purchases a year × 2 years = <strong>₹24,000</strong>.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>CLV (profit)</h3><p class="small">₹1,000 × 60% margin × 24 months = ₹14,400 − ₹2,000 retention = <strong>₹12,400</strong>.</p></div>
+      <div class="card"><h3>CLV (retention model)</h3><p class="small">₹6,000 annual contribution, 80% retention → 6,000 ÷ 0.20 = <strong>₹30,000</strong>.</p></div>
+      <div class="card teal"><h3>CLV : CAC</h3><p class="small">₹15,000 ÷ ₹5,000 = <strong>3:1</strong>. Below 1:1 means acquisition destroys value.</p></div>
+      <div class="card alt"><h3>Payback</h3><p class="small">CAC ₹900, monthly contribution ₹180 → 900 ÷ 180 = <strong>5 months</strong>. A customer who leaves before month 5 loses money.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 4 RAPID FIRE ============ -->
+<section class="slide" data-part="5" data-title="Part 4 — Rapid fire, 1–10">
+  <div class="eyebrow">Part 4 · rapid fire</div>
+  <h2>Ten questions, ten one-liners</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>1 · What is segmentation?</h3><p class="small">Dividing a heterogeneous market into homogeneous groups that can be served profitably.</p></div>
+      <div class="card"><h3>2 · Segmentation vs targeting?</h3><p class="small">Segmentation describes the market; targeting chooses which part to serve.</p></div>
+      <div class="card"><h3>3 · What makes a segment usable?</h3><p class="small">Measurable, accessible, substantial, differentiable, actionable, stable.</p></div>
+      <div class="card"><h3>4 · POP vs POD?</h3><p class="small">POP is table stakes; POD is the reason to choose you. PODs must be desired, deliverable and defensible.</p></div>
+      <div class="card"><h3>5 · What is a USP?</h3><p class="small">A benefit the target wants, you can deliver, and rivals cannot easily copy.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>6 · Why the 4Ps?</h3><p class="small">They force consistency: product, price, place and promotion must all express the same position.</p></div>
+      <div class="card"><h3>7 · SEO in one line?</h3><p class="small">Earning unpaid search visibility through relevance, authority and technical health.</p></div>
+      <div class="card"><h3>8 · Why email still wins?</h3><p class="small">It is the only channel that knows what the customer did last, so it can be behaviour-triggered.</p></div>
+      <div class="card"><h3>9 · What is CAC?</h3><p class="small">Total acquisition cost divided by new paying customers — per paying customer, not per lead.</p></div>
+      <div class="card"><h3>10 · What is CLV?</h3><p class="small">The contribution a customer generates over the whole relationship, not the first order.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="5" data-title="Part 4 — Rapid fire, 11–20">
+  <div class="eyebrow">Part 4 · rapid fire</div>
+  <h2>Ten more, ten one-liners</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card"><h3>11 · CLV:CAC below 1?</h3><p class="small">Every new customer destroys value. Fix conversion or cut acquisition cost before scaling.</p></div>
+      <div class="card"><h3>12 · CSAT vs NPS?</h3><p class="small">CSAT measures this experience; NPS measures willingness to recommend.</p></div>
+      <div class="card"><h3>13 · When use CES?</h3><p class="small">When the problem is friction — checkout, complaint resolution, returns.</p></div>
+      <div class="card"><h3>14 · Retention vs loyalty programme?</h3><p class="small">Retention is the outcome; a loyalty programme is one tool. Fix the product before buying loyalty.</p></div>
+      <div class="card"><h3>15 · What is churn?</h3><p class="small">The share of customers who stop buying in a period. 100 − retention rate.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>16 · BATNA?</h3><p class="small">Your best alternative if this deal fails. It sets your negotiating power.</p></div>
+      <div class="card"><h3>17 · ZOPA?</h3><p class="small">The overlap between your minimum acceptable terms and their maximum.</p></div>
+      <div class="card"><h3>18 · Should you discount?</h3><p class="small">Only with a trade — term, scope, case study, or earlier payment.</p></div>
+      <div class="card"><h3>19 · What is an ICP?</h3><p class="small">A specific, qualified description of the account you can serve best — size, sector, trigger, buyer.</p></div>
+      <div class="card"><h3>20 · Why does activation matter?</h3><p class="small">It is the leading indicator of conversion. A trial that never activates will never pay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="5" data-title="Part 4 — The last ten minutes">
+  <div class="eyebrow">Part 4 · close</div>
+  <h2>The last ten minutes</h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="card teal"><h3>Say these five things once</h3><ul class="small">
+        <li>Diagnose → Frame → Act → Prove.</li>
+        <li>“The real problem is X, not the one the case names.”</li>
+        <li>“I'd measure it with …”</li>
+        <li>“The trade-off is …”</li>
+        <li>“CLV:CAC is …, so …”</li>
+      </ul></div>
+      <div class="card"><h3>If they interrupt</h3><p class="small">Stop, answer the question in one sentence, then say “coming back to the plan —”. You keep ownership of the structure.</p></div>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>Before you walk in</h3><ul class="small">
+        <li>Carry the formula sheet in your head, not your hand.</li>
+        <li>Have one Indian example ready per unit.</li>
+        <li>Know the difference between a symptom and a cause.</li>
+        <li>Decide your three strongest questions in advance.</li>
+      </ul></div>
+      <div class="card alt"><h3>Remember</h3><p class="small">They are testing whether you can think in public. A confident, structured answer with one number beats a perfect answer delivered hesitantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide cover" data-part="5" data-title="End">
+  <div class="mark">You're ready</div>
+  <h1>Diagnose.<br>Frame. Act. Prove.</h1>
+  <p class="sub">Four moves, any case.</p>
+  <div class="meta">
+    <div><b>Part 1</b>The 2025 paper, solved</div>
+    <div><b>Part 2</b>Twelve new cases</div>
+    <div><b>Part 3</b>Formulas and frameworks</div>
+    <div><b>Part 4</b>Twenty rapid answers</div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const bar = document.getElementById('bar');
+  const count = document.getElementById('count');
+  const tocPanel = document.getElementById('tocPanel');
+  const tocList = document.getElementById('tocList');
+  const PART_LABEL = {
+    0:'Start here',
+    1:'Part 0 · The answer engine',
+    2:'Part 1 · The 2025 paper, decoded',
+    3:'Part 2 · Twelve new cases',
+    4:'Part 3 · Cram sheet',
+    5:'Part 4 · Rapid fire'
+  };
+  let i = 0;
+
+  const mq = window.matchMedia('(max-width: 820px), (max-height: 500px)');
+  const isPhone = () => mq.matches;
+
+  function fit(){
+    if(isPhone()){ deck.style.transform = 'none'; return; }
+    const s = Math.min(window.innerWidth/1280, window.innerHeight/720);
+    deck.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  if(mq.addEventListener) mq.addEventListener('change', fit);
+  fit();
+
+  function titleOf(sl){
+    return sl.dataset.title || (sl.querySelector('h2') ? sl.querySelector('h2').textContent : 'Slide');
+  }
+
+  function show(n, push){
+    n = Math.max(0, Math.min(slides.length-1, n));
+    slides[i].classList.remove('active');
+    slides[i].setAttribute('aria-hidden','true');
+    i = n;
+    slides[i].classList.add('active');
+    slides[i].removeAttribute('aria-hidden');
+    count.textContent = (i+1) + ' / ' + slides.length;
+    bar.style.width = ((i+1)/slides.length*100) + '%';
+    if(isPhone()) window.scrollTo(0,0);
+    if(push !== false){ history.replaceState(null,'','#'+(i+1)); }
+  }
+
+  document.getElementById('next').onclick = () => show(i+1);
+  document.getElementById('prev').onclick = () => show(i-1);
+
+  function buildToc(){
+    const groups = {};
+    slides.forEach((sl, idx) => {
+      const p = sl.dataset.part || '0';
+      (groups[p] = groups[p] || []).push({idx, title: titleOf(sl)});
+    });
+    tocList.innerHTML = '';
+    Object.keys(groups).sort((a,b)=>a-b).forEach(p => {
+      const g = document.createElement('div');
+      g.className = 'toc-group';
+      const h = document.createElement('h3');
+      h.textContent = PART_LABEL[p] || ('Part ' + p);
+      g.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'toc-grid';
+      groups[p].forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'toc-item';
+        b.innerHTML = '<i>' + (item.idx+1) + '</i><span></span>';
+        b.querySelector('span').textContent = item.title;
+        b.onclick = () => { tocPanel.classList.remove('open'); show(item.idx); };
+        grid.appendChild(b);
+      });
+      g.appendChild(grid);
+      tocList.appendChild(g);
+    });
+  }
+  function toggleToc(force){
+    const open = force !== undefined ? force : !tocPanel.classList.contains('open');
+    tocPanel.classList.toggle('open', open);
+  }
+  document.getElementById('toc').onclick = () => toggleToc();
+  document.getElementById('tocClose').onclick = () => toggleToc(false);
+
+  window.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ toggleToc(false); return; }
+    if(e.key === 'c' || e.key === 'C' || e.key === 'o' || e.key === 'O'){ e.preventDefault(); toggleToc(); return; }
+    if(e.key === 'p' || e.key === 'P'){ e.preventDefault(); window.print(); return; }
+    if(tocPanel.classList.contains('open')) return;
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); show(i+1); }
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); show(i-1); }
+    else if(e.key === 'Home'){ e.preventDefault(); show(0); }
+    else if(e.key === 'End'){ e.preventDefault(); show(slides.length-1); }
+  });
+
+  let tx = null, ty = null;
+  window.addEventListener('touchstart', e => {
+    tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+  }, {passive:true});
+  window.addEventListener('touchend', e => {
+    if(tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    /* horizontal-dominant flicks only — vertical swipes belong to page scrolling */
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) show(i + (dx < 0 ? 1 : -1));
+    tx = null; ty = null;
+  }, {passive:true});
+
+  const hint = document.getElementById('hint');
+  if(hint){ setTimeout(()=>{ hint.style.opacity = '0'; }, 7000); }
+
+  const start = parseInt((location.hash || '').replace('#',''), 10);
+  buildToc();
+  show(Number.isFinite(start) && start > 0 ? start-1 : 0, false);
+  window.addEventListener('hashchange', () => {
+    const n = parseInt((location.hash || '').replace('#',''), 10);
+    if(Number.isFinite(n) && n-1 !== i) show(n-1, false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,4 @@
-# Assignment – 1 Solutions: Software Process Models
-
 ---
-
 ## 1. Waterfall Model
 
 **Explanation:**

@@ -1,0 +1,63 @@
+<section class="chapter" id="svm" data-title="6 · Support Vector Machine" data-time="24 min">
+  <h2>6 — Support Vector Machine (SVM)</h2>
+  <p class="lead">SVM chooses the separating hyperplane with the largest margin. Only the closest points — the support vectors — determine it. The viva usually asks what they are, what C does, and how kernels work.</p>
+
+  <h3>6.1 The geometry</h3>
+  <div class="formula">
+    Hyperplane: wᵀx + b = 0<br>
+    Distance from a point to the hyperplane: |wᵀx + b| / ‖w‖<br>
+    Margin band width: 2 / ‖w‖<br>
+    Hard margin: min ½‖w‖² s.t. yᵢ(wᵀxᵢ + b) ≥ 1<br>
+    Soft margin: min ½‖w‖² + C Σᵢ ξᵢ, s.t. yᵢ(wᵀxᵢ + b) ≥ 1 − ξᵢ, ξᵢ ≥ 0
+  </div>
+  <p><strong>Support vectors</strong> are the training points that lie on the margin (or violate it in the soft-margin case). They alone determine <code>w</code> and <code>b</code>; remove a distant point and the boundary does not change.</p>
+  <p><strong>Why maximise the margin:</strong> a wider band gives more room for unseen points and usually lower generalisation error. The solution is determined by the hardest points, not the easy ones.</p>
+
+  <h3>6.2 Hard margin vs soft margin</h3>
+  <table>
+    <thead><tr><th></th><th>Hard margin</th><th>Soft margin</th></tr></thead>
+    <tbody>
+      <tr><td>Assumption</td><td>Data are perfectly separable</td><td>Some violations are allowed</td></tr>
+      <tr><td>Constraints</td><td>All points satisfy yᵢ(wᵀxᵢ+b) ≥ 1</td><td>Slack ξᵢ permits violations</td></tr>
+      <tr><td>Risk</td><td>Overfits noise; no solution if classes overlap</td><td>Trade-off controlled by C</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Role of C:</strong></p>
+  <ul>
+    <li><strong>C large:</strong> violations are expensive → narrower margin, fewer training errors, higher variance.</li>
+    <li><strong>C small:</strong> violations are cheap → wider, smoother margin, more bias.</li>
+  </ul>
+
+  <h3>6.3 Kernels</h3>
+  <div class="formula">
+    Linear: K(x,z) = xᵀz<br>
+    Polynomial: K(x,z) = (xᵀz + c)ᵈ<br>
+    RBF: K(x,z) = exp(−γ‖x−z‖²)
+  </div>
+  <p>A kernel computes the inner product in a higher-dimensional feature space without explicitly mapping the points there — the <strong>kernel trick</strong>. This lets SVM draw nonlinear boundaries while still solving a linear problem in the mapped space. RBF’s γ controls locality: large γ = tighter, more wiggly boundary; small γ = smoother.</p>
+
+  <h3>6.4 A small margin calculation</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> a linear SVM with <code>w = (1, 1)</code>. Then <code>‖w‖ = √2</code>.</p>
+    <div class="formula">
+      Margin width = 2/‖w‖ = 2/√2 = √2 ≈ <strong>1.414</strong><br>
+      Distance from the hyperplane to either supporting line = 1/‖w‖ = 1/√2 ≈ 0.707
+    </div>
+    <div class="answer">The full band is 2/‖w‖ = √2; each support vector sits 1/‖w‖ from the central hyperplane.</div>
+    <p><strong>If asked to identify support vectors from a diagram:</strong> pick the points closest to the boundary on both sides; the margin is the gap between the two lines through them.</p>
+  </div>
+
+  <h3>6.5 Viva answers</h3>
+  <details class="qa star"><summary>What are support vectors and why do they matter?</summary><div class="ans">They are the training points closest to the separating hyperplane, lying on the margin. The hyperplane is determined only by them; other points can be removed without changing the boundary.</div></details>
+  <details class="qa star"><summary>What happens when C increases?</summary><div class="ans">The penalty for margin violations increases, so the model tolerates fewer training errors. The margin narrows, fitting the training data more closely — lower bias, higher variance.</div></details>
+  <details class="qa"><summary>What is the kernel trick?</summary><div class="ans">A kernel computes the inner product between points in a high-dimensional feature space without explicitly transforming them. SVM can then find a linear boundary in that space, which is nonlinear in the original space.</div></details>
+  <details class="qa"><summary>Why scale features before SVM?</summary><div class="ans">The margin and the distance calculations depend on the feature scales. An unscaled large-range feature dominates w, so the boundary is effectively determined by that feature.</div></details>
+  <details class="qa"><summary>Hard margin or soft margin for real data?</summary><div class="ans">Soft margin. Real data are rarely perfectly separable and contain noise/outliers; hard margin either fails or overfits. C controls how much violation is tolerated.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> saying “the margin is the distance from the hyperplane to a support vector”. That distance is <code>1/‖w‖</code>; the full margin band between the two supporting hyperplanes is <code>2/‖w‖</code>.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 7 minutes</h4>
+    <p>Close the page. Draw a hyperplane, two supporting lines, and mark the support vectors. Write the margin width, the hard-margin objective, and the effect of large vs small C. Say the kernel trick in one sentence.</p>
+  </div>
+</section>

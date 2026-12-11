@@ -1,0 +1,201 @@
+<section class="chapter" id="practicals" data-title="Practicals — 11 Official Experiments" data-time="10 min">
+  <h2>Practicals — 11 Official Experiments</h2>
+  <p class="lead">Eleven experiments, one pattern: load → inspect → split → fit preprocessing on train → tune with CV → predict once → report. For each experiment below: the core call, what to tune, what to report, two viva questions and the classic mistake.</p>
+
+  <div class="callout tip"><strong>Golden rule:</strong> anything that learns from data (scaler, imputer, encoder, PCA, feature selector) is fitted on <em>training</em> data only, then applied to test. Use a <code>Pipeline</code> and this happens automatically inside cross-validation.</div>
+
+  <h3>1. Naïve Bayes Classifier — classify by posterior probability under a conditional-independence assumption</h3>
+  <div class="formula"><pre>from sklearn.naive_bayes import GaussianNB
+from sklearn.model_selection import train_test_split
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+model = GaussianNB(var_smoothing=1e-9).fit(X_tr, y_tr)
+y_pred = model.predict(X_te)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">var_smoothing</span> (GaussianNB) · <span class="pill">alpha</span> (MultinomialNB Laplace smoothing) · <span class="pill">fit_prior</span>. Use <code>MultinomialNB</code> for counts, <code>GaussianNB</code> for continuous features, <code>BernoulliNB</code> for binary features.</p>
+  <p><strong>Report:</strong> accuracy, macro precision/recall/F1, confusion matrix; ROC-AUC for binary. For text, macro-F1 matters more than accuracy.</p>
+  <details class="qa"><summary>Why is it called “naïve”?</summary><div class="ans">It assumes every feature is conditionally independent given the class, so P(X|C) becomes a product of one-dimensional likelihoods. That is almost never true, but the argmax class is often still correct — especially for text with many weak features.</div></details>
+  <details class="qa"><summary>What is the zero-frequency problem, and how is it fixed?</summary><div class="ans">A feature value never seen with a class gives likelihood zero, wiping out the whole posterior. Add-one (Laplace) smoothing with <code>alpha=1</code> fixes MultinomialNB; <code>var_smoothing</code> adds a small variance floor in GaussianNB.</div></details>
+  <div class="trap"><strong>Trap:</strong> fitting <code>CountVectorizer</code>/<code>TfidfVectorizer</code> on the entire corpus before splitting. The vocabulary and IDF weights then encode test documents — leakage. Fit the vectoriser on <code>X_train</code> only (or inside a Pipeline).</div>
+
+  <h3>2. Simple and Multiple Linear Regression — predict a continuous target as a linear combination of features</h3>
+  <div class="formula"><pre>from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+model = LinearRegression(fit_intercept=True).fit(X_train, y_train)
+pred = model.predict(X_test)
+rmse = mean_squared_error(y_test, pred) ** 0.5</pre></div>
+  <p><strong>Hyperparameters:</strong> none to tune; <span class="pill">fit_intercept</span> and <span class="pill">positive</span> are the only choices. Simple regression = one feature; multiple = two or more. Scaling is not required for fitting, but needed to compare coefficients.</p>
+  <p><strong>Report:</strong> MSE, RMSE, MAE and R²; for multiple regression also adjusted R². Add a residual plot, not just a number.</p>
+  <details class="qa"><summary>What does R² mean, and can it be negative?</summary><div class="ans">R² is the fraction of variance in y explained by the model: 1 − SS<sub>res</sub>/SS<sub>tot</sub>. It is 0 for predicting the mean, and can go negative on test data when the model is worse than the mean baseline.</div></details>
+  <details class="qa"><summary>Why use adjusted R² for multiple regression?</summary><div class="ans">R² never falls when a predictor is added, even a useless one. Adjusted R² penalises the count: 1 − (1−R²)(n−1)/(n−p−1), so it can drop when a new feature does not earn its place.</div></details>
+  <div class="trap"><strong>Trap:</strong> reporting a high R² as proof of a good model. Residual curvature, heteroscedasticity, outliers and multicollinearity all hide behind one number — inspect residuals and VIF, and do not read coefficients as causation.</div>
+
+  <h3>3. Polynomial Regression — capture curvature by adding powers and interactions, still fitted by least squares</h3>
+  <div class="formula"><pre>from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import make_pipeline
+from sklearn.linear_model import LinearRegression
+model = make_pipeline(PolynomialFeatures(degree=2, include_bias=False), LinearRegression())
+model.fit(X_train, y_train)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">degree</span> (the one that matters), <span class="pill">include_bias</span> (keep <code>False</code> when the final model has an intercept), <span class="pill">interaction_only</span>. Tune degree by cross-validation, never by training R².</p>
+  <p><strong>Report:</strong> RMSE, MAE, R² on test; compare degrees 1–4 with mean CV RMSE ± standard deviation.</p>
+  <details class="qa"><summary>Is polynomial regression a non-linear model?</summary><div class="ans">The fitted curve is non-linear in x, but the model is linear in its coefficients, so it is still solved by ordinary least squares. “Linear model” refers to linearity in parameters, not in the features.</div></details>
+  <details class="qa"><summary>How do you choose the degree?</summary><div class="ans">k-fold CV on the training set: pick the degree with the best mean validation error, preferring the simpler model when scores are within one standard deviation. High degrees oscillate at the edges and extrapolate wildly.</div></details>
+  <div class="trap"><strong>Trap:</strong> choosing the degree because training R² is highest. It rises monotonically with degree while test error eventually explodes — that is overfitting, and the fix is CV plus a complexity cap.</div>
+
+  <h3>4. Lasso and Ridge Regression — regularised linear models that shrink coefficients</h3>
+  <div class="formula"><pre>import numpy as np
+from sklearn.linear_model import LassoCV, RidgeCV
+lasso = LassoCV(alphas=np.logspace(-3, 2, 50), cv=5).fit(X_train_sc, y_train)
+ridge = RidgeCV(alphas=np.logspace(-3, 2, 50), cv=5).fit(X_train_sc, y_train)
+print(lasso.coef_, ridge.coef_)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">alpha</span> (λ, strength — larger means more shrinkage), <span class="pill">max_iter</span>, <span class="pill">fit_intercept</span>. Lasso adds an L1 penalty Σ|w|; ridge adds L2 Σw². LassoCV/RidgeCV choose alpha by internal CV.</p>
+  <p><strong>Report:</strong> RMSE, MAE, R²; for lasso also the number of non-zero coefficients (the selected features).</p>
+  <details class="qa"><summary>Lasso versus ridge — when do you use which?</summary><div class="ans">Lasso (L1) drives some coefficients exactly to zero, so it doubles as feature selection and suits many irrelevant features. Ridge (L2) shrinks all coefficients smoothly, handles correlated predictors by sharing weight, and never zeroes them.</div></details>
+  <details class="qa"><summary>Why does lasso produce exact zeros?</summary><div class="ans">The L1 constraint region is a diamond with corners on the axes; the loss contour often first touches a corner, where one or more coefficients are exactly zero. The L2 region is a circle with no corners, so coefficients shrink but stay non-zero.</div></details>
+  <div class="trap"><strong>Trap:</strong> running lasso/ridge on unscaled features. The penalty is on coefficient size, so a feature measured in rupees and one measured in fractions are penalised unequally and alpha becomes meaningless — standardise first. sklearn does not penalise the intercept; keep <code>fit_intercept=True</code> unless you deliberately want a line through the origin.</div>
+
+  <h3>5. Logistic Regression — probabilistic linear classifier via the sigmoid (or softmax)</h3>
+  <div class="formula"><pre>from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, roc_auc_score
+model = LogisticRegression(C=1.0, penalty="l2", max_iter=1000).fit(X_train_sc, y_train)
+proba = model.predict_proba(X_test)[:, 1]
+print(classification_report(y_test, model.predict(X_test)))</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">C</span> (inverse regularisation: small C = strong), <span class="pill">penalty</span> (l1/l2/elasticnet), <span class="pill">solver</span> (lbfgs, saga for L1), <span class="pill">class_weight="balanced"</span>.</p>
+  <p><strong>Report:</strong> accuracy, precision, recall, F1, confusion matrix, ROC-AUC; state the decision threshold used.</p>
+  <details class="qa"><summary>Why not use linear regression for a 0/1 target?</summary><div class="ans">Its output is unbounded and does not estimate a probability, and least squares on 0/1 targets violates the error assumptions. Logistic regression uses the sigmoid to stay in (0,1) and fits by maximum likelihood (cross-entropy).</div></details>
+  <details class="qa"><summary>What does C control, and can the threshold be changed?</summary><div class="ans">C = 1/λ: small C means strong regularisation and a simpler boundary; large C fits the training data more closely. <code>predict()</code> uses 0.5, but <code>predict_proba()</code> lets you lower it to buy recall, or raise it to buy precision.</div></details>
+  <div class="trap"><strong>Trap:</strong> judging an imbalanced classifier by accuracy at the default 0.5 threshold. A 95%-negative dataset gives 95% accuracy by predicting “negative” always — report precision/recall/F1, ROC-AUC or PR-AUC, and justify the threshold.</div>
+
+  <h3>6. Artificial Neural Network (MLP) — learn a non-linear function with stacked weighted sums and activations</h3>
+  <div class="formula"><pre>from sklearn.neural_network import MLPClassifier
+model = MLPClassifier(hidden_layer_sizes=(64, 32), activation="relu", alpha=1e-4,
+                      max_iter=500, early_stopping=True, random_state=42)
+model.fit(X_train_sc, y_train)
+y_pred = model.predict(X_test_sc)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">hidden_layer_sizes</span>, <span class="pill">activation</span> (relu/tanh), <span class="pill">alpha</span> (L2), <span class="pill">learning_rate_init</span>, <span class="pill">batch_size</span>, <span class="pill">max_iter</span>, <span class="pill">early_stopping</span>.</p>
+  <p><strong>Report:</strong> accuracy, macro-F1, confusion matrix; show the training/validation loss curve. For regression (<code>MLPRegressor</code>): RMSE and R².</p>
+  <details class="qa"><summary>Why is feature scaling mandatory for an MLP?</summary><div class="ans">Gradient descent is ill-conditioned when features have very different ranges: large-scale inputs dominate the gradients, saturate activations and make convergence slow or unstable. Standardising puts all weights on a comparable footing.</div></details>
+  <details class="qa"><summary>What does early stopping do?</summary><div class="ans">It holds out a validation fraction of the training data, checks validation loss each epoch, stops when it stops improving and restores the best weights. It is regularisation against overfitting, and it never touches the test set.</div></details>
+  <div class="trap"><strong>Trap:</strong> quoting training accuracy, or tuning epochs on the test set. A flexible network can reach ~100% on training data while generalising poorly — read the loss curve and report held-out metrics only.</div>
+
+  <h3>7. k-NN Classifier — classify by the majority vote of the k nearest training points</h3>
+  <div class="formula"><pre>from sklearn.neighbors import KNeighborsClassifier
+model = KNeighborsClassifier(n_neighbors=5, weights="distance", metric="minkowski")
+model.fit(X_train_sc, y_train)
+y_pred = model.predict(X_test_sc)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">n_neighbors</span> (k), <span class="pill">weights</span> (uniform/distance), <span class="pill">metric</span> (euclidean/manhattan), <span class="pill">p</span> (Minkowski order). Tune k over odd values, e.g. 3–15, by CV.</p>
+  <p><strong>Report:</strong> accuracy, macro-F1, confusion matrix; an accuracy-versus-k plot makes the choice of k defensible.</p>
+  <details class="qa"><summary>What happens at very small and very large k?</summary><div class="ans">Small k gives a jagged boundary, low bias and high variance — k=1 has zero training error and memorises noise. Large k smooths the boundary, raising bias until it underfits. Choose k by cross-validation; use an odd k for binary problems to avoid ties.</div></details>
+  <details class="qa"><summary>Why is k-NN called a lazy learner?</summary><div class="ans">It estimates no parameters at fit time — it simply stores the training set. All computation happens at prediction, costing roughly O(n·d) per query, which is why it scales badly to large n and high d.</div></details>
+  <div class="trap"><strong>Trap:</strong> skipping scaling. Euclidean distance is unit-dependent, so a feature in thousands drowns out one in decimals — standardise first. Also, distance concentration in high dimensions means k-NN quietly degrades there.</div>
+
+  <h3>8. Decision Tree Classification — recursive axis-aligned splits that reduce impurity</h3>
+  <div class="formula"><pre>from sklearn.tree import DecisionTreeClassifier
+model = DecisionTreeClassifier(criterion="gini", max_depth=4,
+                               min_samples_leaf=5, random_state=42)
+model.fit(X_train, y_train)   # no scaling needed
+y_pred = model.predict(X_test)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">criterion</span> (gini/entropy), <span class="pill">max_depth</span>, <span class="pill">min_samples_split</span>, <span class="pill">min_samples_leaf</span>, <span class="pill">max_features</span>, <span class="pill">ccp_alpha</span> (post-pruning).</p>
+  <p><strong>Report:</strong> accuracy, macro-F1, confusion matrix; tree depth and leaf count; feature importances with a caveat.</p>
+  <details class="qa"><summary>Gini versus entropy — does it matter?</summary><div class="ans">Gini = 1 − Σp² and entropy = −Σp log₂p both measure node impurity; Gini avoids the logarithm and is slightly cheaper. They usually build similar trees, so the choice is rarely the difference between good and bad.</div></details>
+  <details class="qa"><summary>Why does an unpruned tree overfit?</summary><div class="ans">It keeps splitting until leaves are pure, so it memorises noise and has high variance. Limit <code>max_depth</code>, raise <code>min_samples_leaf</code>, or prune with <code>ccp_alpha</code>; a random forest averages many trees to cut that variance.</div></details>
+  <div class="trap"><strong>Trap:</strong> admiring 100% training accuracy from a fully grown tree. Report test/CV accuracy, and remember impurity-based feature importance is biased towards high-cardinality features and unreliable with correlated predictors.</div>
+
+  <h3>9. SVM Classification — maximum-margin separator, non-linear via the kernel trick</h3>
+  <div class="formula"><pre>from sklearn.svm import SVC
+model = SVC(kernel="rbf", C=1.0, gamma="scale", probability=True)
+model.fit(X_train_sc, y_train)
+y_pred = model.predict(X_test_sc)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">C</span> (margin versus violations), <span class="pill">kernel</span> (linear/rbf/poly), <span class="pill">gamma</span> (rbf width), <span class="pill">degree</span> (poly), <span class="pill">class_weight</span>.</p>
+  <p><strong>Report:</strong> accuracy, precision/recall/F1, confusion matrix, ROC-AUC; number of support vectors if asked.</p>
+  <details class="qa"><summary>What does C control in an SVM?</summary><div class="ans">The trade-off between a wide margin and training violations. Large C penalises misclassification heavily — narrow margin, low bias, high variance; small C allows more violations — wider margin, more regularised.</div></details>
+  <details class="qa"><summary>What is the kernel trick, and what is a support vector?</summary><div class="ans">The kernel computes inner products in a higher-dimensional space without explicitly mapping points, e.g. RBF K(x,z) = exp(−γ‖x−z‖²). Support vectors are the training points on or inside the margin; only they determine the boundary.</div></details>
+  <div class="trap"><strong>Trap:</strong> feeding unscaled data to an RBF SVM. gamma sits in squared-distance units, so one large-range feature dominates the kernel and the model degenerates. Also, <code>predict_proba</code> needs <code>probability=True</code>, which is slow and internally cross-validated.</div>
+
+  <h3>10. K-means Clustering — partition points into k compact clusters by minimising within-cluster SSE</h3>
+  <div class="formula"><pre>from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+model = KMeans(n_clusters=3, init="k-means++", n_init=10, random_state=42)
+labels = model.fit_predict(X_scaled)
+print(model.inertia_, silhouette_score(X_scaled, labels))</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">n_clusters</span> (k), <span class="pill">init</span> (k-means++), <span class="pill">n_init</span>, <span class="pill">max_iter</span>, <span class="pill">tol</span>.</p>
+  <p><strong>Report:</strong> inertia (SSE) with an elbow plot, silhouette score (−1 to 1), cluster sizes and a qualitative description of each cluster. There are no true labels to score against.</p>
+  <details class="qa"><summary>How do you choose k without labels?</summary><div class="ans">Plot inertia against k and look for the elbow where improvement flattens, then confirm with silhouette score and domain interpretability. Never pick k just because a metric is highest — a 2-cluster solution often scores well trivially.</div></details>
+  <details class="qa"><summary>Does k-means find the global optimum?</summary><div class="ans">No. Alternating assignment and centroid updates decreases inertia monotonically but stops at a local minimum dependent on initialisation. k-means++ spreads the seeds, and <code>n_init</code> restarts are compared, keeping the best inertia.</div></details>
+  <div class="trap"><strong>Trap:</strong> clustering unscaled features, where one unit dominates the distance, or choosing k from the elbow alone. Also do not present cluster IDs as ground-truth classes — label 0 in one run may be label 2 in the next.</div>
+
+  <h3>11. Hierarchical Clustering — agglomerative merging whose dendrogram shows nested structure</h3>
+  <div class="formula"><pre>from scipy.cluster.hierarchy import linkage, dendrogram
+from sklearn.cluster import AgglomerativeClustering
+Z = linkage(X_scaled, method="ward")
+model = AgglomerativeClustering(n_clusters=3, linkage="ward")
+labels = model.fit_predict(X_scaled)</pre></div>
+  <p><strong>Hyperparameters:</strong> <span class="pill">linkage</span> (ward/complete/average/single), <span class="pill">metric</span> (euclidean for ward), <span class="pill">n_clusters</span> or <span class="pill">distance_threshold</span>.</p>
+  <p><strong>Report:</strong> dendrogram with the cut height marked, silhouette score, cluster sizes and a qualitative description; optionally the cophenetic correlation.</p>
+  <details class="qa"><summary>Ward versus single linkage?</summary><div class="ans">Ward merges the pair that increases within-cluster variance least, giving compact, balanced clusters. Single linkage uses the closest pair, so a thin chain of points can bridge two clusters (chaining); complete linkage uses the farthest pair and prefers tight clusters.</div></details>
+  <details class="qa"><summary>How do you decide the number of clusters here?</summary><div class="ans">Cut the dendrogram where the largest vertical gap (longest link) occurs, then validate that cut with silhouette score and interpretability. The height, not the leaf order, carries the information.</div></details>
+  <div class="trap"><strong>Trap:</strong> reading the dendrogram left-to-right as meaningful order — leaf order is arbitrary and can flip. Also avoid single linkage on noisy data (chaining) and forgetting to scale before computing distances.</div>
+
+  <h3>The universal lab-viva script</h3>
+  <p>Eight sentences that answer “explain your practical” for any of the eleven experiments. Adapt the nouns; keep the order.</p>
+  <ol>
+    <li><strong>Dataset.</strong> “I used the public [name] dataset from [UCI / Kaggle / built-in], with n rows and d columns; the target is [column].”</li>
+    <li><strong>Inspect.</strong> Check <code>shape</code>, dtypes, <code>describe()</code>, missing values and class balance before touching the model.</li>
+    <li><strong>Clean and encode.</strong> Impute missing values (median/mode), encode categoricals (one-hot or ordinal), flag or cap outliers; justify every choice.</li>
+    <li><strong>Split first.</strong> <code>train_test_split(test_size=0.2, stratify=y, random_state=42)</code>; keep the test set untouched until the end.</li>
+    <li><strong>Fit transforms on train only.</strong> Imputer, encoder, scaler, selector and PCA are fitted on <code>X_train</code> and applied to <code>X_test</code> — put them in a Pipeline.</li>
+    <li><strong>Train and tune.</strong> Run k-fold CV (typically 5-fold) with <code>GridSearchCV</code> on the training set; report the best parameters and mean CV score ± standard deviation.</li>
+    <li><strong>Predict once on test.</strong> Compute the task-appropriate metrics and a confusion matrix; do not go back and re-tune after seeing test results.</li>
+    <li><strong>Report and limit.</strong> State dataset, split, model, best CV score, test score, and one honest limitation — small sample, class imbalance, no temporal split, or correlation isn’t causation.</li>
+  </ol>
+
+  <h3>Know your own practical's numbers</h3>
+  <p>Examiners ask “what were <em>your</em> numbers?” — a memorised checklist beats a vague answer. Fill this in for your own submission.</p>
+  <div class="grid2">
+    <ul>
+      <li>☐ Dataset name and source</li>
+      <li>☐ Rows × columns</li>
+      <li>☐ Target column and task type</li>
+      <li>☐ Missing values: which columns, how handled</li>
+      <li>☐ Train/test ratio and random seed</li>
+    </ul>
+    <ul>
+      <li>☐ Model and the hyperparameters you set</li>
+      <li>☐ Best CV score (metric + mean ± sd)</li>
+      <li>☐ Test metric (same metric, one number)</li>
+      <li>☐ One limitation and one improvement</li>
+    </ul>
+  </div>
+
+  <h3>Python recall table</h3>
+  <p>All calls below are from <code>sklearn</code> except the last, which is from <code>scipy.cluster.hierarchy</code>. Write them from memory until they are automatic.</p>
+  <table>
+    <thead><tr><th>Task</th><th>Exact call</th><th>Remember</th></tr></thead>
+    <tbody>
+      <tr><td>Split</td><td><code>train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)</code></td><td>Stratify for classification</td></tr>
+      <tr><td>Scale</td><td><code>StandardScaler().fit(X_train)</code>, then transform train and test</td><td>Never fit on test</td></tr>
+      <tr><td>Cross-validate</td><td><code>cross_val_score(pipe, X_train, y_train, cv=5, scoring="f1_macro")</code></td><td>Score on train only</td></tr>
+      <tr><td>Tune</td><td><code>GridSearchCV(pipe, grid, cv=5, scoring="accuracy", n_jobs=-1)</code></td><td>Read <code>best_params_</code>, <code>best_score_</code></td></tr>
+      <tr><td>Confusion matrix</td><td><code>confusion_matrix(y_test, y_pred)</code></td><td>Rows = actual, columns = predicted</td></tr>
+      <tr><td>Full report</td><td><code>classification_report(y_test, y_pred, digits=3)</code></td><td>Per-class precision/recall/F1</td></tr>
+      <tr><td>ROC-AUC</td><td><code>roc_auc_score(y_test, model.predict_proba(X_test)[:, 1])</code></td><td>Positive-class column only</td></tr>
+      <tr><td>MSE</td><td><code>mean_squared_error(y_test, y_pred)</code></td><td>RMSE = <code>np.sqrt(...)</code></td></tr>
+      <tr><td>R²</td><td><code>r2_score(y_test, y_pred)</code></td><td>Can be negative on test</td></tr>
+      <tr><td>PCA</td><td><code>PCA(n_components=0.95).fit(X_train)</code></td><td>Variance retained, not labels</td></tr>
+      <tr><td>Silhouette</td><td><code>silhouette_score(X_scaled, labels)</code></td><td>Needs 2 ≤ k ≤ n−1</td></tr>
+      <tr><td>Dendrogram</td><td><code>dendrogram(linkage(X_scaled, method="ward"))</code></td><td>Cut at the longest link</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout exam">
+    <strong>Six practical traps that cost marks</strong>
+    <ol>
+      <li><strong>Scaling/imputing/PCA before the split</strong> — test information leaks into training. Fit every transform on train only; use a Pipeline.</li>
+      <li><strong>Tuning or early-stopping on the test set</strong> — the test set stops being a held-out estimate. Tune with CV, touch test once.</li>
+      <li><strong>Reporting accuracy on imbalanced data</strong> — a majority-class predictor can look excellent. Use precision, recall, F1, confusion matrix and ROC/PR-AUC.</li>
+      <li><strong>Regularising unscaled features, or penalising the intercept</strong> — alpha is meaningless across units; standardise. sklearn fits an unpenalised intercept when <code>fit_intercept=True</code>; set it to <code>False</code> only to force a line through the origin.</li>
+      <li><strong>Calling PCA “feature selection”</strong> — it is an unsupervised linear transformation; components are mixtures, not original features, and it ignores the target.</li>
+      <li><strong>k-means without scaling or with an arbitrary k</strong> — one unit dominates the distance; justify k with elbow, silhouette and interpretability.</li>
+    </ol>
+  </div>
+
+  <div class="handnote"><strong>5-minute hand-note task:</strong> Close the page. For any 3 experiments, write dataset → preprocess → model → metric → one trap from memory. Then reopen and check only what you missed.</div>
+</section>

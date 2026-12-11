@@ -1,0 +1,7 @@
+apple
+banana
+cherry
+dog
+elephant
+fox
+grape

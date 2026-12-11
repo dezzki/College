@@ -1,0 +1,35 @@
+==> q1.py <==
+#naivebayes
+
+==> q2.py <==
+#simple linear regression with train test split
+
+==> q3.py <==
+#multiple_linearregression
+
+==> q4.py <==
+#polynomial regression with train test split
+
+==> q5.py <==
+#lasso
+
+==> q6.py <==
+#logistic regression
+
+==> q7.py <==
+#neural_networks
+
+==> q8.py <==
+#knn
+
+==> q9.py <==
+#decision tree classification
+
+==> q10.py <==
+#svm
+
+==> q11.py <==
+#kmeans clustering
+
+==> q12.py <==
+#hierarchical_clustering

@@ -1,0 +1,50 @@
+<section class="chapter" id="final" data-title="Final Recall — 10 Topics on One Page" data-time="8 min">
+  <h2>Final Recall — All 10 Topics on One Page</h2>
+  <p class="lead">If you remember one page from this sprint, remember this table. Cover the right side and reconstruct it aloud.</p>
+
+  <table>
+    <thead><tr><th>Topic</th><th>Core idea / assumption</th><th>Key formula</th><th>Strength</th><th>Failure mode</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Simple linear regression</strong></td><td>Straight line; errors independent, constant variance</td><td>θ₁ = Σ(x−x̄)(y−ȳ)/Σ(x−x̄)²; R² = 1−RSS/TSS</td><td>Interpretable, closed form</td><td>Outliers, nonlinearity, extrapolation</td></tr>
+      <tr><td><strong>Logistic regression</strong></td><td>Linear log-odds; sigmoid output</td><td>σ(z)=1/(1+e⁻ᶻ); BCE</td><td>Calibrated probability, convex</td><td>Only linear boundaries; needs scaling/regularisation</td></tr>
+      <tr><td><strong>Naïve Bayes</strong></td><td>Features independent given the class</td><td>P(C|X) ∝ P(C)ΠP(xⱼ|C)</td><td>Fast, small data, text</td><td>Correlated features; zero counts</td></tr>
+      <tr><td><strong>Decision tree</strong></td><td>Recursive impurity-reducing splits</td><td>H = −Σp log₂p; IG = H(parent)−weighted H(child)</td><td>Interpretable, no scaling</td><td>Unstable, overfits</td></tr>
+      <tr><td><strong>k-NN</strong></td><td>Similar points have similar labels</td><td>Euclidean √Σ(x−z)²</td><td>No training, nonparametric</td><td>Slow prediction, scaling, curse of dimensionality</td></tr>
+      <tr><td><strong>SVM</strong></td><td>Maximum-margin hyperplane</td><td>Margin = 2/‖w‖; soft: ½‖w‖² + CΣξ</td><td>Strong margin, kernels</td><td>Scaling, C/γ tuning, large data</td></tr>
+      <tr><td><strong>PCA</strong></td><td>Project onto orthogonal max-variance directions</td><td>Σ=(1/(m−1))XᶜᵀXᶜ; ratio λᵢ/Σλ</td><td>Compression, decorrelation</td><td>Unsupervised, scale-sensitive, loses interpretability</td></tr>
+      <tr><td><strong>K-means</strong></td><td>Spherical clusters around centroids</td><td>J = ΣΣ‖x−μₖ‖²; μₖ = mean(Cₖ)</td><td>Fast, simple</td><td>K, init, outliers, non-spherical shapes</td></tr>
+      <tr><td><strong>Hierarchical</strong></td><td>Nested merges by linkage distance</td><td>Single=min, complete=max, average=mean, Ward=Δvariance</td><td>No K, dendrogram</td><td>O(m²), irreversible merges</td></tr>
+      <tr><td><strong>Metrics</strong></td><td>Confusion matrix drives everything</td><td>P=TP/(TP+FP); R=TP/(TP+FN); F1=2PR/(P+R)</td><td>Shows error types</td><td>Accuracy on imbalance; wrong cell placement</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ten rapid-fire answers</h3>
+  <details class="qa star"><summary>1. Why not linear regression for classification?</summary><div class="ans">Output is unbounded and cannot be read as a probability; squared error is the wrong loss for class decisions. Logistic regression uses a sigmoid and cross-entropy.</div></details>
+  <details class="qa star"><summary>2. Why is Naïve Bayes “naïve”?</summary><div class="ans">It assumes conditional independence of features given the class. The assumption is usually false, but the class ranking often survives.</div></details>
+  <details class="qa star"><summary>3. Entropy vs Gini?</summary><div class="ans">Both measure node impurity. Entropy uses logs and underpins information gain; Gini is cheaper and is the CART default. They usually produce similar trees.</div></details>
+  <details class="qa"><summary>4. k-NN vs k-means?</summary><div class="ans">k-NN is supervised label prediction from neighbours; k-means is unsupervised partitioning into K centroid clusters.</div></details>
+  <details class="qa"><summary>5. What are support vectors?</summary><div class="ans">The closest training points to the SVM boundary; they alone determine the maximum-margin hyperplane.</div></details>
+  <details class="qa"><summary>6. What does large C do in SVM?</summary><div class="ans">Penalises margin violations more, so the margin narrows and training errors are tolerated less: lower bias, higher variance.</div></details>
+  <details class="qa"><summary>7. Is PCA feature selection?</summary><div class="ans">No — extraction. It creates new orthogonal linear combinations; selection keeps a subset of original columns.</div></details>
+  <details class="qa"><summary>8. Why is k-means sensitive to initialisation?</summary><div class="ans">The objective is non-convex; different initial centroids can converge to different local minima. Use k-means++ and restarts.</div></details>
+  <details class="qa"><summary>9. Complete vs single linkage?</summary><div class="ans">Complete uses the maximum cross-cluster distance (compact clusters); single uses the minimum (can chain).</div></details>
+  <details class="qa"><summary>10. Precision vs recall?</summary><div class="ans">Precision = of predicted positives, how many are correct. Recall = of actual positives, how many were found. Choose by the cost of false alarms vs misses.</div></details>
+
+  <div class="callout exam">
+    <h4>The three sentences to walk in with</h4>
+    <p>1. “I fit preprocessing only on the training fold, tune with cross-validation, and report once on the untouched test set.”</p>
+    <p>2. “Definition → formula or steps → one advantage and one limitation.”</p>
+    <p>3. “The metric depends on the cost of errors: recall for missed positives, precision for false alarms, F1 when both matter.”</p>
+  </div>
+
+  <div class="formula">
+    Learn → preprocess without leakage → optimise a loss → validate → test once → explain the metric.<br><br>
+    Regression: line, residuals, R². Classification: probability, split, distance, margin. Unsupervised: variance, centroid, linkage. Evaluation: TP/TN/FP/FN, then choose the metric by error cost.
+  </div>
+
+  <div class="handnote">
+    <h4>✍ Final hand-note task — 8 minutes</h4>
+    <p>Close the page. Reconstruct the 10-row table from memory: topic → core idea → one formula → one strength → one failure. Then answer the ten rapid-fire questions aloud. Mark and redo only the ones you fumble.</p>
+    <p>Stop studying at the end of this block. Pack, hydrate, and sleep 20–30 minutes if the exam is later.</p>
+  </div>
+</section>

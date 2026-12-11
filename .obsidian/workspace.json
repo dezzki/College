@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sem5/software/Assignment - 1 Solutions.md",
+                "file": "Sem5/GE/GE_Assignment_Solution_Humanized.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Assignment - 1 Solutions"
+              "title": "GE_Assignment_Solution_Humanized"
             }
           }
         ]
@@ -80,8 +80,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 211.5,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "3652f087c6afa460",
@@ -202,6 +201,9 @@
   },
   "active": "88ea5d01a14edade",
   "lastOpenFiles": [
+    "Sem5/GE/GE_Assignment_Solution_Humanized.md.bak",
+    "Sem5/DSE/Assignment-1_Solution.md",
+    "Sem5/software/Assignment - 1 Solutions.md",
     "Sem5/algorithms/tree",
     "Sem5/algorithms/Minimum_Spanning_Tree.cpp",
     "Sem5/algorithms/swappy-20260907_141927.png",
@@ -209,7 +211,6 @@
     "Sem5/algorithms/quick",
     "Sem5/algorithms/select",
     "Sem5/software/Assignment - 1 (2026-08-18).md",
-    "Sem5/software/Assignment - 1 Solutions.md",
     "Sem4/AEC/Overview.md",
     "Sem2/Probability/PYQS/PfC paper 2.crdownload.pdf",
     "Sem2/Probability/PYQS/PfC paper 1.crdownload.pdf",
@@ -217,7 +218,6 @@
     "Sem2/Probability/PYQS/PC pyq.pdf",
     "Sem2/Probability/PYQS/Document 6.pdf",
     "Sem2/Probability/PYQS",
-    "Sem2/Probability/PfC paper 2.crdownload.pdf",
     "Sem4/AEC/Notes.md",
     "Sem2/Probability/Questions.md",
     "Sem4/CN/ImpQues.md",

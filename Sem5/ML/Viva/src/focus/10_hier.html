@@ -1,0 +1,64 @@
+<section class="chapter" id="hier" data-title="9 · Hierarchical Clustering" data-time="20 min">
+  <h2>9 — Hierarchical Clustering</h2>
+  <p class="lead">Build a nested tree of clusters. Agglomerative clustering merges the closest pair repeatedly; the dendrogram records every merge. The exam question is a complete-linkage distance table.</p>
+
+  <h3>9.1 Agglomerative algorithm</h3>
+  <ol class="steps">
+    <li>Start with one cluster per point.</li>
+    <li>Compute all pairwise distances.</li>
+    <li>Merge the closest pair according to the chosen linkage.</li>
+    <li>Update the distances from the new cluster to every other cluster.</li>
+    <li>Repeat until one cluster remains, recording each merge height.</li>
+  </ol>
+  <p><strong>Divisive</strong> clustering works top-down: start with one cluster and recursively split. Agglomerative is the version usually examined.</p>
+
+  <h3>9.2 Linkage rules</h3>
+  <table>
+    <thead><tr><th>Linkage</th><th>Distance between clusters</th><th>Characteristic</th></tr></thead>
+    <tbody>
+      <tr><td>Single</td><td>Minimum pairwise distance</td><td>Can chain long clusters; handles non-spherical shapes</td></tr>
+      <tr><td>Complete</td><td>Maximum pairwise distance</td><td>Compact, balanced clusters; sensitive to outliers</td></tr>
+      <tr><td>Average</td><td>Mean pairwise distance</td><td>Middle ground</td></tr>
+      <tr><td>Ward</td><td>Increase in within-cluster variance</td><td>Compact, spherical groups; often the default</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.3 Worked PYQ — 2024 Q2(b)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> P1=(1,1), P2=(1.5,1.5), P3=(5,5), P4=(3,4). Euclidean distance, complete linkage.</p>
+    <div class="formula">
+      d₁₂ = 0.707 &nbsp; d₁₃ = 5.657 &nbsp; d₁₄ = 3.606<br>
+      d₂₃ = 4.950 &nbsp; d₂₄ = 2.915 &nbsp; d₃₄ = 2.236
+    </div>
+    <p><strong>Merge 1:</strong> closest pair (P1, P2) at 0.707. Complete-linkage distances from {P1,P2}: to P3 = max(5.657, 4.950) = 5.657; to P4 = max(3.606, 2.915) = 3.606.</p>
+    <p><strong>Merge 2:</strong> remaining distances are 2.236 (P3–P4), 5.657 and 3.606; closest is P3–P4 at 2.236. <strong>Final merge:</strong> the two clusters at max(5.657, 5.657, 3.606, 3.606) = 5.657.</p>
+    <div class="answer">Dendrogram: P1–P2 at 0.707; P3–P4 at 2.236; both clusters at 5.657. For two clusters: {P1, P2} and {P3, P4}.</div>
+  </div>
+
+  <h3>9.4 Cutting the dendrogram</h3>
+  <p>The vertical axis is the linkage distance. A horizontal cut at height <em>h</em> gives the clusters that exist just below that height: cut between 2.236 and 5.657 to get two clusters; cut between 0.707 and 2.236 to get three.</p>
+
+  <h3>9.5 k-means vs hierarchical</h3>
+  <table>
+    <thead><tr><th></th><th>k-means</th><th>Hierarchical</th></tr></thead>
+    <tbody>
+      <tr><td>K</td><td>Must be chosen</td><td>Chosen by cutting the dendrogram</td></tr>
+      <tr><td>Cost</td><td>Fast, iterative</td><td>O(m²) memory/time (naive)</td></tr>
+      <tr><td>Output</td><td>Flat partition + centroids</td><td>Tree + nested partitions</td></tr>
+      <tr><td>Reversibility</td><td>Assignments can change</td><td>Merges are final</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.6 Viva answers</h3>
+  <details class="qa star"><summary>What does complete linkage use?</summary><div class="ans">The maximum pairwise distance between points in the two clusters. Single uses the minimum, average uses the mean, and Ward uses the increase in within-cluster variance.</div></details>
+  <details class="qa"><summary>What does a dendrogram show?</summary><div class="ans">The sequence of merges and the distance at which each occurred. Cutting it at a chosen height produces a flat clustering.</div></details>
+  <details class="qa"><summary>Why are hierarchical merges irreversible?</summary><div class="ans">Once two clusters are merged, the algorithm never splits them again. A bad early merge propagates through the rest of the tree, so the linkage choice matters.</div></details>
+  <details class="qa"><summary>When would you prefer hierarchical over k-means?</summary><div class="ans">When you do not know K, want a full merge history, or need nested structure. k-means is better for large datasets where O(m²) is too expensive.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> using the minimum distance for complete linkage. Complete is the <em>maximum</em>; single is the minimum. Write the updated distance matrix after every merge so the examiner can follow.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the four linkage definitions. Redo the first two merges for the four points. Then draw the dendrogram and mark where you would cut for two clusters.</p>
+  </div>
+</section>

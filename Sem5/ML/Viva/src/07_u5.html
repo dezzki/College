@@ -1,0 +1,83 @@
+<section class="chapter" id="u5" data-title="Unit 5 · Clustering" data-time="20 min">
+  <h2>Unit 5 — Clustering</h2>
+  <p class="lead">Clustering is unsupervised: there are no trusted labels, so “good” means high within-cluster similarity and low between-cluster similarity — and ultimately whether the clusters are useful for the application.</p>
+
+  <h3>5.0 The main approaches</h3>
+  <ul>
+    <li><strong>Partitional</strong> — split points into a fixed number of groups, e.g. k-means; needs K and assumes a cluster shape.</li>
+    <li><strong>Hierarchical</strong> — build a nested tree by merging (agglomerative) or splitting (divisive); no K in advance.</li>
+    <li><strong>Density-based</strong> — clusters are dense regions separated by sparse space (DBSCAN); finds arbitrary shapes and labels outliers, but needs density parameters.</li>
+    <li><strong>Model-based</strong> — assume a generative mixture, e.g. Gaussian Mixture Models fitted by EM; gives soft assignments.</li>
+    <li><strong>Grid-based</strong> — quantise space into cells and cluster cells; scales to large data but is sensitive to the grid.</li>
+  </ul>
+
+  <h3>5.1 Distance metrics</h3>
+  <table>
+    <thead><tr><th>Metric</th><th>Formula</th><th>Use when</th></tr></thead>
+    <tbody>
+      <tr><td>Euclidean</td><td><code>√Σⱼ(xⱼ−zⱼ)²</code></td><td>Geometric numeric data; the default for k-means</td></tr>
+      <tr><td>Manhattan</td><td><code>Σⱼ|xⱼ−zⱼ|</code></td><td>Less dominated by a single coordinate; robust-ish</td></tr>
+      <tr><td>Cosine</td><td><code>1 − (x·z)/(‖x‖‖z‖)</code></td><td>Direction matters, magnitude does not (text, sparse vectors)</td></tr>
+      <tr><td>Minkowski</td><td><code>(Σ|xⱼ−zⱼ|ᵖ)^(1/p)</code></td><td>General family; p=1 Manhattan, p=2 Euclidean</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Scale features first</strong> when units differ; otherwise the largest-range feature dominates the distance.</p>
+
+  <h3>5.2 k-means clustering</h3>
+  <div class="formula">
+    Objective: J = Σₖ Σ_{xᵢ∈Cₖ} ‖xᵢ − μₖ‖²<br>
+    Assignment: assign each xᵢ to the nearest centroid μₖ<br>
+    Update: μₖ = (1/|Cₖ|) Σ_{xᵢ∈Cₖ} xᵢ
+  </div>
+  <ol class="steps">
+    <li>Choose K and initialise K centroids (randomly or with k-means++).</li>
+    <li><strong>Assignment step:</strong> assign each point to its closest centroid (usually Euclidean).</li>
+    <li><strong>Update step:</strong> recompute each centroid as the mean of its assigned points.</li>
+    <li>Repeat until assignments/centroids stop changing or the improvement is below a threshold.</li>
+  </ol>
+  <p><strong>Convergence:</strong> each step never increases J, and there are finitely many assignments, so it converges — but only to a <strong>local</strong> minimum. Run several initialisations (<code>n_init</code>) and keep the best J. <strong>k-means++</strong> spreads initial centroids apart to reduce bad local minima.</p>
+  <p><strong>Choosing K:</strong></p>
+  <ul>
+    <li><strong>Elbow method:</strong> plot J (inertia) against K; look for the point where the decrease sharply flattens.</li>
+    <li><strong>Silhouette score:</strong> for each point, <code>s = (b − a) / max(a, b)</code>, where <em>a</em> is the mean distance to points in its own cluster and <em>b</em> the mean distance to the nearest other cluster. Range −1 to 1; higher is better. Average over points.</li>
+    <li><strong>Domain knowledge / downstream utility</strong> — the clusters must mean something.</li>
+  </ul>
+  <p><strong>Limitations:</strong> sensitive to initialisation and outliers; prefers roughly spherical, similarly sized clusters; assumes K known; Euclidean distance assumes comparable scales; empty clusters need reinitialisation; it can split large clusters or merge nearby ones.</p>
+
+  <h3>5.3 Hierarchical clustering</h3>
+  <p><strong>Agglomerative</strong> (bottom-up): start with one cluster per point; repeatedly merge the closest pair; record each merge as a dendrogram. <strong>Divisive</strong> (top-down): start with one cluster and recursively split. Agglomerative is the one usually examined.</p>
+  <table>
+    <thead><tr><th>Linkage</th><th>Inter-cluster distance</th><th>Characteristic</th></tr></thead>
+    <tbody>
+      <tr><td>Single</td><td>Minimum pairwise distance</td><td>Can “chain” long clusters; handles non-spherical shapes</td></tr>
+      <tr><td>Complete</td><td>Maximum pairwise distance</td><td>Compact, balanced clusters; sensitive to outliers</td></tr>
+      <tr><td>Average</td><td>Mean pairwise distance</td><td>Middle ground</td></tr>
+      <tr><td>Ward</td><td>Increase in within-cluster variance</td><td>Compact, spherical groups; often the default</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Numerical procedure:</strong> begin with singleton clusters and a pairwise distance matrix. Merge the closest pair using the chosen linkage. Update the distances from the new cluster to every other cluster using the same rule. Repeat. The dendrogram height records the distance at each merge; cut it horizontally to obtain the desired number of clusters.</p>
+  <p><strong>Advantages:</strong> no need to choose K in advance; the dendrogram gives a full merge history; the procedure is greedy but deterministic apart from tie-breaking. <strong>Limitations:</strong> O(m²) memory/time for the distance matrix; merges are irreversible; sensitive to linkage and distance choice.</p>
+
+  <h3>5.4 k-means vs hierarchical</h3>
+  <table>
+    <thead><tr><th></th><th>k-means</th><th>Hierarchical (agglomerative)</th></tr></thead>
+    <tbody>
+      <tr><td>K</td><td>Must be chosen</td><td>Chosen by cutting the dendrogram</td></tr>
+      <tr><td>Complexity</td><td>Fast, roughly O(m·K·d·iterations)</td><td>O(m²) memory/time (naive)</td></tr>
+      <tr><td>Output</td><td>Flat partition + centroids</td><td>Tree/dendrogram + nested partitions</td></tr>
+      <tr><td>Reversibility</td><td>Iterative, assignments can change</td><td>Merges are final</td></tr>
+      <tr><td>Cluster shape</td><td>Assumes spherical, similar size</td><td>Depends on linkage; single linkage can chain</td></tr>
+    </tbody>
+  </table>
+
+  <details class="qa star"><summary>How do you choose K in k-means?</summary><div class="ans">Use the elbow of the inertia curve, the silhouette score, domain knowledge, or downstream performance. There is no single guaranteed answer; validate that the clusters are stable and useful.</div></details>
+  <details class="qa"><summary>Why is k-means sensitive to initialisation?</summary><div class="ans">The objective is non-convex, so different initial centroids can converge to different local minima. Use k-means++ and multiple restarts, and keep the solution with the lowest inertia.</div></details>
+  <details class="qa"><summary>What does the dendrogram show?</summary><div class="ans">The sequence of merges and the distance at which each occurred. Cutting it at a chosen height gives a flat clustering; the vertical axis is the linkage distance.</div></details>
+  <details class="qa"><summary>Can you use accuracy to evaluate clustering?</summary><div class="ans">Not directly, because there are no ground-truth labels. Use internal measures such as silhouette or inertia, or external measures only if labels exist for evaluation.</div></details>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 8 minutes</h4>
+    <p>Close the page. Write: (1) Euclidean and Manhattan formulas; (2) the k-means algorithm and objective; (3) the four linkages in one line each; (4) three differences between k-means and hierarchical.</p>
+    <p>Then run one k-means iteration from <a href="#numericals">Worked #7</a> by hand.</p>
+  </div>
+</section>

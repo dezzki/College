@@ -1,0 +1,331 @@
+<section class="chapter" id="vivabank" data-title="Viva Bank — 60 Questions" data-time="10 min">
+  <h2>Viva Bank — 60 Questions That Repeat</h2>
+  <p class="lead">Sixty questions that recur in DU Machine Learning vivas, grouped by topic. Cover the answer, say it aloud in about twenty seconds, then check. The starred questions are the ones examiners open with most often.</p>
+
+  <h3>1. Foundations &amp; learning types</h3>
+
+  <details class="qa star">
+    <summary>Differentiate supervised, unsupervised and reinforcement learning.</summary>
+    <div class="ans">Supervised learning uses labelled pairs <code>(x, y)</code> to learn a mapping from input to output. Unsupervised learning finds structure in unlabelled data, such as clusters or principal components. Reinforcement learning trains an agent by trial and error, maximising cumulative reward from delayed feedback.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>When is a problem classification and when is it regression? Give one scenario each.</summary>
+    <div class="ans">Classification predicts a discrete class label — for example, whether an email is spam or not. Regression predicts a continuous quantity — for example, house price from area and location. If the target is categorical, classify; if it is numeric and ordered, regress.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Give three applications of machine learning.</summary>
+    <div class="ans">Spam filtering and fraud detection are classification; product or movie recommendation is ranking and prediction; medical image diagnosis or demand forecasting is another common pair. Name the task type with each application — that is what earns the mark.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>What is concept learning? Define hypothesis space and inductive bias.</summary>
+    <div class="ans">Concept learning infers a Boolean target concept from positive and negative examples by searching a hypothesis space. The hypothesis space is the set of candidate hypotheses the learner considers, such as all conjunctions over the attributes. Inductive bias is the preference that lets it generalise beyond the training data — for example, preferring simpler hypotheses, as in Occam's razor.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>Overfitting versus underfitting — how do you detect and fix each?</summary>
+    <div class="ans">Overfitting fits training noise: training error is low but validation or test error is high; fix it with more data, regularisation, pruning or a simpler model. Underfitting is too simple a model: both training and test errors are high; fix it with richer features, a more complex model or less regularisation. The train–validation gap is the diagnostic.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Describe the two bias–variance situations and give a solution for each.</summary>
+    <div class="ans">High variance, low bias: the model wiggles through every training point — a deep unpruned tree — so the training–test gap is large. Low variance, high bias: the model is too rigid — a straight line — so both errors are high. Fix the first by regularising, pruning or adding data; fix the second by adding features or model complexity.</div>
+  </details>
+
+  <details class="qa">
+    <summary>You have 100 rows and 5,000 features. What problem is this and what do you do?</summary>
+    <div class="ans">This is the curse of dimensionality: distances concentrate, many features are noise, and the model overfits. Use feature selection or PCA, add regularisation such as ridge or lasso, and prefer a simpler model. Collect more data if possible and always validate on held-out data.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is the difference between AI, machine learning and deep learning?</summary>
+    <div class="ans">AI is the broad goal of making machines intelligent; ML is the subset that learns patterns from data instead of being explicitly programmed. Deep learning is ML using many-layered neural networks that learn representations automatically.</div>
+  </details>
+
+  <h3>2. Preprocessing &amp; PCA</h3>
+
+  <details class="qa">
+    <summary>Standardisation versus min–max scaling — give the formulas and when to use each.</summary>
+    <div class="ans">Standardisation gives <code>z = (x − μ)/σ</code>, with mean 0 and standard deviation 1; min–max gives <code>(x − min)/(max − min)</code> in <code>[0, 1]</code>. Use standardisation for PCA, SVM, k-means and regularised models, and min–max when a bounded range is needed, such as neural-network inputs. Fit the scaler on training data only.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why scale features for k-NN, SVM, k-means and PCA, but less for trees?</summary>
+    <div class="ans">These methods use distances, dot products or variance, so a feature measured in thousands outweighs one measured in decimals. Trees split one feature at a time by threshold, so monotone rescaling does not change the split order. Scaling never hurts, but it is essential for distance- and gradient-based methods.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Compare filter, wrapper and embedded feature selection.</summary>
+    <div class="ans">Filters rank features by a statistic such as correlation or mutual information, independently of the model — fast but blind to interactions. Wrappers search subsets using model performance, for example recursive feature elimination — accurate but expensive. Embedded methods select during training, such as lasso's <code>L1</code> penalty or a tree's feature importance.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Feature selection versus feature extraction.</summary>
+    <div class="ans">Selection keeps a subset of the original features, so the result stays interpretable. Extraction builds new features as combinations — PCA components — which may lose interpretability but can compress correlated inputs. Selection chooses columns; extraction transforms them.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is Cartesian-product feature construction? Give one advantage and one disadvantage.</summary>
+    <div class="ans">It forms every combination of values across the chosen features: for features with domain sizes <code>d₁, d₂, …</code> the product has <code>d₁ × d₂ × …</code> values (Colour × Shape = 2 × 2 = 4). The advantage is that a linear model can then capture interactions; the disadvantage is a multiplicatively large, sparse, correlated feature space that overfits and slows training.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>State the steps of PCA.</summary>
+    <div class="ans">Standardise the data, compute the covariance or correlation matrix, and find its eigenvectors and eigenvalues. Sort by eigenvalue, keep the top <code>k</code> components, and project the data onto them. Each eigenvalue divided by the total variance gives that component's explained variance.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why standardise before PCA? How many components do you keep? Is PCA feature selection?</summary>
+    <div class="ans">PCA maximises variance, so unscaled features with large ranges dominate; standardise first. Choose <code>k</code> from a scree plot or where cumulative explained variance reaches about 95%. PCA is feature extraction, not selection — the components are new linear combinations, not original columns.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is data leakage? How do a pipeline and random_state help?</summary>
+    <div class="ans">Leakage is information from the test set or target contaminating training — for example, scaling or imputing before the split. A pipeline fits every preprocessing step inside each cross-validation fold on training data only. <code>random_state</code> fixes the shuffle or split seed so results are reproducible; it does not by itself prevent leakage.</div>
+  </details>
+
+  <h3>3. Regression</h3>
+
+  <details class="qa">
+    <summary>Linear versus polynomial regression — why is polynomial regression still linear?</summary>
+    <div class="ans">Linear regression fits <code>y = w₀ + w₁x₁ + … + wₙxₙ</code>; polynomial regression adds powers and products, such as <code>y = w₀ + w₁x + w₂x²</code>. It is still linear in the parameters <code>w</code>, so ordinary least squares applies unchanged. Increasing the degree lowers bias but raises variance, so regularise or cross-validate the degree.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Give the cost function of linear regression and compare the normal equation with gradient descent.</summary>
+    <div class="ans">Linear regression minimises <code>J(w) = (1/m) Σ (ŷᵢ − yᵢ)²</code>, the mean squared error. The normal equation <code>w = (XᵀX)⁻¹Xᵀy</code> solves it in one step but costs <code>O(n³)</code> in the number of features and fails if <code>XᵀX</code> is singular. Gradient descent iterates <code>w := w − α∇J</code>, scales to large data, and needs a learning rate.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What happens if the learning rate is too small or too large?</summary>
+    <div class="ans">Too small: convergence is correct but painfully slow and may stall. Too large: the loss oscillates or diverges, jumping past the minimum. Use a moderate rate, learning-rate decay, or an adaptive optimiser such as Adam.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Batch versus stochastic versus mini-batch gradient descent.</summary>
+    <div class="ans">Batch uses all <code>m</code> examples per update: stable but slow and memory-heavy. Stochastic uses one example: fast, noisy updates that can escape shallow minima but never settle exactly. Mini-batch, typically 32–256 examples, is the practical compromise and vectorises well.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Ridge versus lasso; what happens at λ = 0 and at very large λ; why not penalise the intercept?</summary>
+    <div class="ans">Ridge adds <code>λΣwⱼ²</code> (L2) and shrinks coefficients smoothly; lasso adds <code>λΣ|wⱼ|</code> (L1) and drives some to exactly zero, selecting features. At <code>λ = 0</code> both reduce to ordinary least squares; a very large <code>λ</code> forces weights near zero and underfits. The intercept is not penalised because it only shifts the output and does not control model complexity.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is multicollinearity, why is it a problem, and how do you fix it?</summary>
+    <div class="ans">Multicollinearity is strong correlation among predictors, so <code>XᵀX</code> is nearly singular. Coefficients become unstable with huge standard errors, though predictions may still be fine. Drop or combine correlated features, use PCA, or apply ridge regularisation.</div>
+  </details>
+
+  <details class="qa">
+    <summary>R² versus adjusted R².</summary>
+    <div class="ans"><code>R² = 1 − SS_res/SS_tot</code> is the proportion of variance explained, and it never falls when features are added. Adjusted R² penalises extra predictors: <code>1 − (1 − R²)(m − 1)/(m − p − 1)</code>. Use adjusted R² to compare models with different numbers of features.</div>
+  </details>
+
+  <details class="qa">
+    <summary>MSE versus RMSE versus MAE.</summary>
+    <div class="ans">MSE is the mean of squared errors and penalises large errors heavily; RMSE is its square root, back in the target's units. MAE is the mean absolute error, robust to outliers but not differentiable at zero. Report RMSE when big errors matter, MAE when the target has outliers.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why not use squared error for logistic regression? Write its cost function.</summary>
+    <div class="ans">With the sigmoid, squared error gives a non-convex cost with flat gradients and poor convergence. Logistic regression uses log loss, <code>J = −(1/m)Σ[y log ŷ + (1 − y) log(1 − ŷ)]</code>, which is convex. It heavily penalises confident wrong predictions.</div>
+  </details>
+
+  <details class="qa">
+    <summary>State the assumptions of linear regression.</summary>
+    <div class="ans">Linearity in the parameters, independent errors, constant error variance (homoscedasticity), normally distributed errors for inference, and no severe multicollinearity. Check residual plots; violations call for a transformation, robust standard errors, or a different model.</div>
+  </details>
+
+  <h3>4. Classification: trees, Bayes, logistic, k-NN</h3>
+
+  <details class="qa">
+    <summary>Why not use linear regression for classification? What does the sigmoid do?</summary>
+    <div class="ans">Linear regression predicts any real number, does not bound probabilities to <code>[0, 1]</code>, and its squared-error loss is a poor fit for 0/1 targets. Logistic regression applies the sigmoid <code>σ(z) = 1/(1 + e⁻ᶻ)</code> to a linear score, giving a probability. We threshold at 0.5 — or tune the threshold to the cost of errors.</div>
+  </details>
+
+  <details class="qa">
+    <summary>How does logistic regression handle more than two classes?</summary>
+    <div class="ans">One-vs-rest trains one binary classifier per class and picks the highest score. Multinomial, or softmax, trains jointly with <code>P(y = k) = eᶻᵏ/Σⱼ eᶻʲ</code> and is preferred when classes are mutually exclusive. Both use cross-entropy loss.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Write the entropy formula and explain information gain.</summary>
+    <div class="ans">Entropy measures impurity: <code>H(S) = −Σ pᵢ log₂ pᵢ</code>, zero for a pure node and 1 for a balanced two-class node. Information gain is <code>H(parent) − Σ (|Sᵥ|/|S|) H(Sᵥ)</code>. The tree picks the split with the highest gain.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>Explain Gini impurity, information gain and ID3 — how does a decision tree split?</summary>
+    <div class="ans">Gini is <code>1 − Σ pᵢ²</code>, cheaper than entropy and used by CART; both measure node impurity. Information gain is the parent impurity minus the weighted child impurity, and ID3 chooses the attribute with maximum gain. C4.5 uses gain ratio to avoid bias toward many-valued attributes, and CART uses Gini.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is pruning? Compare pre-pruning and post-pruning.</summary>
+    <div class="ans">Pruning removes branches that fit noise, reducing variance. Pre-pruning stops growth early using maximum depth, minimum samples per leaf, or a minimum gain. Post-pruning grows the full tree and then cuts back weak subtrees using validation error — more accurate but more expensive.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>State the Naïve Bayes assumption. Why is it called naïve?</summary>
+    <div class="ans">It assumes features are conditionally independent given the class: <code>P(x₁, …, xₙ | y) = Π P(xᵢ | y)</code>. This is naïve because real features correlate — words in an email, symptoms in a disease. It still works well for text because the ranking of classes is often preserved.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why is Laplace smoothing needed? Give the formula.</summary>
+    <div class="ans">A feature value unseen in a class gives probability zero, and one zero wipes out the whole product. Laplace adds one count: <code>P(xᵢ | y) = (count + 1)/(count(y) + |V|)</code>, where <code>|V|</code> is the number of possible values. It keeps probabilities non-zero.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why use log probabilities in Naïve Bayes?</summary>
+    <div class="ans">Multiplying hundreds of small probabilities underflows to zero in floating point. Logs turn products into sums: <code>log P(y) + Σ log P(xᵢ | y)</code>, which is numerically stable. The predicted class is unchanged because log is monotonic.</div>
+  </details>
+
+  <details class="qa">
+    <summary>When do you use Gaussian Naïve Bayes?</summary>
+    <div class="ans">When features are continuous, assume each feature is normally distributed within each class: <code>P(xᵢ | y) = N(μᵢᵧ, σᵢᵧ²)</code>. Estimate the mean and variance per class from training data. It suits continuous sensor or measurement data; for counts use multinomial NB.</div>
+  </details>
+
+  <details class="qa">
+    <summary>How does k-NN classify, and how do you choose k?</summary>
+    <div class="ans">Store the training set; for a new point find the <code>k</code> nearest neighbours by a distance such as Euclidean, and take the majority class or a distance-weighted vote. Small <code>k</code> gives low bias and high variance; large <code>k</code> smooths the boundary but over-smooths. Choose <code>k</code> by cross-validation, often an odd number to reduce ties.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why is k-NN called a lazy learner? Which distance metrics does it use?</summary>
+    <div class="ans">It does no real training — it stores the data and defers computation to prediction time, so prediction is expensive. Common distances are Euclidean (<code>L2</code>), Manhattan (<code>L1</code>), Minkowski, and cosine for text. The distance must match the scale and meaning of the data.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why scale before k-NN, and how do you break a tie?</summary>
+    <div class="ans">Distances are dominated by large-range features, so standardise first or the neighbour set is meaningless. Break ties with an odd <code>k</code>, distance-weighted voting, or the class prior. Never break ties arbitrarily.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Compare ID3, C4.5 and CART.</summary>
+    <div class="ans">ID3 handles categorical features and splits by information gain, with no pruning. C4.5 handles continuous and missing values, uses gain ratio, and prunes. CART is binary, uses Gini for classification and squared error for regression, and is the basis of random forests.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Generative versus discriminative classifiers — Naïve Bayes versus logistic regression.</summary>
+    <div class="ans">Generative models learn <code>P(x | y)</code> and <code>P(y)</code>, then apply Bayes to get <code>P(y | x)</code>; Naïve Bayes is one. Discriminative models learn <code>P(y | x)</code> or the boundary directly; logistic regression is one. Generative needs fewer data but stronger assumptions, while discriminative often gives lower asymptotic error.</div>
+  </details>
+
+  <h3>5. Neural networks &amp; SVM</h3>
+
+  <details class="qa">
+    <summary>State the perceptron learning rule.</summary>
+    <div class="ans">For input <code>x</code>, compute <code>ŷ = step(wᵀx + b)</code>. If <code>ŷ ≠ y</code>, update <code>w := w + η(y − ŷ)x</code> and <code>b := b + η(y − ŷ)</code>. It converges in finite steps if the data are linearly separable.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why can a single perceptron not solve XOR? Give AND, OR, NOT and NOR weights.</summary>
+    <div class="ans">XOR is not linearly separable, and a single perceptron draws only one straight boundary. With inputs in <code>{0, 1}</code>: AND <code>w = (1, 1), b = −1.5</code>; OR <code>w = (1, 1), b = −0.5</code>; NOT <code>w = (−1), b = 0.5</code>; NOR <code>w = (−1, −1), b = 0.5</code>. A hidden layer solves XOR.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Explain backpropagation.</summary>
+    <div class="ans">The forward pass computes the output and the loss. The backward pass applies the chain rule to get the gradient of the loss with respect to each weight, layer by layer from the output back. Gradient descent then updates <code>w := w − η ∂L/∂w</code>.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is the derivative of the sigmoid? What is the vanishing-gradient problem?</summary>
+    <div class="ans"><code>σ′(z) = σ(z)(1 − σ(z))</code>, which is at most 0.25. Repeated multiplication of small derivatives down deep layers makes gradients shrink exponentially, so early layers barely learn. ReLU activations, better initialisation, batch normalisation and residual connections mitigate it.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Match the output activation and loss for regression, binary classification and multiclass classification.</summary>
+    <div class="ans">Regression: linear output with MSE. Binary: sigmoid with binary cross-entropy. Multiclass: softmax with categorical cross-entropy. The pairing gives clean gradients and a convex loss in the final layer's inputs.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>What are support vectors? Show that the margin is 2/||w||.</summary>
+    <div class="ans">Support vectors are the training points on or inside the margin; they alone determine the boundary. The two margin hyperplanes are <code>wᵀx + b = ±1</code>, so the distance between them is <code>2/||w||</code>. Maximising the margin means minimising <code>||w||²</code> subject to <code>yᵢ(wᵀxᵢ + b) ≥ 1</code>.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Hard margin versus soft margin — what does C control?</summary>
+    <div class="ans">A hard margin requires every point to be correctly classified with margin, which fails on noisy or overlapping data. A soft margin adds slack <code>ξᵢ</code> and penalises <code>CΣξᵢ</code>. Large <code>C</code> punishes violations heavily, giving a narrow margin and overfitting; small <code>C</code> allows more violations, giving a wider margin and more regularisation.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is the kernel trick? Name common kernels.</summary>
+    <div class="ans">It computes dot products in a high-dimensional feature space without explicitly mapping: <code>K(x, z) = φ(x)ᵀφ(z)</code>. Common kernels are linear, polynomial <code>(xᵀz + c)ᵈ</code>, and RBF <code>exp(−γ||x − z||²)</code>. This lets an SVM learn non-linear boundaries cheaply.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What are the advantages and limitations of an SVM?</summary>
+    <div class="ans">Advantages: effective in high dimensions, memory-efficient because only support vectors matter, and flexible through kernels. Limitations: slow on very large datasets, sensitive to <code>C</code> and <code>γ</code>, and awkward for multiclass and probability outputs.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Why do neural networks need non-linear activation functions?</summary>
+    <div class="ans">A composition of linear layers is still linear, so the network could only learn a hyperplane. A non-linear activation such as ReLU or sigmoid lets stacked layers approximate complex functions. Without it, depth adds no expressive power.</div>
+  </details>
+
+  <h3>6. Clustering</h3>
+
+  <details class="qa">
+    <summary>State the k-means algorithm and its objective.</summary>
+    <div class="ans">Initialise <code>k</code> centroids, assign each point to the nearest centroid, recompute each centroid as the mean of its points, and repeat until assignments stop changing. It minimises the within-cluster sum of squares, <code>Σₖ Σ_{x ∈ Cₖ} ||x − μₖ||²</code>. It converges to a local optimum.</div>
+  </details>
+
+  <details class="qa">
+    <summary>How do you choose K? Compare the elbow method and silhouette score.</summary>
+    <div class="ans">Plot the within-cluster sum of squares against <code>k</code> and look for the elbow where the drop flattens. The silhouette score <code>(b − a)/max(a, b)</code> compares a point's mean distance to its own cluster (<code>a</code>) and the next nearest cluster (<code>b</code>); pick the <code>k</code> with the highest average. Use domain knowledge as a check.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is k-means++ and why does it help?</summary>
+    <div class="ans">It chooses initial centroids far apart, each new one with probability proportional to its squared distance from the nearest chosen centroid. This reduces the chance of a poor local optimum. Standard k-means is then run from that seeding.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What are the limitations of k-means?</summary>
+    <div class="ans">You must choose <code>k</code>, it assumes roughly spherical equal-variance clusters, and it is sensitive to outliers and initialisation. It finds only convex clusters and assigns every point, so noise needs removal or a different algorithm. Scale the features first.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Explain hierarchical clustering and the linkage types.</summary>
+    <div class="ans">Agglomerative clustering starts with each point as a cluster and repeatedly merges the closest pair, recording the merges as a dendrogram. Single linkage uses the closest pair of points, complete the farthest, average the mean distance, and Ward the increase in within-cluster variance. Cut the dendrogram at a chosen height to obtain the clusters.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Compare k-means and hierarchical clustering.</summary>
+    <div class="ans">k-means is fast, needs <code>k</code> in advance, and gives a flat partition; hierarchical is slower but builds a full dendrogram and needs no <code>k</code> upfront. k-means assumes spherical clusters, while hierarchical can capture nested structure with the right linkage. Prefer hierarchical for small data when the cluster structure is unknown.</div>
+  </details>
+
+  <h3>7. Metrics, validation &amp; practical traps</h3>
+
+  <details class="qa star">
+    <summary>From a confusion matrix, define accuracy, precision, recall, specificity, FPR, F1 and Jaccard.</summary>
+    <div class="ans">With TP, TN, FP and FN: accuracy <code>(TP + TN)/N</code>, precision <code>TP/(TP + FP)</code>, recall or sensitivity <code>TP/(TP + FN)</code>, specificity <code>TN/(TN + FP)</code>, and FPR <code>FP/(FP + TN) = 1 − specificity</code>. F1 is the harmonic mean <code>2PR/(P + R)</code>, and Jaccard or IoU is <code>TP/(TP + FP + FN)</code>.</div>
+  </details>
+
+  <details class="qa">
+    <summary>What is ROC-AUC, and why does accuracy mislead on imbalanced data?</summary>
+    <div class="ans">ROC plots true-positive rate against false-positive rate across thresholds; AUC is the probability that a random positive scores above a random negative, with 0.5 meaning chance. With 1% positives, predicting all negative gives 99% accuracy but zero recall. Use precision, recall, F1, PR-AUC or balanced accuracy instead.</div>
+  </details>
+
+  <details class="qa">
+    <summary>Which metric would you use for medical screening versus spam filtering? Why?</summary>
+    <div class="ans">For screening, maximise recall — a missed disease is far costlier than a false alarm, so accept lower precision. For spam, maximise precision — a false positive deletes a real email, so be conservative. Use F1 when both error types matter and you need one number.</div>
+  </details>
+
+  <details class="qa star">
+    <summary>Compare holdout, leave-one-out and k-fold cross-validation. For 45 tuples with 5-fold, describe the rounds and compute the average.</summary>
+    <div class="ans">Holdout is one split: fast but high variance; leave-one-out leaves one tuple out: low bias but high variance and <code>n</code> fits; k-fold averages <code>k</code> folds for a better bias–variance trade-off. For 45 tuples with 5 folds, each fold is 9 test and 36 train, repeated over 5 rounds so every tuple is tested once. Average accuracy is <code>(1/5) Σ accᵢ</code>, the mean of the five fold accuracies.</div>
+  </details>
+
+  <div class="callout exam">
+    <h4>The 3 sentences that save you</h4>
+    <ol>
+      <li>I fit preprocessing only on the training fold, tune with cross-validation, and report once on the untouched test set.</li>
+      <li>Definition → formula/steps → one advantage and one limitation.</li>
+      <li>The metric depends on the cost of errors: recall for missed positives, precision for false alarms, F1 when both matter.</li>
+    </ol>
+  </div>
+
+  <div class="handnote">
+    <strong>5-minute drill:</strong> cover the answers, answer 20 random questions aloud, mark the 3 you fumbled and redo only those.
+  </div>
+</section>

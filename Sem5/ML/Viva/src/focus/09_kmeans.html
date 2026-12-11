@@ -1,0 +1,59 @@
+<section class="chapter" id="kmeans" data-title="8 · K-means Clustering" data-time="20 min">
+  <h2>8 — K-means Clustering</h2>
+  <p class="lead">Partition points into K groups around centroids by alternating assignment and update. The exam question is almost always “perform one iteration”, and the marks are in the distance table.</p>
+
+  <h3>8.1 The algorithm</h3>
+  <div class="formula">
+    Objective: J = Σₖ Σ_{xᵢ∈Cₖ} ‖xᵢ − μₖ‖²<br>
+    Assignment: assign each xᵢ to the nearest centroid<br>
+    Update: μₖ = (1/|Cₖ|) Σ_{xᵢ∈Cₖ} xᵢ
+  </div>
+  <ol class="steps">
+    <li>Choose K and initialise K centroids (randomly or with k-means++).</li>
+    <li><strong>Assignment:</strong> put each point in the cluster of its closest centroid.</li>
+    <li><strong>Update:</strong> recompute each centroid as the mean of its assigned points.</li>
+    <li>Repeat until assignments/centroids stop changing or the improvement is negligible.</li>
+  </ol>
+  <p>Each step never increases J, and there are finitely many assignments, so the algorithm converges — but only to a <strong>local</strong> minimum. Run several initialisations and keep the best J. <strong>k-means++</strong> spreads the initial centroids apart to reduce bad minima.</p>
+
+  <h3>8.2 Worked PYQ — 2024 Q1(c)</h3>
+  <div class="worked">
+    <p><strong>Given:</strong> points 1=(2,4), 2=(4,6), 3=(6,8), 4=(10,4), 5=(12,4). Initial centres are objects 2 and 5: C₁=(4,6), C₂=(12,4). Euclidean distance; one iteration.</p>
+    <table>
+      <thead><tr><th>Point</th><th>d to C₁</th><th>d to C₂</th><th>Assign</th></tr></thead>
+      <tbody>
+        <tr><td>1 (2,4)</td><td>2.828</td><td>10.000</td><td>C₁</td></tr>
+        <tr><td>2 (4,6)</td><td>0</td><td>8.246</td><td>C₁</td></tr>
+        <tr><td>3 (6,8)</td><td>2.828</td><td>7.211</td><td>C₁</td></tr>
+        <tr><td>4 (10,4)</td><td>6.325</td><td>2.000</td><td>C₂</td></tr>
+        <tr><td>5 (12,4)</td><td>8.246</td><td>0</td><td>C₂</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">
+      C₁ = mean(1,2,3) = ((2+4+6)/3, (4+6+8)/3) = <strong>(4, 6)</strong><br>
+      C₂ = mean(4,5) = ((10+12)/2, (4+4)/2) = <strong>(11, 4)</strong>
+    </div>
+    <div class="answer">Clusters {1,2,3} and {4,5}; updated centres (4,6) and (11,4). C₁ is unchanged by coincidence.</div>
+  </div>
+
+  <h3>8.3 Choosing K and judging quality</h3>
+  <ul>
+    <li><strong>Elbow method:</strong> plot J (inertia) against K; choose the point where the decrease flattens.</li>
+    <li><strong>Silhouette:</strong> for each point <code>s = (b−a)/max(a,b)</code>, where <em>a</em> is the mean distance to its own cluster and <em>b</em> the mean distance to the nearest other cluster. Range −1 to 1; average it over points.</li>
+    <li><strong>Domain usefulness:</strong> the clusters must mean something for the application.</li>
+  </ul>
+  <p><strong>Limitations:</strong> sensitive to initialisation and outliers; assumes roughly spherical, similarly sized clusters; needs K; Euclidean distance requires comparable scales; empty clusters need reinitialisation.</p>
+
+  <h3>8.4 Viva answers</h3>
+  <details class="qa star"><summary>How do you choose K?</summary><div class="ans">Use the elbow of the inertia curve, the silhouette score, domain knowledge, or downstream performance. There is no guaranteed answer; validate that the clusters are stable and useful.</div></details>
+  <details class="qa"><summary>Why is k-means sensitive to initialisation?</summary><div class="ans">The objective is non-convex, so different initial centroids can converge to different local minima. Use k-means++ and multiple restarts, and keep the solution with the lowest inertia.</div></details>
+  <details class="qa"><summary>What is the difference between k-means and k-NN?</summary><div class="ans">k-means is unsupervised: it partitions unlabelled points into K clusters around centroids. k-NN is supervised: it predicts a label from the k nearest labelled points. The “k” means different things.</div></details>
+  <details class="qa"><summary>Can accuracy evaluate clustering?</summary><div class="ans">Not without ground-truth labels. Use internal measures such as inertia or silhouette, or external measures only when labels exist for evaluation.</div></details>
+
+  <div class="trap"><strong>Trap:</strong> recomputing a centroid as the midpoint of the two extreme points. It is the coordinate-wise <em>mean</em> of all assigned points. Also show the distance table — method marks live there.</div>
+
+  <div class="handnote">
+    <h4>✍ Hand-note task — 6 minutes</h4>
+    <p>Close the page. Write the objective, the assignment and update steps, and the silhouette formula. Redo the 2024 iteration on paper. Say aloud why k-means can stop at a local minimum.</p>
+  </div>
+</section>

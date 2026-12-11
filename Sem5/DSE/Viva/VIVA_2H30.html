@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Data Privacy — 2h30 Cram Course</title>
+<style>
+:root{--ink:#15181d;--body:#22262e;--muted:#5d6673;--line:#e3e6ea;--paper:#fcfcfa;--card:#fff;
+--s1:#1d4ed8;--s2:#b45309;--s3:#0f766e;--s4:#6d28d9;--s5:#334155;--s6:#b91c1c;--s7:#0b7285}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.62 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 28px 140px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding:8px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:13px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#3d4653;background:#eef0f2;border:1px solid var(--line);border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.chip:hover{background:#e3e7ec}
+.chip.b-s1{color:var(--s1)}.chip.b-s2{color:var(--s2)}.chip.b-s3{color:var(--s3)}.chip.b-s4{color:var(--s4)}
+.chip.b-s5{color:var(--s5)}.chip.b-s6{color:var(--s6)}.chip.b-s7{color:var(--s7)}
+.chip.done{background:#e6f2e9;border-color:#bcdec6;color:#25603a;text-decoration:line-through}
+.timerbox{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+#clock{font:700 15px/1 "JetBrains Mono",Consolas,monospace;color:var(--ink);background:#eef0f2;border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:74px;text-align:center}
+#clock.warn{background:#fff5e5;border-color:#f0c987;color:#8a5a00}
+#clock.hot{background:#fdecec;border-color:#f0b4b4;color:#a11a1a}
+#state{font-size:11.5px;color:var(--muted);min-width:52px}
+.btn{font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:#2c3441;border-radius:8px;padding:6px 9px;cursor:pointer}
+.btn:hover{background:#f2f4f6}
+.prog{height:3px;background:#e8eaee}
+.prog i{display:block;height:3px;width:0;background:linear-gradient(90deg,#0f766e,#1d4ed8)}
+
+/* cover */
+.doctitle{font-size:36px;line-height:1.12;letter-spacing:-.022em;margin:44px 0 8px;font-weight:820;color:var(--ink)}
+.coversub{font-size:17px;color:#3d4653;margin:0 0 8px;font-weight:600}
+.cover{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cover p{color:#4a5361;font-size:15.5px}
+.cover strong{color:var(--ink)}
+
+/* session headers */
+.session{margin-top:52px}
+.shead{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card);position:relative;overflow:hidden;margin-bottom:18px}
+.shead::before{content:"";position:absolute;inset:0 auto 0 0;width:6px}
+.s1 .shead::before{background:var(--s1)}.s2 .shead::before{background:var(--s2)}
+.s3 .shead::before{background:var(--s3)}.s4 .shead::before{background:var(--s4)}
+.s5 .shead::before{background:var(--s5)}.s6 .shead::before{background:var(--s6)}
+.s7 .shead::before{background:var(--s7)}
+.snum{font:800 11px/1 "Inter",sans-serif;letter-spacing:.16em;color:#fff;display:inline-flex;align-items:center;gap:10px;padding:5px 10px;border-radius:6px;margin-bottom:10px}
+.s1 .snum{background:var(--s1)}.s2 .snum{background:var(--s2)}.s3 .snum{background:var(--s3)}
+.s4 .snum{background:var(--s4)}.s5 .snum{background:var(--s5)}.s6 .snum{background:var(--s6)}
+.s7 .snum{background:var(--s7)}
+.smins{font-weight:600;opacity:.82;letter-spacing:.04em}
+.shead h2{font-size:23px;margin:0 0 12px;line-height:1.2;letter-spacing:-.015em;color:var(--ink)}
+.sctl{display:flex;align-items:center;gap:10px}
+.run{font:700 12px/1 "Inter",sans-serif;border:1px solid var(--line);background:#f7f8f9;border-radius:8px;padding:7px 11px;cursor:pointer;color:#2c3441}
+.run:hover{background:#eef1f4}
+.tick{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.ssub{font:12.5px/1.6 "JetBrains Mono",Consolas,monospace;color:var(--muted);margin:-8px 0 16px}
+.session.done .shead{background:#f4faf6;border-color:#cfe6d8}
+.session.done .shead h2{color:#3b5c48}
+
+/* content */
+h3.blk{font-size:19px;margin:32px 0 10px;padding-left:12px;border-left:4px solid var(--line);color:var(--ink);letter-spacing:-.01em;font-weight:750;scroll-margin-top:70px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--ink);font-weight:700}
+p{margin:0 0 13px}
+strong{color:var(--ink);font-weight:700}
+code{font:13.5px/1.4 "JetBrains Mono",Consolas,monospace;background:#eef0f3;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.tw{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.2px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-size:11.4px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;background:#f4f5f2;color:#39414d}
+tbody tr:nth-child(even){background:#fbfbf9}
+ul,ol{margin:0 0 15px;padding-left:22px}li{margin:0 0 5px}li::marker{color:#9aa3b0}
+.box{margin:18px 0;padding:13px 16px;border-left:4px solid;border-radius:0 10px 10px 0;break-inside:avoid}
+.box p{margin:0}
+.tag{display:block;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin-bottom:5px}
+.hand{background:#fff9e9;border-color:#d97706}.hand .tag{color:#b45309}
+.say{background:#eef8f5;border-color:#0f766e}.say .tag{color:#0f766e}
+.test{background:#eef2ff;border-color:#4338ca}.test .tag{color:#4338ca}
+.warn{background:#fef3f3;border-color:#dc2626}.warn .tag{color:#b91c1c}
+.endsec{height:1px;background:var(--line);margin:40px 0 0}
+.foot{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+
+@media (max-width:720px){
+  .wrap{padding:0 16px 100px}.doctitle{font-size:28px}.bar-in{padding:7px 14px}
+  #clock{min-width:66px}
+}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  .bar,.run,.tick,.endsec{display:none!important}
+  body{font-size:10pt;line-height:1.42;background:#fff}
+  .wrap{max-width:none;padding:0}
+  .session{break-before:page;margin:0}
+  .session:first-of-type{break-before:auto}
+  .shead{box-shadow:none;padding:8pt 10pt;margin-bottom:8pt}
+  .shead h2{font-size:14pt}
+  .box,tr{break-inside:avoid}
+  .tw,table{break-inside:auto}
+  thead{display:table-header-group}
+  table{font-size:8.8pt}th,td{padding:4pt 5pt}
+  h3.blk{font-size:12pt;margin:12pt 0 5pt}
+}
+</style>
+</head><body>
+<div class="bar"><div class="bar-in">
+  <span class="brand">Data Privacy · 2h30</span>
+  <div class="chips"><button class="chip b-s1" data-s="1">S1 · 30m</button><button class="chip b-s2" data-s="2">S2 · 30m</button><button class="chip b-s3" data-s="3">S3 · 25m</button><button class="chip b-s4" data-s="4">S4 · 20m</button><button class="chip b-s5" data-s="5">S5 · 20m</button><button class="chip b-s6" data-s="6">S6 · 15m</button><button class="chip b-s7" data-s="7">S7 · 10m</button></div>
+  <div class="timerbox">
+    <span id="cnt" style="font-size:11.5px;color:#5d6673">0/7</span>
+    <span id="clock">00:00</span>
+    <span id="state">ready</span>
+    <button class="btn" id="goall">2:30</button>
+    <button class="btn" id="halt">stop</button>
+  </div>
+</div><div class="prog"><i></i></div></div>
+<div class="wrap">
+<div class="cover"><h1 class="doctitle">DATA PRIVACY — 2 HOUR 30 MINUTE VERSION</h1>
+<p class="coversub">Theory only · no code · six timed sessions + blank-page test</p>
+<p><strong>For:</strong> Dezzki · <strong>Source:</strong> the consolidated PDF (page refs included) · <strong>Language:</strong> simple English <strong>How to use:</strong> press the timer button for each session, read the block, close the tab, and say the SAY-ALOUD lines out loud. Do not read passively — every session ends with something you produce.</p>
+<p><strong>What this version is:</strong> all 22 syllabus topics, one example each, trimmed tables, 66 viva questions, no code. <strong>What it is not:</strong> the full reference. If the examiner goes deep on one topic, open <code>VIVA_NOTES.pdf</code> for that topic only.</p>
+</div><section class="session s1" id="s1"><div class="shead"><div class="snum">SESSION 1<span class="smins">30 min</span></div><h2>CONCEPTS AND LAWS (30 min)</h2><div class="sctl"><button class="run" data-min="30" data-s="1">Start timer</button><label class="tick"><input type="checkbox" data-s="1"> done</label></div></div>
+<p class="ssub">Topics 1–6 · PDF p60–66, p74–78, p83–96, p122–152 · DPDP Act is ⊕ EXTRA</p>
+<h3 class="blk">1.1 The four definitions you will be asked first</h3>
+<p><strong>Data privacy</strong> — a person's right to control their personal data: what is collected, by whom, why, and who receives it. <strong>In simple words:</strong> privacy is <em>control</em>, not secrecy.</p>
+<p><strong>Information privacy (ITU-T X.800)</strong> — the right of individuals to control or influence what information about them may be collected and stored, and by whom and to whom it may be disclosed.</p>
+<p><strong>PII (NIST SP 800-122)</strong> — information that can <strong>distinguish or trace</strong> a person, or that is <strong>linked or linkable</strong> to a person.</p>
+<ul><li><strong>Distinguish</strong> = name one specific person. <strong>Trace</strong> = find an aspect of their activity. <strong>Linked</strong> = actually connected. <strong>Linkable</strong> = <em>could</em> be connected.</li></ul>
+<p><strong>Anonymity vs privacy (Skopek)</strong> — privacy: identity known, fact hidden. Anonymity: fact known, identity hidden. <em>Two sides of the same coin.</em></p>
+<h3 class="blk">1.2 Privacy vs security — the answer that earns marks</h3>
+<div class="tw"><table><thead><tr><th>Point</th><th>Privacy</th><th>Security</th></tr></thead><tbody><tr><td>Question</td><td><strong>Should</strong> we use this data, and for what?</td><td><strong>How</strong> do we protect it?</td></tr><tr><td>Covers</td><td>purpose, consent, minimisation, sharing</td><td>confidentiality, integrity, availability</td></tr><tr><td>Applies to</td><td>even <strong>authorised</strong> use</td><td>mainly <strong>unauthorised</strong> use</td></tr><tr><td>Example</td><td>"May I use this for marketing?"</td><td>"Is the database locked?"</td></tr></tbody></table></div>
+<p><strong>One line:</strong> security protects the data; privacy protects the person. Security is a <strong>subset</strong> of the privacy problem, because privacy also covers harm from legal processing.</p>
+<p><strong>The shared five (with different emphasis):</strong> accountability (actions vs disclosure trail) · integrity (data corruption vs wrong PII used to judge a person) · aggregation (sensitivity of combined data vs no new PII without permission) · confidentiality (access control vs disclosure only for the collected purpose) · destruction (unrecoverable vs full elimination when purpose ends).</p>
+<h3 class="blk">1.3 Privacy vs utility, and usability</h3>
+<p><strong>Utility</strong> = useful information left in the data. More privacy usually means <strong>less utility</strong> — but good design (Privacy by Design) pushes both up. <strong>Usability</strong> = how easy the privacy features are to use. Different from utility — do not mix them. <strong>Example:</strong> remove names and ZIP codes → safe, but you cannot study income by region.</p>
+<h3 class="blk">1.4 Types of sensitive data</h3>
+<p><strong>Sensitive PII</strong> — PII that, if lost, causes harm, embarrassment, inconvenience or unfairness. US Commerce list: SSN · place and date of birth · mother's maiden name · biometrics · medical · financial · card numbers · passport · sensitive employment data · criminal history · anything stigmatising. <strong>Non-sensitive example:</strong> name, work email, work phone.</p>
+<p><strong>Sensitivity is contextual.</strong> A list of attendees at a public meeting is not sensitive. A list of police officers, or of employees with overdue training, is sensitive.</p>
+<p><strong>Four categories, in risk order:</strong> PII → de-identified → anonymous → aggregated.</p>
+<ul><li><strong>De-identified</strong> — PII removed; may be reversible with a key.</li><li><strong>Anonymous</strong> — cannot be re-identified by any reasonable means.</li><li><strong>Aggregated</strong> — group summary.</li></ul>
+<p><strong>Even aggregation leaks.</strong> A school publishes "above grade level: 20–29". One student joins and it becomes "30–39". Comparing the two tables identifies that student's level.</p>
+<h3 class="blk">1.5 EI, QI, SD — the classification that runs through the whole course</h3>
+<div class="tw"><table><thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td><strong>EI</strong> — explicit identifiers</td><td>name a person directly</td><td>name, SSN, insurance ID</td></tr><tr><td><strong>QI</strong> — quasi-identifiers</td><td>name a person indirectly; <strong>publicly available</strong></td><td>ZIP, date of birth, gender</td></tr><tr><td><strong>SD</strong> — sensitive data</td><td>the confidential fact</td><td>disease, salary</td></tr><tr><td><strong>NSD</strong> — non-sensitive</td><td>harmless here</td><td>blood group in a gym list</td></tr></tbody></table></div>
+<p><strong>The core idea:</strong> EI and QI look harmless alone. SD is just a fact. <strong>QI + SD together identify a person.</strong> <strong>The number:</strong> ZIP + date of birth + gender identify <strong>83 % of the US population</strong> (your book's figure; Sweeney's original paper says 87 %).</p>
+<h3 class="blk">1.6 FIPPs — the ancestor of every privacy law</h3>
+<p><strong>HEW report, USA, 1973</strong> (5 principles). Core idea <strong>mutuality</strong>: a record about you must let you participate in deciding its content and use; anything else is an unfair information practice unless law allows it.</p>
+<p><strong>OECD, 1980 — 8 principles:</strong></p>
+<div class="tw"><table><thead><tr><th>Principle</th><th>One line</th></tr></thead><tbody><tr><td>Collection limitation</td><td>collect only what is needed, fairly, with knowledge or consent</td></tr><tr><td>Data quality</td><td>relevant, accurate, complete, current</td></tr><tr><td>Purpose specification</td><td>state the purpose at collection</td></tr><tr><td>Use limitation</td><td>no other use without consent or law</td></tr><tr><td>Security safeguards</td><td>protect against loss and unauthorised access</td></tr><tr><td>Openness</td><td>publish policy, be contactable</td></tr><tr><td>Individual participation</td><td>see, challenge and correct your data</td></tr><tr><td>Accountability</td><td>the controller answers for compliance</td></tr></tbody></table></div>
+<h3 class="blk">1.7 Privacy by Design and privacy engineering</h3>
+<p><strong>PbD</strong> = privacy is designed in from the start (ISO 29100: consider safeguards at design time).</p>
+<p><strong>Cavoukian's 7 principles:</strong> proactive not reactive · privacy as the default · embedded into design · full functionality (positive-sum) · end-to-end security across the life cycle · visibility and transparency · respect for user privacy.</p>
+<p><strong>Privacy engineering</strong> (NISTIR 8062) = the engineering discipline across the whole life cycle. PbD is the philosophy; engineering is how it gets built. EDPS: PbD principles must be <strong>translated into engineering methodologies</strong>. <strong>NIST's three objectives:</strong> predictability · manageability · disassociability.</p>
+<p><strong>Privacy risk assessment:</strong> four elements (asset, threat, vulnerability, control) and three steps (impact → likelihood → risk = impact × likelihood). Risk assessment + control selection = <strong>PIA</strong>, the GDPR name is <strong>DPIA</strong>.</p>
+<h3 class="blk">1.8 GDPR — the skeleton you must be able to draw</h3>
+<p><strong>Facts:</strong> Regulation (EU) <strong>2016/679</strong> · in force <strong>25 May 2018</strong> · replaces Directive <strong>95/46/EC</strong> · <strong>99 articles, 11 chapters, 173 recitals</strong> · applies to EU and to any company offering goods/services to people in the EU or monitoring their behaviour.</p>
+<p><strong>Article vs recital:</strong> article = the binding rule; recital = explanation.</p>
+<p><strong>Roles:</strong> data subject (the person) · <strong>controller</strong> (decides purposes and means) · <strong>processor</strong> (acts on instructions) · DPO · supervisory authority.</p>
+<p><strong>7 principles (Art 5):</strong> fair, lawful, transparent · purpose limitation · data minimisation · accuracy · storage limitation · integrity and confidentiality · <strong>accountability</strong> (you must prove compliance).</p>
+<p><strong>6 lawful bases (Art 6):</strong> consent · contract · legal obligation · vital interests · public task · legitimate interests.</p>
+<p><strong>8 rights:</strong> informed · access · rectification · erasure · restriction · portability · object · automated decision-making.</p>
+<p><strong>Special categories (Art 9):</strong> racial or ethnic origin · political opinions · religious or philosophical beliefs · trade-union membership · genetic · biometric (for unique ID) · health · sex life or sexual orientation. You need an Art 6 basis <strong>and</strong> one of 10 Art 9 conditions.</p>
+<p><strong>The 10 conditions (names only):</strong> explicit consent · employment and social-security law · vital interests where the person cannot consent · not-for-profit bodies and their members · data <strong>manifestly made public</strong> by the person · legal claims and courts · substantial public interest · preventive or occupational medicine and health care · public health · archiving, research and statistics (Art 89).</p>
+<p><strong>Children:</strong> under <strong>16</strong> needs parental consent for information-society services (states may lower to 13).</p>
+<p><strong>Controller duties:</strong> by design and by default (Art 25) · records of processing (Art 30, exempt under <strong>250 employees</strong> unless risky, not occasional, or special categories) · security (Art 32: pseudonymisation, encryption, resilience, regular testing) · <strong>breach notice to the authority within 72 hours</strong> · DPO · DPIA.</p>
+<p><strong>DPO is mandatory if:</strong> public authority, <strong>or</strong> core activity is regular and systematic monitoring on a large scale, <strong>or</strong> core activity is large-scale special-category data.</p>
+<p><strong>DPIA in 7 steps:</strong> describe processing → necessity and proportionality → measures already planned → assess risks → measures to reduce risk → document → monitor and review. <strong>Residual high risk → consult the authority first (Art 36).</strong></p>
+<p><strong>Penalty:</strong> up to <strong>€20 million or 4 % of global turnover</strong>.</p>
+<h3 class="blk">1.9 Other laws and the standards map</h3>
+<p><strong>US laws (no single federal privacy law — a collection of sector laws):</strong></p>
+<div class="tw"><table><thead><tr><th>Law</th><th>Covers</th></tr></thead><tbody><tr><td>Privacy Act 1974</td><td>how federal agencies collect and disclose PII</td></tr><tr><td>HIPAA 1996</td><td>health records</td></tr><tr><td>FERPA 1974</td><td>student education records</td></tr><tr><td>GLBA 1999</td><td>financial institutions</td></tr><tr><td>FACTA 2003</td><td>credit transactions and identity theft</td></tr><tr><td>CCPA (California)</td><td>broad "personal information", consumer rights</td></tr></tbody></table></div>
+<p><strong>Standards map — know which number is which:</strong></p>
+<div class="tw"><table><thead><tr><th>Standard</th><th>What it is</th></tr></thead><tbody><tr><td>ISO/IEC 27001</td><td>information security management system</td></tr><tr><td>ISO/IEC 27002</td><td>code of practice for security controls</td></tr><tr><td><strong>ISO/IEC 27701</strong></td><td><strong>privacy</strong> information management system — <strong>certifiable</strong></td></tr><tr><td>ISO/IEC 29100</td><td>privacy framework (11 principles)</td></tr><tr><td>ISO/IEC 29134</td><td>privacy impact assessment guidelines</td></tr><tr><td>ISO/IEC 29151</td><td>code of practice for PII protection (controls)</td></tr><tr><td>ISO/IEC 20889</td><td>de-identification vocabulary</td></tr><tr><td>NIST SP 800-122</td><td>protecting PII confidentiality</td></tr><tr><td>NIST Privacy Framework</td><td>Identify, Protect, Control, Inform, Respond</td></tr></tbody></table></div>
+<p><strong>ISO 29100's 11 principles:</strong> consent and choice · purpose legitimacy · collection limitation · data minimisation · use, retention and disclosure limitation · accuracy and quality · openness and notice · participation and access · accountability · information security · privacy compliance.</p>
+<h3 class="blk">1.10 DPDP Act 2023 — India (⊕ EXTRA, not in the PDF)</h3>
+<p><strong>Facts:</strong> Act <strong>22 of 2023</strong>, 11 August 2023. Rules notified 13 January 2025. Phases: <strong>13 Nov 2025</strong> (definitions, Board) · <strong>13 Nov 2026</strong> (Consent Managers) · <strong>13 May 2027</strong> (main fiduciary duties).</p>
+<div class="tw"><table><thead><tr><th>DPDP term</th><th>GDPR term</th><th>Meaning</th></tr></thead><tbody><tr><td>Data Principal</td><td>data subject</td><td>the person</td></tr><tr><td>Data Fiduciary</td><td>controller</td><td>decides purpose and means</td></tr><tr><td>Data Processor</td><td>processor</td><td>works under a valid contract</td></tr><tr><td>Consent Manager</td><td>—</td><td>Board-registered single point to give, manage and withdraw consent</td></tr><tr><td>Significant Data Fiduciary</td><td>—</td><td>notified class: volume, sensitivity, risk to rights, sovereignty, electoral democracy, State security, public order</td></tr><tr><td>Data Protection Board</td><td>supervisory authority</td><td>regulator and adjudicator</td></tr></tbody></table></div>
+<p><strong>Consent model:</strong> lawful purpose <strong>and</strong> (consent <strong>or</strong> legitimate uses). Consent must be free, specific, informed, unconditional, unambiguous, by clear action, limited to what is necessary. <strong>Withdrawal must be as easy as giving.</strong> The fiduciary must <strong>prove</strong> consent. <strong>Legitimate uses (s.7):</strong> data given voluntarily · State benefits and subsidies · disaster or epidemic · legal obligations · medical emergency · employment · credit and defaulter checks · mergers · debt recovery.</p>
+<p><strong>Fiduciary duties (s.8):</strong> liable even when a processor does the work · processors only by valid contract · keep data complete, accurate, consistent when used for decisions · technical and organisational measures · <strong>reasonable security safeguards</strong> · <strong>report breach to the Board and to each affected person</strong> · erase when consent ends or purpose is over · publish DPO contact · grievance mechanism.</p>
+<p><strong>Children (s.9):</strong> below <strong>18</strong> · verifiable parental consent · <strong>no tracking or behavioural monitoring</strong> · <strong>no targeted advertising</strong>.</p>
+<p><strong>SDF duties (s.10):</strong> India-based DPO · independent data auditor · periodic DPIA and audits.</p>
+<p><strong>Four rights (ss.11–14):</strong> access · correction and erasure · grievance redressal · <strong>nomination</strong>. <strong>No portability, no objection right, no explanation right.</strong></p>
+<p><strong>Penalties:</strong> ₹250 crore (security safeguards) · ₹200 crore (breach notice) · ₹200 crore (children) · ₹150 crore (SDF) · ₹50 crore (other) · ₹10,000 (principal's duties). Money goes to the Consolidated Fund of India — <strong>no compensation</strong> to individuals.</p>
+<p><strong>GDPR vs DPDP — write this table from memory:</strong></p>
+<div class="tw"><table><thead><tr><th>Point</th><th>GDPR</th><th>DPDP</th></tr></thead><tbody><tr><td>Basis</td><td>6 lawful bases</td><td>consent + legitimate uses</td></tr><tr><td>Rights</td><td>8</td><td>4</td></tr><tr><td>Regulator</td><td>independent authorities</td><td>Data Protection Board</td></tr><tr><td>DPO</td><td>broad trigger</td><td>SDFs only, India-based</td></tr><tr><td>Child</td><td>16</td><td>18</td></tr><tr><td>Cross-border</td><td>adequacy list</td><td>negative list</td></tr><tr><td>Breach</td><td>72 h to authority</td><td>Board + each person</td></tr><tr><td>Penalty</td><td>€20m / 4 % + compensation</td><td>₹250 crore, no compensation</td></tr></tbody></table></div>
+<div class="box hand"><span class="tag">Write this</span><p>the GDPR-vs-DPDP table above, from memory, in 4 minutes. Then check it.</p></div>
+<div class="box say"><span class="tag">Say this</span><p>"GDPR is rights-first; DPDP is consent plus legitimate uses, with the Board as the enforcement channel instead of the individual."</p></div>
+<div class="box test"><span class="tag">Self-test</span><p>name 7 GDPR principles · 6 lawful bases · 8 rights · 4 DPDP rights · 3 DPO triggers.</p></div>
+<div class="endsec"></div>
+<section class="session s2" id="s2"><div class="shead"><div class="snum">SESSION 2<span class="smins">30 min</span></div><h2>ATTACKS, BREACHES AND CRYPTOGRAPHY (30 min)</h2><div class="sctl"><button class="run" data-min="30" data-s="2">Start timer</button><label class="tick"><input type="checkbox" data-s="2"> done</label></div></div>
+<p class="ssub">Topics 7–14 · PDF p34–58</p>
+<h3 class="blk">2.1 Attacks (X.800)</h3>
+<p><strong>Attack</strong> = any action that compromises security. <strong>Threat</strong> = a possible danger. <strong>Breach</strong> = a successful exposure of data.</p>
+<p><strong>Passive (2 types)</strong> — observes, does not change:</p>
+<ol><li><strong>Release of message contents</strong> — reading an email, call or file.</li><li><strong>Traffic analysis</strong> — content is encrypted, but the pattern (who, how often, how long) is studied.</li></ol>
+<p><strong>Active (4 types)</strong> — alters or disrupts:</p>
+<ol><li><strong>Masquerade</strong> — pretending to be another entity. Special case: <strong>man-in-the-middle</strong>.</li><li><strong>Replay</strong> — capture a valid message and resend it.</li><li><strong>Modification</strong> — change, delay or reorder a message.</li><li><strong>Denial of service</strong> — block messages or flood the system.</li></ol>
+<div class="tw"><table><thead><tr><th>Point</th><th>Passive</th><th>Active</th></tr></thead><tbody><tr><td>Change to data</td><td>none</td><td>yes</td></tr><tr><td>Detection</td><td>very hard</td><td>easier</td></tr><tr><td>Defence</td><td><strong>prevention</strong> (encryption)</td><td><strong>detection and recovery</strong></td></tr><tr><td>Harm</td><td>confidentiality</td><td>integrity, authenticity, availability</td></tr></tbody></table></div>
+<div class="box say"><span class="tag">Say this</span><p>"Passive attacks can be prevented but not easily detected. Active attacks can be detected but not absolutely prevented."</p></div>
+<p><strong>Six security services:</strong> authentication · access control · data confidentiality · data integrity · non-repudiation · availability. <strong>Eight mechanisms:</strong> cryptography · data integrity checks · digital signature · authentication exchange · traffic padding · routing control · notarisation · access control. <strong>One line:</strong> services are what we want; mechanisms are how we get it; attacks are what we stop.</p>
+<h3 class="blk">2.2 Breaches</h3>
+<p><strong>Definition:</strong> unauthorised access, disclosure, alteration, loss or destruction of personal data.</p>
+<p><strong>7 causes:</strong> hacking · phishing · weak or reused passwords · insider threat · malware or ransomware · human error · unpatched software.</p>
+<p><strong>4 types:</strong> confidentiality breach (exposure) · integrity breach (alteration) · availability breach (ransomware) · credential breach (stolen passwords).</p>
+<p><strong>Duties:</strong> GDPR — notify the authority within <strong>72 hours</strong>, tell affected people if risk is high. DPDP — inform the <strong>Board</strong> and <strong>each affected person</strong>.</p>
+<p><strong>Impact:</strong> individuals — identity theft, fraud, distress, discrimination. Organisation — fines, law suits, customer loss, reputation, share price.</p>
+<p><strong>Examples to quote:</strong> <strong>Equifax (2017)</strong> — unpatched software, about 147 million people affected. <strong>Aadhaar-linked leaks</strong> — repeated reports of exposed databases and APIs. <strong>Cambridge Analytica (2018)</strong> — data taken through a quiz app, not a hack but an <strong>abuse of authorised access</strong> — which is why privacy law must also cover legal processing.</p>
+<h3 class="blk">2.3 Harm: insecure use vs imprecise use</h3>
+<div class="tw"><table><thead><tr><th>Point</th><th>Insecure use</th><th>Imprecise use</th></tr></thead><tbody><tr><td>Meaning</td><td>unauthorised or illegal use</td><td>authorised use, done badly</td></tr><tr><td>Examples</td><td>theft, loss, over-sharing</td><td>bad medical apps, wrong credit scores</td></tr><tr><td>Covered by law?</td><td><strong>yes</strong></td><td><strong>mostly no</strong></td></tr></tbody></table></div>
+<p><strong>Evidence:</strong> 3 of 4 melanoma apps classified <strong>30 % or more</strong> melanomas as "not concerning" · wearables reduced weight-loss results · filter bubbles make you less informed but more certain. <strong>What is needed to judge a system:</strong> <strong>false-positive and false-negative rates</strong>, plus the cost of each error. <strong>Breast screening (Cochrane 2013):</strong> may do more harm than good; knowing the <em>purpose</em> could never reveal that.</p>
+<h3 class="blk">2.4 Cryptography basics</h3>
+<p><strong>Goals:</strong> confidentiality · integrity · authenticity · non-repudiation. <strong>Vocabulary:</strong> plaintext · ciphertext · encryption · decryption · key · cipher · cryptanalysis · brute force (average half the keyspace). <strong>Three families:</strong> keyless (hash, PRNG) · single-key (AES, MAC) · two-key (RSA, ECC, signatures).</p>
+<h3 class="blk">2.5 Symmetric encryption</h3>
+<p><strong>Definition:</strong> the same secret key encrypts and decrypts. <strong>Five ingredients:</strong> plaintext · encryption algorithm · secret key · ciphertext · decryption algorithm. <strong>Two requirements:</strong> a strong algorithm (safe even if attacker knows it and has plaintext–ciphertext pairs) · a secret key delivered safely. <strong>Key distribution — 3 ways:</strong> one party sends it securely · both run a key-exchange protocol · a third party distributes it. <strong>Two attacks:</strong> cryptanalysis (uses structure and known text) · brute force (try all keys). If the key falls, <strong>all past and future messages</strong> are exposed. <strong>Algorithm:</strong> <strong>AES</strong> with <strong>128, 192 or 256-bit</strong> keys. DES (56-bit) is obsolete. <strong>Weakness:</strong> key management — n users need about n(n−1)/2 keys.</p>
+<h3 class="blk">2.6 Asymmetric encryption</h3>
+<p><strong>Definition:</strong> two related keys — <strong>public</strong> (everyone) and <strong>private</strong> (owner only). What one locks, the other opens. <strong>Six ingredients:</strong> plaintext · algorithm · public key · private key · ciphertext · decryption algorithm.</p>
+<div class="tw"><table><thead><tr><th>Direction</th><th>Encrypt with</th><th>Read by</th><th>Gives</th></tr></thead><tbody><tr><td>Confidentiality</td><td><strong>receiver's public key</strong></td><td>receiver only</td><td>secrecy</td></tr><tr><td>Authentication</td><td><strong>sender's private key</strong></td><td>anyone</td><td>proof of origin</td></tr></tbody></table></div>
+<p><strong>Four uses:</strong> encryption · digital signature · key exchange · user authentication. <strong>Limitation:</strong> very slow → use only for small blocks. <strong>Hybrid:</strong> asymmetric once to share a symmetric session key, then AES for the data. That is how HTTPS works. <strong>Sizes:</strong> RSA <strong>2048</strong> · ECDSA <strong>224</strong>.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Symmetric</th><th>Asymmetric</th></tr></thead><tbody><tr><td>Keys</td><td>one shared secret</td><td>public + private pair</td></tr><tr><td>Speed</td><td>fast</td><td>slow</td></tr><tr><td>Keys for n users</td><td>~n(n−1)/2</td><td>2 per user</td></tr><tr><td>Non-repudiation</td><td>no</td><td><strong>yes</strong></td></tr><tr><td>Use</td><td>bulk data</td><td>keys and signatures</td></tr></tbody></table></div>
+<h3 class="blk">2.7 Hashing</h3>
+<p><strong>Definition:</strong> any-length input → <strong>fixed-length</strong> output (digest). One-way and many-to-one. <strong>Six properties:</strong> variable input · fixed output · efficient · preimage resistant · second-preimage resistant · collision resistant. <strong>Use 1 — integrity:</strong> hash the message, encrypt the hash with the shared key, send both; the receiver recomputes and compares. This is a <strong>MAC</strong>. <strong>Use 2 — signatures:</strong> sign the hash, not the whole document (faster, and any change flips the hash). <strong>Use 3 — passwords:</strong> store <strong>salt + hash</strong>.</p>
+<ul><li><strong>Salt</strong> = random value per password. It stops <strong>rainbow tables</strong> and hides identical passwords.</li><li>Use deliberately slow hashes (bcrypt, Argon2), not plain SHA-256, which is too fast.</li></ul>
+<p><strong>Sizes:</strong> SHA-2 and SHA-3 from <strong>224 to 512 bits</strong>. SHA-256 = 64 hex characters. <strong>Hashing is not anonymization:</strong> it is deterministic, so records stay <strong>linkable</strong>; low-entropy values can be brute-forced.</p>
+<div class="tw"><table><thead><tr><th>Point</th><th>Hashing</th><th>Encryption</th></tr></thead><tbody><tr><td>Direction</td><td>one-way</td><td>reversible</td></tr><tr><td>Key</td><td>none</td><td>required</td></tr><tr><td>Purpose</td><td>integrity, passwords</td><td>confidentiality</td></tr><tr><td>Example</td><td>SHA-256</td><td>AES, RSA</td></tr></tbody></table></div>
+<h3 class="blk">2.8 Digital signatures</h3>
+<p><strong>Definition (FIPS 186-4):</strong> a cryptographic transformation that gives <strong>origin authentication, data integrity and non-repudiation</strong>.</p>
+<p><strong>Steps:</strong> hash the message → encrypt the hash with the <strong>sender's private key</strong> → send message + signature → receiver hashes and verifies with the <strong>sender's public key</strong>. <strong>Three properties:</strong> origin · integrity · non-repudiation. <strong>Not confidentiality.</strong> <strong>Digital vs electronic signature:</strong> digital uses cryptography and a key pair and is verifiable; electronic is any electronic mark (typed name, scan) and is easier to dispute. Every digital signature is electronic; not the reverse.</p>
+<p><strong>PKI — why it exists:</strong> if people simply publish keys, an attacker publishes their own key claiming to be you. A central directory does not scale. <strong>Certificate:</strong> owner identity + <strong>public key</strong> + validity, <strong>digitally signed by a CA</strong>. Format <strong>X.509</strong>. <strong>Components:</strong> end entity · <strong>CA</strong> (signs, issues CRLs) · <strong>RA</strong> (verifies identity) · repository · relying party · <strong>CRL</strong> (revoked certificates). <strong>Revoked because:</strong> private key compromised, no longer certified, certificate compromised. <strong>Hierarchy:</strong> a <strong>root CA</strong> signs subordinate CAs; root certificates are pre-installed in browsers and phones.</p>
+<div class="box hand"><span class="tag">Write this</span><p>three diagrams — symmetric flow, asymmetric two directions, signature (hash → private key → verify with public key).</p></div>
+<div class="box say"><span class="tag">Say this</span><p>"Encrypt with their public key for secrecy; sign with your private key for proof."</p></div>
+<div class="box test"><span class="tag">Self-test</span><p>2 passive + 4 active attacks · 5 symmetric ingredients · 6 hash properties · 3 signature properties · 5 PKI parts.</p></div>
+<div class="endsec"></div>
+<section class="session s3" id="s3"><div class="shead"><div class="snum">SESSION 3<span class="smins">25 min</span></div><h2>ANONYMIZATION AND PRIVACY-ENHANCING TECHNIQUES (25 min)</h2><div class="sctl"><button class="run" data-min="25" data-s="3">Start timer</button><label class="tick"><input type="checkbox" data-s="3"> done</label></div></div>
+<p class="ssub">Topics 15–19 · PDF p161–180, p207–242</p>
+<h3 class="blk">3.1 What anonymization actually is</h3>
+<p><strong>Definition:</strong> logically separate identifying information (EI and QI) from sensitive data (SD), so an adversary cannot link a person to their facts.</p>
+<p><strong>Formula:</strong> <strong>D′ = T(D_QI)</strong></p>
+<ul><li><strong>EI</strong> → masked and removed.</li><li><strong>QI</strong> → transformed by function <strong>T</strong>.</li><li><strong>SD</strong> → left unchanged, so analysis still works.</li></ul>
+<p><strong>In simple words:</strong> the facts stay true; the link to the person is broken.</p>
+<p><strong>Why organisations do it:</strong> legal compliance (anonymous data falls outside personal-data rules) · sharing with vendors and researchers · analytics · realistic test data · outsourcing and BPO.</p>
+<h3 class="blk">3.2 Harms from collection and reuse</h3>
+<p><strong>Harms of collection itself:</strong> chilling effect · loss of autonomy · power imbalance · aggregation risk · mission creep · every collection creates a future breach target.</p>
+<p><strong>Public fears (surveys):</strong> loss of control · identity theft and fraud · nuisance marketing · discrimination. <strong>Privacy paradox:</strong> people say they care but keep sharing. Taylor: this is <strong>rational</strong>, because they cannot see the benefit or the accuracy of the deal.</p>
+<p><strong>Reuse harms:</strong> secondary use (function creep) · aggregation (new facts appear) · re-identification · imprecise use · differential pricing · discrimination. <strong>Re-identification:</strong> linking de-identified data back to a person, by using a stored code, by joining a public dataset, or by background knowledge. <strong>The classic case:</strong> Sweeney joined "anonymized" hospital records with <strong>voter rolls</strong> on ZIP + birth date + gender, found Governor <strong>Weld's</strong> record and mailed it to him.</p>
+<h3 class="blk">3.3 The four protection methods</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>How</th><th>Strength</th><th>Weakness</th></tr></thead><tbody><tr><td>Cryptography</td><td>encrypt</td><td>strongest</td><td>unreadable → no analytics; key risk</td></tr><tr><td>Anonymization</td><td>change values, keep meaning</td><td>usable data</td><td>privacy–utility balance is hard</td></tr><tr><td>Tokenization</td><td>replace with a token, same format</td><td>useless outside the app</td><td>needs a vault; not for analytics</td></tr><tr><td>Hashing</td><td>one-way transform</td><td>irreversible</td><td>linkable; brute-forceable</td></tr></tbody></table></div>
+<p><strong>Privacy vs utility:</strong> crypto is 0 or 1; anonymization is <strong>shades of grey</strong> and can be tuned. Anonymization is an <strong>optimisation problem</strong> — smallest distortion that still meets the privacy requirement. <strong>Utility lives in the QI–SD correlation.</strong> Destroy the correlation and the data is useless. <strong>HIPAA example:</strong> HIPAA lists <strong>18 identifiers</strong>, including <strong>admission date</strong>. Anonymizing it blocks studies of treatment timing — the trade-off in one example.</p>
+<p><strong>Measuring privacy:</strong> <em>statistical</em> — how much the perturbed values vary (more variance, more privacy); <em>probabilistic</em> — what an attacker with <strong>background knowledge</strong> can infer. <strong>Measuring utility:</strong> the statistical distance between the original and anonymized QI distribution — closer means more utility, plus how much of the QI–SD correlation survives.</p>
+<h3 class="blk">3.4 Pseudonymization</h3>
+<p>Replace identifiers with pseudonyms. It keeps <strong>linkability</strong>, so it suits internal use.</p>
+<div class="tw"><table><thead><tr><th>Approach</th><th>Example</th></tr></thead><tbody><tr><td>Masking</td><td><code>888-23-5322 → &lt;XXX-XX-5322&gt;</code></td></tr><tr><td>Tokenization (table)</td><td><code>Mondo Bamber → Fiona Molyn</code></td></tr><tr><td>Hashing</td><td><code>foo@bar.com → 32dz22945…</code></td></tr><tr><td>Format-preserving encryption</td><td>phone number stays a phone number</td></tr></tbody></table></div>
+<div class="box warn"><span class="tag">Trap</span><p><strong>Say this:</strong> pseudonymization is <strong>not</strong> anonymization. It can be re-identified by linkage, and it creates a false sense of security.</p></div>
+<h3 class="blk">3.5 The k-anonymity ladder</h3>
+<p><strong>The three letters:</strong> <strong>k</strong> = number of people who share the same quasi-identifiers · <strong>l</strong> = number of distinct sensitive values in a group · <strong>t</strong> = allowed distance from the global distribution.</p>
+<p><strong>k-anonymity:</strong> generalize QIs and remove rows until every QI combination appears at least <strong>k</strong> times. Origin: Sweeney's attack on Governor Weld. <strong>It hides identity, not the attribute.</strong> <strong>Failure — homogeneity:</strong> if every 20–40-year-old in that ZIP has COVID, age + ZIP still reveals the diagnosis.</p>
+<p><strong>l-diversity:</strong> each group needs at least <strong>l</strong> different sensitive values. <strong>Failure — skew:</strong> you must drop rows, so the data stops representing reality (flu suddenly outnumbers COVID).</p>
+<p><strong>t-closeness:</strong> each group's distribution must be within <strong>t</strong> of the global distribution. <strong>Failure — no data:</strong> pushed to the limit, no rows can be released at all.</p>
+<div class="box say"><span class="tag">Say this</span><p><strong>The verdict:</strong> "k-anonymity is a hatchet where you need a chisel — no measurable guarantee, dataset-specific, and it injects bias. That is why differential privacy replaced it."</p></div>
+<h3 class="blk">3.6 Differential privacy — the current gold standard</h3>
+<p><strong>Why it exists:</strong> Dwork proved that <strong>any</strong> release allows some information gain, because you cannot know the attacker's <strong>auxiliary information</strong>. So the question changed from "is it anonymous?" to "<strong>how much privacy loss?</strong>"</p>
+<p><strong>Definition:</strong> for two databases differing by <strong>one person</strong>, and any output set S:</p>
+<p><strong>P[A(D1) ∈ S] ≤ e^ε × P[A(D2) ∈ S]</strong></p>
+<p><strong>Plain English:</strong> looking at the output, an attacker cannot tell whether <strong>you</strong> were in the data, beyond a factor of e^ε.</p>
+<p><strong>Height example:</strong> if someone knows you are 2 cm taller than average, publishing the average reveals your exact height — even if you were never in the dataset.</p>
+<p><strong>Epsilon (ε):</strong> smaller = more privacy, more noise. <strong>ε around 1 or below</strong> is usual.</p>
+<div class="tw"><table><thead><tr><th>It guarantees</th><th>It does not guarantee</th></tr></thead><tbody><tr><td>a bound on information gain</td><td>zero information loss</td></tr><tr><td>a way to measure privacy loss</td><td>protection of <strong>group</strong> facts</td></tr><tr><td>plausible deniability</td><td>accuracy for every use</td></tr></tbody></table></div>
+<p><strong>Laplace mechanism:</strong> add noise with scale <strong>sensitivity / ε</strong>. <strong>Sensitivity</strong> = maximum change one person can cause.</p>
+<ul><li>count → <strong>1</strong> · rating 0–5 → <strong>5</strong> · sum or average → <strong>unbounded</strong>, so <strong>clamp</strong> the values first (ages to 20–70 gives sum sensitivity <strong>50</strong>) · min/max → dangerous.</li></ul>
+<p><strong>Privacy budget:</strong> ε values <strong>add up</strong>. Track total ε across queries and spend it where accuracy matters. <strong>Gaussian mechanism:</strong> adds <strong>δ</strong>, so (ε, δ)-DP; keep <strong>δ ≤ 1/n or 2⁻³⁰</strong>. Laplace is (ε, 0). <strong>Scaling rule (memorise):</strong> Laplace noise grows with <strong>k</strong> (L1), Gaussian with <strong>√k</strong> (L2) — Gaussian wins when one person influences many values.</p>
+<p><strong>Privacy units:</strong> the guarantee protects one <strong>person</strong> by default, but it can be a <strong>device</strong>, a <strong>day</strong>, or an <strong>action</strong>. Smaller units give weaker guarantees, and heavy users ("superusers") stay more exposed.</p>
+<p><strong>Census example:</strong> after a <strong>reconstruction attack</strong> recovered age, gender and race with <strong>38 %</strong> accuracy (<strong>72 %</strong> in small areas), the US Census adopted DP for 2020. <strong>The criticism:</strong> noise can erase small or minority groups from statistics, which affects funding.</p>
+<h3 class="blk">3.7 Challenges in anonymization</h3>
+<p><strong>Six general challenges:</strong> background knowledge · high dimensionality · data dependencies · utility loss · reversibility · bias injection.</p>
+<div class="tw"><table><thead><tr><th>Data type</th><th>Structure</th><th>Main challenge</th></tr></thead><tbody><tr><td>Multidimensional</td><td>rows independent</td><td>QI/SD boundary, dimensionality, utility</td></tr><tr><td>Transaction</td><td>sparse 0/1 matrix</td><td>sparsity, no fixed schema</td></tr><tr><td>Longitudinal</td><td>repeated measures per person</td><td>keep clustering, correlation, time order</td></tr><tr><td>Graph</td><td>nodes and edges</td><td>identity, link and content disclosure; centrality identifies nodes</td></tr><tr><td>Time series</td><td>long measurement sequence</td><td>size, preserve mean and variance, support queries</td></tr></tbody></table></div>
+<p><strong>Three disclosure types:</strong> identity · attribute (content) · <strong>link</strong> (relationships). <strong>Graph warning:</strong> the more complex the structure, the <strong>easier</strong> re-identification becomes. <strong>DP's own limit:</strong> it protects individuals, not groups, and can hide small groups.</p>
+<div class="box hand"><span class="tag">Write this</span><p>the k → l → t ladder with its three failure words: <em>homogeneity, skew, no data</em>.</p></div>
+<div class="box say"><span class="tag">Say this</span><p>"No release can be guaranteed anonymous. Only a measured bound, which is what epsilon gives you."</p></div>
+<div class="box test"><span class="tag">Self-test</span><p>state the DP definition · what is sensitivity of a count, and of an unclamped sum? · Laplace vs Gaussian scaling · 5 data types and their challenge.</p></div>
+<div class="endsec"></div>
+<section class="session s4" id="s4"><div class="shead"><div class="snum">SESSION 4<span class="smins">20 min</span></div><h2>SURVEILLANCE, ETHICS AND BIAS (20 min)</h2><div class="sctl"><button class="run" data-min="20" data-s="4">Start timer</button><label class="tick"><input type="checkbox" data-s="4"> done</label></div></div>
+<p class="ssub">Topics 20–22 · PDF p5–25, p131–132</p>
+<h3 class="blk">4.1 Surveillance — the 5-step model</h3>
+<ol><li><strong>Define</strong> a propensity (likely to buy, likely to offend, likely to respond to a drug) and its attributes.</li><li><strong>Identify</strong> — collect attributes and put people into <strong>segments</strong>.</li><li><strong>Intervene</strong> — act differently per segment.</li><li><strong>Observe outcomes</strong> — collect what actually happened.</li><li><strong>Test the error rate</strong> — compare prediction with outcome.</li></ol>
+<p>Old surveillance stops at step 3. Digital systems run steps 4 and 5 continuously — that is what makes them powerful and dangerous.</p>
+<p><strong>To judge a system you need:</strong> false-positive rate, false-negative rate, and the <strong>cost of each error</strong>. <strong>Breast screening (Cochrane 2013):</strong> may cause more harm than good; the purpose alone could never reveal this.</p>
+<p><strong>Four reasons surveillance drifts to harm:</strong></p>
+<ul><li><strong>Proxy optimisation</strong> — tuned for clicks or renewals, not welfare.</li><li><strong>Filter bubbles</strong> — pleasing information hides useful information.</li><li><strong>Misaligned incentives</strong> — the operator's best error trade-off is not yours.</li><li><strong>Addictive products</strong> — the same machinery pushes gambling, loans, alcohol.</li></ul>
+<p><strong>Surveillance capitalism (Zuboff):</strong> behavioural data is the raw material, prediction is the product.</p>
+<h3 class="blk">4.2 Ethics of collection and use</h3>
+<p><strong>The core problem:</strong> privacy law asks "was the purpose lawful and was consent taken?" It does not ask "is this good for people?" So a system can be legal, consented, documented — and still harm millions.</p>
+<p><strong>Why informed consent fails — six reasons:</strong> complexity · power imbalance · breadth of what is asked · non-obvious consequences · no clear moment with continuous sensing · <strong>false assurance</strong> from a privacy notice.</p>
+<p><strong>The medical analogy:</strong> consent to treatment covers risks <strong>even when everything goes to plan</strong>, and it works only inside professional regulation and trust. Privacy consent has no equivalent oversight, so it cannot carry the same weight. <strong>Trust (book):</strong> a willing dependency, limited to an area of need, subject to overt and covert testing.</p>
+<p><strong>The transparency limit:</strong> knowing <em>what</em> an algorithm is for tells you nothing about whether it <em>works</em>. You need <strong>outcome data</strong>. <strong>"Right to explanation" — it does not really exist</strong> (Wachter, Mittelstadt, Floridi). GDPR Articles 13–15 and 22 give only a <strong>generic</strong> explanation, for example "you may or may not get the loan".</p>
+<p><strong>Three things regulators should do:</strong></p>
+<ol><li><strong>Independent access for audit</strong> — trusted third parties or regulators inspect the system and data.</li><li><strong>Split consent into intervention and monitoring</strong> — being judged is different from being studied for accuracy, and monitoring access protects everyone.</li><li><strong>Reform data ownership</strong> — population data is collectively created; treat some datasets as public infrastructure.</li></ol>
+<p><strong>Frameworks to name:</strong> deontology (some acts are wrong regardless of result) · utilitarianism (judge by total harm and benefit) · virtue ethics (what would a responsible engineer do) · <strong>contextual integrity (Nissenbaum)</strong> — flows must match the context · <strong>boyd</strong> — privacy is a collective understanding of social boundaries.</p>
+<h3 class="blk">4.3 Bias and discrimination</h3>
+<p><strong>Bias</strong> = a systematic error. <strong>Discrimination</strong> = unfair treatment of a group. Bias is the flaw; discrimination is the harm.</p>
+<div class="tw"><table><thead><tr><th>Source</th><th>What happens</th><th>Example</th></tr></thead><tbody><tr><td>Historical</td><td>data records past unfairness</td><td>past hiring favoured men</td></tr><tr><td>Representation</td><td>some groups are rare in the data</td><td>few dark-skinned faces in a face dataset</td></tr><tr><td>Measurement</td><td>the label is a bad proxy</td><td>arrests used as a proxy for crime</td></tr><tr><td>Proxy</td><td>a neutral field stands in for a protected one</td><td>ZIP code for race</td></tr><tr><td>Deployment</td><td>used for a different purpose</td><td>risk score used to punish, not help</td></tr><tr><td>Feedback loop</td><td>predictions shape future data</td><td>more policing → more arrests there</td></tr></tbody></table></div>
+<p><strong>Book examples:</strong> a data broker sells profiles and puts people at a financial disadvantage · a resume aggregator's algorithm is <strong>biased against women</strong> · insurance and credit refusal · differential pricing.</p>
+<p><strong>The law's blind spot — say this:</strong> if an algorithm performs worse <strong>for one ethnicity</strong>, it may be illegal discrimination. If it performs badly <strong>for everyone</strong>, it is generally legal. <strong>The law catches differential harm, not uniform imprecision.</strong></p>
+<p><strong>Bias inside privacy tools:</strong> DP noise can erase small groups from statistics; generalization can skew distributions.</p>
+<p><strong>Six ways to reduce bias:</strong> document the data (data cards, model cards) · measure accuracy <strong>per group</strong> · remove or justify proxies · use fairness metrics · keep a human in the loop · monitor after deployment.</p>
+<div class="box hand"><span class="tag">Write this</span><p>the 5 surveillance steps and the 6 bias sources — two columns, one minute each.</p></div>
+<div class="box say"><span class="tag">Say this</span><p>"Consent cannot price what nobody discloses. That is why the fix is audit access and outcome data, not a longer privacy notice."</p></div>
+<div class="box test"><span class="tag">Self-test</span><p>name the 5 steps · the 2 numbers needed to judge surveillance · 6 consent failures · 6 bias sources · why bias can be legal.</p></div>
+<div class="endsec"></div>
+<section class="session s5" id="s5"><div class="shead"><div class="snum">SESSION 5<span class="smins">20 min</span></div><h2>PRACTICALS IN WORDS (20 min)</h2><div class="sctl"><button class="run" data-min="20" data-s="5">Start timer</button><label class="tick"><input type="checkbox" data-s="5"> done</label></div></div>
+<p class="ssub">The 10 lab items from the guideline · theory only, no code · ⊕ EXTRA (not in the PDF)</p>
+<p><strong>Why this session exists:</strong> the examiner often starts the viva with the lab, because it is easy for them and hard to bluff. You need to describe each program in one minute, without a laptop.</p>
+<h3 class="blk">5.1 Caesar cipher</h3>
+<p><strong>What it is:</strong> a substitution cipher. Every letter is shifted by <strong>k</strong> positions; decryption shifts back. <strong>Example:</strong> k = 3 turns <code>HELLO</code> into <code>KHOOR</code>. <strong>Why it is weak:</strong> only <strong>25</strong> usable keys, so brute force takes seconds. It is monoalphabetic, so <strong>frequency analysis</strong> breaks it — in English, <code>E</code> is the most common letter, so the most common ciphertext letter is probably <code>E</code>. <strong>Viva answer:</strong> "Substitution cipher, shift by k. Weak because the keyspace is 25 and letter frequencies are unchanged."</p>
+<h3 class="blk">5.2 Rail Fence cipher</h3>
+<p><strong>What it is:</strong> a <strong>transposition</strong> cipher. Write the message in a zig-zag across a chosen number of rails, then read row by row. Letters are <strong>moved</strong>, not changed. <strong>Difference from Caesar:</strong> Caesar substitutes letters; Rail Fence rearranges them. <strong>Why it is weak:</strong> letter frequencies are unchanged, so frequency analysis still works. With few rails the pattern is easy to guess.</p>
+<h3 class="blk">5.3 SHA-256 password hashing</h3>
+<p><strong>What it is:</strong> a one-way hash. The same input always gives the same 256-bit output, shown as <strong>64 hex characters</strong>. <strong>Why it is used:</strong> you store the hash, never the password. On login you hash the attempt and compare. <strong>Why it cannot be decrypted:</strong> it is a one-way function. You can only guess inputs and hash them — which is exactly what an attacker does. <strong>Why plain SHA-256 is not enough for passwords:</strong> it is <strong>too fast</strong>, so an attacker can try billions per second. Use a deliberately slow hash such as <strong>bcrypt, scrypt or Argon2</strong>.</p>
+<h3 class="blk">5.4 Breach checking with Have I Been Pwned</h3>
+<p><strong>What it does:</strong> tells you whether a password appears in known breach data. <strong>The privacy trick — say this:</strong> you never send the password or the full hash. You send only the <strong>first five characters of the SHA-1 hash</strong>; the service returns all suffixes that share that prefix, and your program compares <strong>locally</strong>. Your query hides among hundreds of others. <strong>The technique name:</strong> <strong>k-anonymity</strong> on the hash prefix. <strong>Why SHA-1 here:</strong> it is only a lookup index, not a security proof. <strong>Viva answer:</strong> "It is a k-anonymity range query — the server learns five characters, not the password."</p>
+<h3 class="blk">5.5 Password generation from random words</h3>
+<p><strong>What it does:</strong> picks words from a dictionary with a <strong>cryptographically secure</strong> random generator and joins them. <strong>Why <code>secrets</code> and not <code>random</code>:</strong> the ordinary random module is predictable; <code>secrets</code> uses the operating system's secure source. <strong>The maths:</strong> entropy comes from <strong>dictionary size ^ number of words</strong>. Six words from a 10,000-word list is 10,000⁶ — very strong. Six words from a six-word list is 1,296 — useless. <strong>Viva answer:</strong> "Length and dictionary size decide strength, not symbol substitution."</p>
+<h3 class="blk">5.6 Brute-force simulation</h3>
+<p><strong>What it is:</strong> trying every combination until the target is found. <strong>The maths:</strong> keyspace = <strong>charset size ^ length</strong>. Lower-case only, length 6 → 26⁶ ≈ <strong>309 million</strong> attempts. At 10⁹ attempts per second that is about <strong>0.3 seconds</strong>. Length 12 → 26¹² ≈ 9.5 × 10¹⁶ → about <strong>3 years</strong>. <strong>The lesson:</strong> <strong>length beats complexity</strong>. Every extra character multiplies the work. <strong>Dictionary attack vs brute force:</strong> a dictionary attack tries common words and leaked passwords, so it is far faster than trying every combination.</p>
+<h3 class="blk">5.7 Digital signature demonstration</h3>
+<p><strong>What you demonstrate:</strong> generate a key pair, sign a message with the <strong>private key</strong>, verify with the <strong>public key</strong>. <strong>What happens if one byte changes:</strong> verification <strong>fails</strong>, because the hash changes. <strong>What it proves:</strong> origin, integrity, non-repudiation. <strong>Not</strong> confidentiality. <strong>Viva answer:</strong> "Sign with the private key, verify with the public key; a single changed byte breaks verification."</p>
+<h3 class="blk">5.8 Data privacy audit of an organisation</h3>
+<p><strong>Six steps:</strong></p>
+<ol><li><strong>Inventory</strong> — what personal data exists, and where.</li><li><strong>Flow map</strong> — collect → store → share → delete.</li><li><strong>Classification</strong> — sensitive or not, and under which law.</li><li><strong>Lawful basis and consent check.</strong></li><li><strong>Control gap analysis</strong> against ISO 27701 or the NIST Privacy Framework.</li><li><strong>DPIA for high-risk processing</strong>, then a remediation register with owners and dates.</li></ol>
+<p><strong>Viva answer:</strong> "The first step is discovery. You cannot protect data you have not found."</p>
+<h3 class="blk">5.9 Compliance plan for a regulation</h3>
+<p><strong>Five steps:</strong> map the obligations · assign an owner to each · run a gap assessment · write the controls and policies · set up monitoring, audit and training. <strong>For GDPR add:</strong> records of processing, a DPIA process, a 72-hour breach plan, a DPO where required, and transfer safeguards. <strong>How you prove compliance:</strong> documentation — records, DPIAs, policies, training logs, audit results.</p>
+<h3 class="blk">5.10 Ethical case analysis</h3>
+<p><strong>Structure:</strong> facts → stakeholders → harms and benefits → rights and duties → legal position → options → recommendation with justification. <strong>Viva answer:</strong> name the framework you used (deontology, utilitarianism, virtue ethics, contextual integrity) and say <strong>why</strong> you chose it.</p>
+<div class="box say"><span class="tag">Say this</span><p>"Every practical here exists to show one idea — that the keyspace, the salt, or the range query is what actually protects the person."</p></div>
+<div class="box test"><span class="tag">Self-test</span><p>why can a hash not be decrypted? · what does a salt prevent? · keyspace for 26 characters and length 6? · why is HIBP a k-anonymity query?</p></div>
+<div class="endsec"></div>
+<section class="session s6" id="s6"><div class="shead"><div class="snum">SESSION 6<span class="smins">15 min</span></div><h2>RECALL PACK (15 min)</h2><div class="sctl"><button class="run" data-min="15" data-s="6">Start timer</button><label class="tick"><input type="checkbox" data-s="6"> done</label></div></div>
+<p class="ssub">Cover the right column. Recite. Uncover. This is the highest-value 15 minutes of the day.</p>
+<h3 class="blk">6.1 Numbers</h3>
+<div class="tw"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>GDPR</td><td>2016/679 · in force <strong>25 May 2018</strong> · <strong>99 articles, 11 chapters, 173 recitals</strong> · 7 principles · 6 bases · 8 rights · <strong>72 hours</strong> · child <strong>16</strong> · <strong>250 employees</strong> · <strong>€20m / 4 %</strong></td></tr><tr><td>Crypto</td><td>AES <strong>128/192/256</strong> · SHA-2 and SHA-3 <strong>224–512</strong> · RSA <strong>2048</strong> · ECDSA <strong>224</strong> · FIPS 140-2 <strong>4 levels</strong> · <strong>X.509</strong></td></tr><tr><td>Anonymization</td><td>Sweeney <strong>83 %</strong> (book) · 87 % (original paper) · ε ≈ <strong>1</strong> · δ ≤ <strong>1/n</strong> or <strong>2⁻³⁰</strong> · noise scale = <strong>sensitivity/ε</strong> · Gaussian ∝ <strong>√k</strong>, Laplace ∝ <strong>k</strong></td></tr><tr><td>DPDP</td><td>Act <strong>22 of 2023</strong> · <strong>13 Nov 2025</strong> · <strong>13 Nov 2026</strong> · <strong>13 May 2027</strong> · child <strong>18</strong> · 4 rights · <strong>₹250 / 200 / 200 / 150 / 50 crore</strong> · ₹10,000</td></tr><tr><td>Puttaswamy</td><td><strong>2017</strong> · <strong>9 judges</strong> · Articles <strong>14, 19, 21</strong> · legality, legitimate aim, proportionality</td></tr><tr><td>History</td><td>HEW <strong>1973</strong> · OECD <strong>1980</strong> · Warren &amp; Brandeis <strong>1890</strong> · Prosser <strong>1960</strong></td></tr><tr><td>Evidence</td><td>3 of 4 melanoma apps wrong by <strong>30 %+</strong> · census <strong>38 %</strong> (72 % small areas) · Cochrane <strong>2013</strong></td></tr></tbody></table></div>
+<h3 class="blk">6.2 Ten traps</h3>
+<ol><li>Privacy is not security.</li><li>Encryption, hashing and pseudonymization are not anonymization.</li><li>k-anonymity hides identity, not attributes. DP protects individuals, not groups.</li><li>Consent is one of six GDPR bases.</li><li>Recital is not article; directive is not regulation.</li><li>ISO 29100 framework · 29151 controls · 27701 certifiable PIMS · 20889 de-identification.</li><li>NIST Privacy Framework = Identify, Protect, <strong>Control, Inform, Respond</strong>.</li><li>GDPR has no real right to explanation.</li><li>DPDP has no portability, no objection, no compensation.</li><li>Sensitivity is contextual.</li></ol>
+<h3 class="blk">6.3 Forty questions, forty answers</h3>
+<div class="tw"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody><tr><td>Define data privacy</td><td>control over what data about you is collected, by whom, why, and who gets it</td></tr><tr><td>Privacy vs security</td><td>privacy decides whether and why; security protects how</td></tr><tr><td>Privacy vs anonymity</td><td>identity known, fact hidden vs fact known, identity hidden</td></tr><tr><td>Privacy vs utility</td><td>stronger privacy usually reduces useful data</td></tr><tr><td>PII</td><td>data that can distinguish or trace a person, or is linked or linkable</td></tr><tr><td>Sensitive PII</td><td>SSN, DOB, biometrics, medical, financial, passport, criminal record</td></tr><tr><td>EI / QI / SD</td><td>direct identifiers / public indirect identifiers / confidential facts</td></tr><tr><td>Re-identification</td><td>linking de-identified data back to a person</td></tr><tr><td>De-identification vs anonymization</td><td>may be reversible with a key vs no key exists</td></tr><tr><td>Aggregation risk</td><td>combined data creates new facts; differencing isolates one person</td></tr><tr><td>FIPPs</td><td>HEW 1973 (5) expanded by OECD 1980 (8)</td></tr><tr><td>7 PbD principles</td><td>proactive, default, embedded, full functionality, end-to-end, transparency, respect</td></tr><tr><td>NIST privacy objectives</td><td>predictability, manageability, disassociability</td></tr><tr><td>7 GDPR principles</td><td>fair and lawful, purpose limitation, minimisation, accuracy, storage, security, accountability</td></tr><tr><td>6 lawful bases</td><td>consent, contract, legal obligation, vital interests, public task, legitimate interests</td></tr><tr><td>8 rights</td><td>informed, access, rectification, erasure, restriction, portability, object, automated decisions</td></tr><tr><td>DPO triggers</td><td>public authority, large-scale monitoring, large-scale special categories</td></tr><tr><td>DPIA steps</td><td>describe, proportionality, measures, risks, treatment, document, review</td></tr><tr><td>Residual high risk</td><td>prior consultation with the authority</td></tr><tr><td>DPDP roles</td><td>Data Principal, Data Fiduciary, Processor, Consent Manager, SDF, Board</td></tr><tr><td>DPDP rights</td><td>access, correction and erasure, grievance redressal, nomination</td></tr><tr><td>Puttaswamy test</td><td>legality, legitimate aim, proportionality</td></tr><tr><td>Passive attacks</td><td>release of contents, traffic analysis</td></tr><tr><td>Active attacks</td><td>masquerade, replay, modification, denial of service</td></tr><tr><td>Defence split</td><td>passive → prevent; active → detect and recover</td></tr><tr><td>Attack vs breach</td><td>attempt vs confirmed exposure</td></tr><tr><td>Breach types</td><td>confidentiality, integrity, availability, credential</td></tr><tr><td>Cryptography goals</td><td>confidentiality, integrity, authenticity, non-repudiation</td></tr><tr><td>3 algorithm families</td><td>keyless, single-key, two-key</td></tr><tr><td>Symmetric ingredients</td><td>plaintext, algorithm, secret key, ciphertext, decryption algorithm</td></tr><tr><td>Symmetric attacks</td><td>cryptanalysis, brute force</td></tr><tr><td>Asymmetric rule</td><td>public key for secrecy, private key for proof</td></tr><tr><td>Hybrid encryption</td><td>asymmetric to exchange a key, AES for the data</td></tr><tr><td>Hash properties</td><td>variable input, fixed output, efficient, preimage, second-preimage, collision</td></tr><tr><td>Hash vs encryption</td><td>one-way vs reversible</td></tr><tr><td>Salt</td><td>random per password; defeats rainbow tables</td></tr><tr><td>Digital signature</td><td>hash, sign with private key, verify with public key; origin, integrity, non-repudiation</td></tr><tr><td>Certificate</td><td>CA-signed block with identity and public key</td></tr><tr><td>Anonymization formula</td><td>D′ = T(QI), EI masked, SD unchanged</td></tr><tr><td>k → l → t</td><td>identity → attribute variety → distribution; fails by homogeneity, skew, no data</td></tr><tr><td>DP definition</td><td>P[A(D1) ∈ S] ≤ e^ε × P[A(D2) ∈ S]</td></tr><tr><td>Sensitivity</td><td>maximum change from one person; clamp to bound it</td></tr><tr><td>Privacy budget</td><td>ε adds up across queries</td></tr><tr><td>Surveillance steps</td><td>define, identify, intervene, observe, test error rate</td></tr><tr><td>Bias sources</td><td>historical, representation, measurement, proxy, deployment, feedback</td></tr><tr><td>Why bias stays legal</td><td>law catches differential harm, not general inaccuracy</td></tr></tbody></table></div>
+<h3 class="blk">6.4 Five diagrams — draw them on your blank page</h3>
+<ol><li><strong>Passive | Active</strong> two-column table with the prevent/detect row.</li><li><strong>Symmetric flow:</strong> plaintext + key → ciphertext → plaintext.</li><li><strong>Asymmetric:</strong> public key in, private key out (secrecy); private key in, public key out (proof).</li><li><strong>Signature:</strong> message → hash → sign with private key → verify with public key.</li><li><strong>k-ladder:</strong> k (homogeneity) → l (skew) → t (no data).</li></ol>
+<h3 class="blk">6.5 Three recovery lines when you blank out</h3>
+<ol><li>"Let me define the term first, then the mechanism, then the limitation."</li><li>"In the book this is in the chapter on [X]; the key point is [one line]."</li><li>"I am not certain of the exact figure, but the mechanism is [X]."</li></ol>
+<h3 class="blk">6.6 The 60-second opener — say it twice</h3>
+<p>"Data privacy is a person's control over their personal data — what is collected, who collects it, why, and who receives it. Security protects that data, but privacy also decides whether the use is acceptable at all. Regulation such as GDPR and India's DPDP Act sets purpose, minimisation and rights. Technology — encryption, hashing, signatures, anonymization and differential privacy — enforces it. And the hardest problem today is not theft; it is authorised processing that is inaccurate or biased."</p>
+<div class="endsec"></div>
+<section class="session s7" id="s7"><div class="shead"><div class="snum">SESSION 7<span class="smins">10 min</span></div><h2>BLANK-PAGE TEST (10 min)</h2><div class="sctl"><button class="run" data-min="10" data-s="7">Start timer</button><label class="tick"><input type="checkbox" data-s="7"> done</label></div></div>
+<p><strong>Rules:</strong> closed notes. One blank page. Ten minutes. Pen only.</p>
+<p><strong>Minute 1–3:</strong> write the 22 topic names from memory. <strong>Minute 4–6:</strong> next to each topic write <strong>one fact, formula or definition</strong> you remember. <strong>Minute 7–8:</strong> write all the numbers you can recall — GDPR, crypto sizes, DPDP penalties, Sweeney. <strong>Minute 9–10:</strong> write the k → l → t ladder and the DP formula.</p>
+<p><strong>Then:</strong> open only the sections where your page is empty. Do not re-read what you already knew — that is the mistake everyone makes on exam morning. Your gaps are the only pages worth reading.</p>
+<p><strong>Final minute:</strong> say the 60-second opener out loud, once. Close everything. Go.</p>
+<p class="foot">Theory only. Full reference: VIVA_NOTES.pdf · 30-minute sheet: VIVA_CHEATSHEET.pdf · Built from the consolidated guidelines PDF.</p>
+</div>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var clock=document.getElementById('clock'), state=document.getElementById('state');
+  var prog=document.querySelector('.prog i');
+  var iv=null, left=0, total=0;
+
+  function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?'0':'')+m+':'+(r<10?'0':'')+r;}
+  function paint(){
+    clock.textContent=fmt(left);
+    clock.classList.toggle('warn', left<=300 && left>60);
+    clock.classList.toggle('hot', left<=60);
+  }
+  function stop(){ if(iv){clearInterval(iv);iv=null;} state.textContent='stopped'; }
+  function start(sec,label){
+    stop(); left=sec; total=sec; state.textContent=label; paint();
+    iv=setInterval(function(){
+      left--; if(left<=0){left=0;paint();stop();state.textContent='time up';
+        try{new AudioContext().close()}catch(e){} return;}
+      paint();
+    },1000);
+  }
+  document.querySelectorAll('.run').forEach(function(b){
+    b.addEventListener('click',function(){
+      var m=parseInt(b.dataset.min,10);
+      start(m*60,'S'+b.dataset.s); b.textContent='Restart '+m+':00';
+      if(document.documentElement.scrollHeight>0){}
+    });
+  });
+  document.getElementById('goall').addEventListener('click',function(){ start(150*60,'TOTAL'); });
+  document.getElementById('halt').addEventListener('click',stop);
+
+  // ticks
+  var KEY='dp25done';
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}} }
+  function save(o){ try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){} }
+  var done=load();
+  function refresh(){
+    var c=0;
+    document.querySelectorAll('.session').forEach(function(sec){
+      var n=sec.id.replace('s',''); var on=!!done[n];
+      sec.classList.toggle('done',on);
+      var cb=sec.querySelector('input[type=checkbox]'); if(cb) cb.checked=on;
+      var chip=document.querySelector('.chip[data-s="'+n+'"]'); if(chip) chip.classList.toggle('done',on);
+      if(on)c++;
+    });
+    document.getElementById('cnt').textContent=c+'/7';
+  }
+  document.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      done[cb.dataset.s]=cb.checked; save(done); refresh();
+    });
+  });
+  refresh();
+
+  // chips scroll
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      var el=document.getElementById('s'+ch.dataset.s);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+
+  // progress + active chip
+  addEventListener('scroll',function(){
+    var h=document.documentElement;
+    prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';
+  },{passive:true});
+
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          chips.forEach(function(c){c.classList.remove('active'); c.style.outline='none';});
+          var c=document.querySelector('.chip[data-s="'+e.target.id.replace('s','')+'"]');
+          if(c){c.classList.add('active'); c.style.outline='2px solid #c9d2dd';}
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('.session').forEach(function(s){obs.observe(s)});
+  }
+})();
+</script>
+</body></html>

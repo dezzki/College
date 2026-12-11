@@ -1,0 +1,63 @@
+<section class="chapter" id="finalhour" data-title="Final Hour & Exam Day" data-time="5 min">
+  <h2>Final Hour, Exam-Day Script, and Recovery Moves</h2>
+  <p class="lead">The last hour is not for new material. It is for retrieval, rehearsal, and arriving calm. Follow this exactly.</p>
+
+  <h3>The final-hour sequence</h3>
+  <table>
+    <thead><tr><th>Minutes</th><th>Do this</th></tr></thead>
+    <tbody>
+      <tr><td>0–15</td><td>Mock viva: 20 random questions from the <a href="#vivabank">Viva Bank</a>, answered aloud, no notes. Mark every fumble with a dot.</td></tr>
+      <tr><td>15–25</td><td>Re-do only the dotted questions. Then write the <a href="#formulas">formula sheet</a> from memory on one page.</td></tr>
+      <tr><td>25–35</td><td>Rehearse your own practical: dataset, rows/columns, split, model, hyperparameters, metric, one limitation. Say it twice.</td></tr>
+      <tr><td>35–45</td><td>Pack: calculator, rough paper, two pens, ID, practical file, water. Check the room and route.</td></tr>
+      <tr><td>45–60</td><td>Lights low. No new material. A 20–30 minute nap if possible; one alarm.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>If you blank in the viva</h3>
+  <ol class="steps">
+    <li><strong>Buy time with structure:</strong> “Let me answer that in three parts: definition, formula, then a limitation.” The examiner now expects a structured answer and you have 10 seconds to recall.</li>
+    <li><strong>Go to the nearest thing you know.</strong> Asked about ridge and you blank? Start from the loss: “Ridge adds an L2 penalty λΣθ² to RSS, which shrinks coefficients…” The formula often unlocks the explanation.</li>
+    <li><strong>Use the golden sentence</strong> for any practical question: “I fit preprocessing only on the training fold, tune with cross-validation, and report once on the untouched test set.”</li>
+    <li><strong>If you truly don’t know:</strong> “I’m not certain of that detail; what I do know is …” Never invent a formula. Examiners forgive gaps, not confident nonsense.</li>
+  </ol>
+
+  <h3>The 12 questions most likely to open your viva</h3>
+  <ol>
+    <li>Explain your project/practical end to end.</li>
+    <li>Why did you split the data, and what ratio?</li>
+    <li>Why did you scale, and which scaler?</li>
+    <li>What is overfitting, and how did you detect it?</li>
+    <li>Why this model over another?</li>
+    <li>What metric did you report, and why that one?</li>
+    <li>What is cross-validation, and why k-fold?</li>
+    <li>Difference between L1 and L2 regularisation?</li>
+    <li>Explain gradient descent and the learning rate.</li>
+    <li>What is PCA, and why standardise before it?</li>
+    <li>What is the difference between k-NN and k-means?</li>
+    <li>What are support vectors and the margin?</li>
+  </ol>
+
+  <h3>The 20-second answer template</h3>
+  <div class="callout tip">
+    <p><strong>Sentence 1 — definition.</strong> “X is …”<br>
+    <strong>Sentence 2 — mechanism/formula.</strong> “It works by …” or the equation.<br>
+    <strong>Sentence 3 — trade-off.</strong> “The advantage is …; the limitation is …”<br>
+    Stop. Do not ramble. If the examiner wants more, they will ask.</p>
+  </div>
+
+  <h3>Last-minute card</h3>
+  <div class="formula">
+    Learn → preprocess without leakage → optimise a loss → validate → test once → explain the metric.<br><br>
+    U1: features, target, supervised labels, unsupervised structure, RL reward, generalisation.<br>
+    U2: standardise, select vs extract, PCA = standardise → centre → covariance → eigen → project.<br>
+    U3: ŷ, MSE, normal equation, GD opposite gradient, polynomial, L1/L2, R².<br>
+    U4: entropy/Gini, Bayes × prior, sigmoid, distance vote, XOR, backprop, margin/support vectors.<br>
+    U5: distance, assign/update, elbow/silhouette, linkage/dendrogram.
+  </div>
+
+  <div class="callout exam">
+    <h4>Walk in with this sentence</h4>
+    <p>“I can explain every model in my syllabus by its assumption, its loss or split criterion, one advantage, and one failure mode — and I can compute its basic numerical by hand.”</p>
+  </div>
+</section>
