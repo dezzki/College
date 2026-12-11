@@ -314,6 +314,79 @@
     a { color: inherit; text-decoration: none; }
     nav.toc a::after { content: ""; }
   }
+
+  /* ===== Checklist / study progress (appended) ===== */
+  :root {
+    --ok:#2e7d4f; --ok-border:#5da97c; --ok-bg:#edf7ef; --ok-ink:#1e5c38; --ok-chk:#2e7d4f;
+  }
+  html[data-theme="dark"] {
+    --ok:#8fceaa; --ok-border:#3f6b52; --ok-bg:#1d2a21; --ok-ink:#a9dcbf; --ok-chk:#4f9e6f;
+  }
+  main li.q { position: relative; }
+  li.q.checkable { padding-left: 2.7rem; }
+  li.q .qchk {
+    position: absolute; left: .8rem; top: .85rem;
+    width: 1.25rem; height: 1.25rem;
+    accent-color: var(--ok-chk);
+    cursor: pointer;
+  }
+  li.q.done { background: var(--ok-bg); border-color: var(--ok-border); }
+  li.q .solvedPill {
+    position: absolute; top: .55rem; right: .7rem;
+    font-size: .7rem; font-weight: 700; letter-spacing: .03em;
+    color: var(--ok-ink); background: transparent;
+    border: 1px solid var(--ok-border); border-radius: 999px;
+    padding: .05rem .5rem; opacity: 0; transition: opacity .15s;
+    pointer-events: none;
+  }
+  li.q.done .solvedPill { opacity: 1; }
+  h4 .solve-badge {
+    display: inline-block; vertical-align: middle;
+    font-size: .72rem; font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace;
+    color: var(--ok-ink); background: var(--ok-bg);
+    border: 1px solid var(--ok-border); border-radius: 999px;
+    padding: .14rem .55rem; margin-left: .35rem;
+  }
+  h4 .solve-badge.complete { border-width: 2px; }
+  .progressPanel {
+    border: 1px solid var(--border); background: var(--accent-soft);
+    border-radius: 8px; padding: .7rem .8rem; margin: .3rem .2rem .8rem;
+  }
+  .ppTitle {
+    font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: .35rem;
+  }
+  .ppBar {
+    height: 8px; background: var(--row-alt);
+    border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+  }
+  .ppFill { height: 100%; width: 0%; background: var(--ok-chk); transition: width .25s; }
+  .ppText { font-size: .85rem; font-weight: 600; color: var(--ink); margin-top: .35rem; }
+  #resetProgress {
+    margin-top: .5rem; font-size: .75rem; padding: .3rem .6rem;
+    border-radius: 6px; border: 1px solid var(--btn-border);
+    background: var(--btn-bg); color: var(--muted); cursor: pointer;
+  }
+  #resetProgress:hover { color: var(--none-border); border-color: var(--none-border); }
+  aside#sidebar .unitCount {
+    float: right; font-size: .72rem; font-weight: 700;
+    color: var(--ok-ink); font-family: ui-monospace, Consolas, monospace;
+  }
+  #globalCount {
+    position: fixed; left: 1rem; bottom: 1.2rem; z-index: 75;
+    font-size: .8rem; font-weight: 700;
+    background: var(--btn-bg); color: var(--btn-ink);
+    border: 1px solid var(--btn-border); border-radius: 999px;
+    padding: .35rem .75rem; cursor: pointer; box-shadow: var(--shadow);
+  }
+  @media print {
+    .progressPanel, #globalCount, .qchk, .solvedPill, h4 .solve-badge, .unitCount { display: none !important; }
+    li.q.checkable { padding-left: .85rem; }
+    :root, html[data-theme="dark"] {
+      --ok:#2e7d4f; --ok-border:#5da97c; --ok-bg:#edf7ef; --ok-ink:#1e5c38; --ok-chk:#2e7d4f;
+    }
+  }
 </style>
 <script>
 (function () {
@@ -1119,6 +1192,184 @@
     toTop.classList.toggle("show", h.scrollTop > 600);
   }, { passive: true });
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var STORE = "pyq-progress-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { state = {}; }
+  if (typeof state !== "object" || Array.isArray(state)) state = {};
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---- 1. Assign each question card its topic (document order walk) ---- */
+  var cards = [];
+  var curTopic = null;
+  document.querySelectorAll('main h4[id^="topic-"], main li.q').forEach(function (el) {
+    if (el.tagName === "H4") { curTopic = el.id; return; }
+    el.setAttribute("data-topic", curTopic || "");
+    cards.push(el);
+  });
+
+  /* ---- 2. Stable identity keys ----
+     Tag appears once            -> key = tag
+     Tag shared across topics    -> key = tag (twin copies tick together)
+     Tag repeated in one topic   -> key = tag::idx (distinct sub-parts) */
+  var overall = {}, perTopicTag = {};
+  cards.forEach(function (li) {
+    var tag = li.querySelector("strong.tag").textContent.trim();
+    var topic = li.getAttribute("data-topic");
+    overall[tag] = (overall[tag] || 0) + 1;
+    var k = tag + "||" + topic;
+    perTopicTag[k] = (perTopicTag[k] || 0) + 1;
+  });
+  var seen = {};
+  cards.forEach(function (li) {
+    var tag = li.querySelector("strong.tag").textContent.trim();
+    var topic = li.getAttribute("data-topic");
+    var key;
+    if (overall[tag] === 1) key = tag;
+    else if (perTopicTag[tag + "||" + topic] > 1) {
+      var sk = topic + "||" + tag;
+      seen[sk] = (seen[sk] || 0) + 1;
+      key = tag + "::" + (seen[sk] - 1);
+    } else key = tag;
+    li.setAttribute("data-qkey", key);
+  });
+
+  /* ---- 3. Inject checkbox + "solved" pill into every card ---- */
+  cards.forEach(function (li) {
+    var key = li.getAttribute("data-qkey");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "qchk";
+    cb.setAttribute("aria-label", "Mark solved");
+    cb.checked = !!state[key];
+    var pill = document.createElement("span");
+    pill.className = "solvedPill";
+    pill.textContent = "\u2713 solved";
+    li.classList.add("checkable");
+    if (state[key]) li.classList.add("done");
+    li.insertBefore(cb, li.firstChild);
+    li.appendChild(pill);
+    cb.addEventListener("change", function () {
+      if (cb.checked) state[key] = true; else delete state[key];
+      li.classList.toggle("done", cb.checked);
+      /* keep twin copies (shared key) in sync */
+      cards.forEach(function (o) {
+        if (o !== li && o.getAttribute("data-qkey") === key) {
+          var oc = o.querySelector(".qchk");
+          if (oc) oc.checked = cb.checked;
+          o.classList.toggle("done", cb.checked);
+        }
+      });
+      save();
+      update();
+    });
+  });
+
+  /* ---- 4. Progress panel in the sidebar ---- */
+  var aside = document.getElementById("sidebar");
+  var inner = document.getElementById("sidebarInner");
+  var fill = null, ptext = null;
+  if (aside && inner) {
+    var panel = document.createElement("div");
+    panel.className = "progressPanel";
+    var title = document.createElement("div"); title.className = "ppTitle"; title.textContent = "Study progress";
+    var bar = document.createElement("div"); bar.className = "ppBar";
+    fill = document.createElement("div"); fill.className = "ppFill"; bar.appendChild(fill);
+    ptext = document.createElement("div"); ptext.className = "ppText";
+    var rb = document.createElement("button"); rb.id = "resetProgress"; rb.type = "button"; rb.textContent = "Reset progress";
+    rb.addEventListener("click", function () {
+      if (!window.confirm("Clear all checkmarks?")) return;
+      state = {}; save();
+      cards.forEach(function (li) {
+        li.classList.remove("done");
+        var c = li.querySelector(".qchk");
+        if (c) c.checked = false;
+      });
+      update();
+    });
+    panel.appendChild(title); panel.appendChild(bar); panel.appendChild(ptext); panel.appendChild(rb);
+    inner.insertBefore(panel, inner.firstChild);
+  }
+
+  /* ---- 5. Per-unit counters in the sidebar ---- */
+  var unitSpans = {};
+  if (aside) {
+    ["1", "2", "3", "4", "5", "6"].forEach(function (n) {
+      var a = aside.querySelector('a[href="#unit' + n + '"]');
+      if (a) {
+        var s = document.createElement("span");
+        s.className = "unitCount";
+        a.appendChild(s);
+        unitSpans[n] = s;
+      }
+    });
+  }
+
+  /* ---- 6. Per-topic solved badges on the headings ---- */
+  var topicIds = {};
+  cards.forEach(function (li) { topicIds[li.getAttribute("data-topic")] = 1; });
+  var topicBadges = {};
+  Object.keys(topicIds).forEach(function (tid) {
+    if (!tid) return;
+    var h4 = document.getElementById(tid);
+    if (!h4) return;
+    var b = document.createElement("span");
+    b.className = "solve-badge";
+    h4.appendChild(document.createTextNode(" "));
+    h4.appendChild(b);
+    topicBadges[tid] = b;
+  });
+
+  /* ---- 7. Global compact counter (fixed pill, bottom-left) ---- */
+  var gc = document.createElement("button");
+  gc.id = "globalCount"; gc.type = "button"; gc.title = "Study progress";
+  gc.textContent = "\u2713 0/0";
+  gc.addEventListener("click", function () {
+    if (aside && aside.classList.contains("ready") && window.innerWidth < 1100) {
+      aside.classList.add("open");
+      var scrim = document.getElementById("scrim");
+      if (scrim) scrim.classList.add("show");
+    }
+    var p = document.querySelector(".progressPanel");
+    if (p) p.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.body.appendChild(gc);
+
+  /* ---- 8. Recompute all counters ---- */
+  function update() {
+    var uniq = {}, totalKeys = 0, solvedUnique = 0;
+    var perTopic = {}, perUnit = {};
+    cards.forEach(function (li) {
+      var tid = li.getAttribute("data-topic");
+      var key = li.getAttribute("data-qkey");
+      var isDone = !!state[key];
+      var t = perTopic[tid] || (perTopic[tid] = { total: 0, solved: 0 });
+      t.total++; if (isDone) t.solved++;
+      var unit = tid ? tid.replace("topic-", "").charAt(0) : "?";
+      var u = perUnit[unit] || (perUnit[unit] = { total: 0, solved: 0 });
+      u.total++; if (isDone) u.solved++;
+      if (!(key in uniq)) { uniq[key] = 1; totalKeys++; if (isDone) solvedUnique++; }
+    });
+    Object.keys(topicBadges).forEach(function (tid) {
+      var t = perTopic[tid]; if (!t) return;
+      var b = topicBadges[tid];
+      b.textContent = (t.solved === t.total && t.total > 0 ? "\u2713 " : "") + t.solved + "/" + t.total;
+      b.classList.toggle("complete", t.solved === t.total && t.total > 0);
+    });
+    Object.keys(unitSpans).forEach(function (n) {
+      var u = perUnit[n];
+      if (u) unitSpans[n].textContent = u.solved + "/" + u.total;
+    });
+    var pct = totalKeys ? Math.round(solvedUnique / totalKeys * 100) : 0;
+    if (fill) fill.style.width = pct + "%";
+    if (ptext) ptext.textContent = "Solved " + solvedUnique + " / " + totalKeys + " \u00B7 " + pct + "%";
+    gc.textContent = "\u2713 " + solvedUnique + "/" + totalKeys;
+  }
+  update();
 })();
 </script>
 </body>
