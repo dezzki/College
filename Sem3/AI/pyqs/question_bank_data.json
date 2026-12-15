@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "title": "Artificial Intelligence — PYQ Question Bank (Syllabus-Based)",
+    "syllabus": "NEP UGCF 2022 — Artificial Intelligence, DSC-16 / DSE / GE-6c (Guidelines_AI.pdf, effective AY 2024-25, revised 05-02-2025)",
+    "papers": {
+      "1726": {"label": "Paper 1726", "uniqueCode": "2342013601", "semester": "VI", "program": "B.Sc. (H) Computer Science", "maxMarks": 90, "sections": "Section A compulsory (Q1, 30); attempt any 4 of Q2-Q7 (15 each)"},
+      "5507": {"label": "Paper 5507", "uniqueCode": "2342013601", "semester": "VI", "program": "B.Sc. (H) Computer Science (2022 onwards, NEP-UGCF)", "maxMarks": 90, "sections": "Section A compulsory (Q1, 30); attempt any 4 of Q2-Q6 (15 each)"},
+      "5961": {"label": "Paper 5961", "uniqueCode": "2342012305", "semester": "III", "program": "B.Sc. (H) Computer Science (2024 onwards, NEP-UGCF)", "maxMarks": 90, "sections": "Section A compulsory (Q1, 30); attempt any 4 of Section B (15 each)", "note": "Section B is printed as Q4-Q7 (no Q2/Q3 appear in any scan) — preserved exactly as printed. Same paper appears twice in the source files (NO-CODE pdf and pages 29-32 of the compilation); used once."}
+    },
+    "notes": [
+      "Years are not printed on any of the three papers; papers are labelled by paper number only.",
+      "Category counts below are at the lettered sub-question level (a, b, c...); sub-sub parts (i, ii...) are kept inside their parent part.",
+      "Textbooks cited by the syllabus: [1] Russell & Norvig, AI: A Modern Approach, Pearson, 4th ed., 2020; [2] Bratko, Prolog Programming for AI, 4th ed.; [3] Patterson, Introduction to AI and Expert Systems, PHI, 2007.",
+      "The 5507 scan is a 2-up scan; text was re-OCR'd from split page halves. Diagram data (tree/game-tree scores) was read visually from page images."
+    ]
+  },
+  "units": [
+    {
+      "id": "U1",
+      "name": "Unit I: Introduction",
+      "hours": 4,
+      "topics": [
+        {"id": "T1.1", "ref": "[1] Ch1 §1.1 'What Is AI?' (incl. §1.1.1 Turing test approach, §1.1.4 rational agent approach)", "items": ["1726-Q3b"], "untouchedSubTopics": ["§1.1.2 cognitive modeling approach", "§1.1.3 laws-of-thought approach"]},
+        {"id": "T1.2", "ref": "[1] Ch1 §1.4 'The State of the Art'", "items": [], "untouched": true},
+        {"id": "T1.3", "ref": "[1] Ch2 §2.2 'Good Behavior: The Concept of Rationality'", "items": ["5507-Q2a"], "untouchedSubTopics": []},
+        {"id": "T1.4", "ref": "[1] Ch2 §2.3 'The Nature of Environments' (§2.3.1 Specifying the task environment / PEAS; §2.3.2 Properties of task environments)", "items": ["1726-Q4a", "5507-Q1j", "5961-Q1i"], "untouchedSubTopics": []},
+        {"id": "T1.5", "ref": "[1] Ch2 §2.4 'The Structure of Agents' (§2.4.3 Model-based, §2.4.4 Goal-based, §2.4.5 Utility-based, §2.4.6 Learning agents)", "items": ["1726-Q1a", "1726-Q2b", "5507-Q6c"], "untouchedSubTopics": ["§2.4.1 Agent programs", "§2.4.2 Simple reflex agents"]}
+      ]
+    },
+    {
+      "id": "U2",
+      "name": "Unit II: Problem Solving and Searching Techniques",
+      "hours": 15,
+      "topics": [
+        {"id": "T2.1", "ref": "[1] Ch3 §3.1 'Problem-Solving Agents' (incl. §3.1.1 Search problems and solutions)", "items": ["5961-Q1e"], "untouchedSubTopics": ["§3.1.2 Formulating problems"]},
+        {"id": "T2.2", "ref": "[1] Ch3 §3.2 'Example Problems'", "items": [], "untouched": true, "note": "Cryptarithmetic appears in the papers only as a CSP question (classified under T2.3)."},
+        {"id": "T2.3", "ref": "[1] Ch6 §6.1 'Defining Constraint Satisfaction Problems' & §6.2 'Constraint Propagation: Inference in CSPs'", "items": ["1726-Q6a", "5507-Q3a", "5961-Q7c"], "untouchedSubTopics": ["§6.2 node/arc/path consistency methods as such"]},
+        {"id": "T2.4", "ref": "[1] Ch5 §5.1 'Game Theory' — NO in-syllabus question landed here (see Part 3)", "items": [], "untouched": true, "note": "Minimax is AIMA §5.2.1 and alpha-beta §5.2.3 — outside the cited §5.1."},
+        {"id": "T2.5", "ref": "[3] Ch9 §9.4 'Uninformed or Blind Search' (Breadth-First Search, Depth-First Search; excludes DFS Iterative Deepening and Bidirectional Search)", "items": ["1726-Q1b", "5507-Q1i", "5961-Q1h"], "untouchedSubTopics": []},
+        {"id": "T2.6", "ref": "[3] Ch9 §9.5 'Informed Search' (Heuristic Information, Hill Climbing Methods, Best-First Search, Optimal Search and A*; excludes Branch-and-Bound and IDA*)", "items": ["1726-Q5a", "5507-Q1c", "5507-Q1d", "5507-Q5c", "5961-Q1a", "5961-Q6b"], "untouchedSubTopics": ["§9.5.1 Heuristic Information as a standalone question"]}
+      ]
+    },
+    {
+      "id": "U3",
+      "name": "Unit III: Knowledge Representation",
+      "hours": 17,
+      "topics": [
+        {"id": "T3.1", "ref": "[3] Ch4 §4.2 'Syntax and Semantics for Propositional Logic'", "items": ["5507-Q1a"], "untouchedSubTopics": []},
+        {"id": "T3.2", "ref": "[3] Ch4 §4.3 'Syntax and Semantics for FOPL' (quantifiers, translation)", "items": ["5961-Q1j"], "untouchedSubTopics": []},
+        {"id": "T3.3", "ref": "[3] Ch4 §4.4 'Properties of Wffs' (satisfiable / contradictory / valid)", "items": ["5507-Q4c"], "untouchedSubTopics": []},
+        {"id": "T3.4", "ref": "[3] Ch4 §4.5 'Conversion to Clausal Form' (incl. normal forms)", "items": ["1726-Q2a", "5507-Q1e", "5507-Q5b", "5961-Q1d", "5961-Q4a"], "untouchedSubTopics": []},
+        {"id": "T3.5", "ref": "[3] Ch4 §4.6 'Inference Rules' (Modus ponens, chain rule)", "items": ["5507-Q1h", "5961-Q6a"], "untouchedSubTopics": ["§4.8 Nondeductive Inference Methods (no question)", "§4.9 Representations Using Rules (no question)"]},
+        {"id": "T3.6", "ref": "[3] Ch4 §4.7 'The Resolution Principle'", "items": ["1726-Q7", "5507-Q3b"], "untouchedSubTopics": []},
+        {"id": "T3.7", "ref": "[2] Bratko Ch2 §2.2 'Matching' (term unification / MGU; cross-ref [3] §4.7)", "items": ["1726-Q1c"], "untouchedSubTopics": ["§2.1 Data objects (only implicitly touched)"]},
+        {"id": "T3.8", "ref": "[3] Ch7 §7.2 'Associative Networks'", "items": ["5507-Q2b", "5961-Q5a"], "untouchedSubTopics": []},
+        {"id": "T3.9", "ref": "[3] Ch7 §7.3 'Frame Structures'", "items": [], "untouchedSubTopics": [], "note": "5961-Q7a(ii) asks Frames — primary placement is Unit V (T5.2) because 'Robot rights' is listed first in the paper; cross-referenced here."},
+        {"id": "T3.10", "ref": "[3] Ch7 §7.4 'Conceptual Dependencies and Scripts' (Conceptual Graphs excluded by syllabus — no question asked)", "items": ["1726-Q1f", "1726-Q3a", "5507-Q5a", "5507-Q6b", "5961-Q7b"], "untouchedSubTopics": []},
+        {"id": "T3.11", "ref": "[2] Bratko Ch1 §1.3 'Recursive rules' & Ch3 §3.4 'Arithmetic' (also §1.4/§1.5 running programs)", "items": ["5507-Q1f", "5961-Q1f", "5961-Q1b"], "untouchedSubTopics": ["§1.1/§1.2 as standalone theory questions"]},
+        {"id": "T3.12", "ref": "[2] Bratko Ch3 §3.1 'Representation of lists' & §3.2 'Some operations on lists'", "items": ["1726-Q4b"], "untouchedSubTopics": ["§3.4 Arithmetic as a standalone topic (touched via T3.11 items)"]},
+        {"id": "T3.13", "ref": "[2] Bratko Ch5 §5.1 'Preventing backtracking', §5.2 'Examples of using cut', §5.3 'Negation as failure'", "items": ["1726-Q1e", "5961-Q4b"], "untouchedSubTopics": ["§5.3 Negation as failure as a direct question"]}
+      ]
+    },
+    {
+      "id": "U4",
+      "name": "Unit IV: Understanding Natural Languages",
+      "hours": 5,
+      "topics": [
+        {"id": "T4.1", "ref": "[3] Ch12 §12.3 'Grammars and Languages' (Chomsky hierarchy, Type 0-3 grammars)", "items": ["1726-Q1d", "5507-Q2c", "5961-Q4c"], "untouchedSubTopics": []},
+        {"id": "T4.2", "ref": "[3] Ch12 §12.4 'Basic Parsing Techniques' (parse trees, top-down/bottom-up parsing, deterministic vs non-deterministic parsing, RTN — up to Recursive Transition Network, page 247)", "items": ["5507-Q4a", "5507-Q4b", "5507-Q1g", "5961-Q5b", "5961-Q5c", "5961-Q1g"], "untouchedSubTopics": ["§12.1 Introduction", "§12.2 Overview of Linguistics"], "note": "1726-Q6b (RTN vs ATN + parse tree) is partially covered: ATN lies beyond the page-247 cutoff → Part 3."}
+      ]
+    },
+    {
+      "id": "U5",
+      "name": "Unit V: AI — The Present and the Future",
+      "hours": 4,
+      "topics": [
+        {"id": "T5.1", "ref": "[1] Ch27 §27.2 'Can Machines Really Think?' (weak vs strong AI, Chinese room, consciousness)", "items": ["5961-Q1c"], "untouchedSubTopics": ["§27.2.1 Chinese room", "§27.2.2 Consciousness and qualia"]},
+        {"id": "T5.2", "ref": "[1] Ch27 §27.3.6 'Robot Rights'", "items": ["5961-Q7a"], "untouchedSubTopics": []},
+        {"id": "T5.3", "ref": "[1] Ch27 §27.1 'The Limits of AI'; §27.3.1-27.3.5 & §27.3.7 (ethics topics); Ch28 §28.1/§28.2 'The Future of AI'", "items": [], "untouched": true}
+      ]
+    }
+  ],
+  "questions": [
+    {"id": "1726-Q1a", "paper": "1726", "qno": "Q1(a)", "marks": 5, "section": "A", "category": "in", "primary": "T1.5", "topicFocus": "§2.4.6 Learning agents", "text": "Explain the architecture of a learning agent with its components."},
+    {"id": "1726-Q1b", "paper": "1726", "qno": "Q1(b)", "marks": 5, "section": "A", "category": "in", "primary": "T2.5", "topicFocus": "BFS vs DFS + traversal illustration", "text": "Mention any two differences between Breadth First Search (BFS) and Depth First Search (DFS). Illustrate the result of BFS and DFS on the following tree.", "diagram": "Tree of numbered nodes — root 1; level 1: 2, 7, 8; level 2: 3, 6 (under 2), 9, 12 (under 8); level 3: 4, 5 (under 3), 10, 11 (under 9); node 7 has no children.", "repetition": "G3"},
+    {"id": "1726-Q1c", "paper": "1726", "qno": "Q1(c)", "marks": 5, "section": "A", "category": "in", "primary": "T3.7", "topicFocus": "Unification / MGU", "text": "Consider the following predicates: P(f(x),g(x)) and P(y,y). (i) Determine whether the above expressions can be unified. (ii) If unification is possible, find the most general unifier (MGU). If not, clearly explain the reason.", "crossRefs": ["T3.6"]},
+    {"id": "1726-Q1d", "paper": "1726", "qno": "Q1(d)", "marks": 5, "section": "A", "category": "in", "primary": "T4.1", "topicFocus": "Chomsky hierarchy Types 0-3", "text": "What is the Chomsky Hierarchy of Grammars? Write the properties of Type 0, Type 1, Type 2, and Type 3 grammars with examples.", "repetition": "G4"},
+    {"id": "1726-Q1e", "paper": "1726", "qno": "Q1(e)", "marks": 5, "section": "A", "category": "in", "primary": "T3.13", "topicFocus": "cut/fail + backtracking; Prolog factorial", "text": "How do the cut (!) operator and fail predicate affect backtracking? Write a Prolog program to implement fact(N, F) that computes the factorial of a number N, storing the result in F.", "crossRefs": ["T3.11"], "repetition": "G14"},
+    {"id": "1726-Q1f", "paper": "1726", "qno": "Q1(f)", "marks": 5, "section": "A", "category": "in", "primary": "T3.10", "topicFocus": "CD primitives", "text": "What are Conceptual Dependency (CD) primitives? Explain any two of the following: ATRANS, PTRANS, MTRANS, PROPEL, INGEST. Represent the following sentences using appropriate CD primitives: (i) The boy threw the ball. (ii) She ate an apple.", "repetition": "G8"},
+    {"id": "1726-Q2a", "paper": "1726", "qno": "Q2(a)", "marks": 7, "section": "B", "category": "in", "primary": "T3.4", "topicFocus": "Clausal form + CD structures", "text": "Convert the following into clausal form: A1: If x is a student, then x studies. A2: Rahul is a student. A3: If someone studies, they pass. Express the following sentences as conceptual dependency structures: (i) Charlie drove the pickup fast. (ii) Ram is a programmer.", "crossRefs": ["T3.10"], "repetition": "G9"},
+    {"id": "1726-Q2b", "paper": "1726", "qno": "Q2(b)", "marks": 8, "section": "B", "category": "in", "primary": "T1.5", "topicFocus": "Intelligent agent components + structure + Weak/Strong/Narrow AI", "text": "A company is developing an intelligent self-driving car system. The system uses sensors to detect the environment, processes the information, and takes actions such as braking, accelerating, and steering. (i) Identify the components of an intelligent agent in this system by specifying: Sensors, Actuators, Environment, Performance. (ii) Draw a diagram of the agent structure showing the interaction between the agent and its environment. (iii) Is the self-driving car an example of Weak AI, Strong AI, or Narrow AI? Justify your answer.", "crossRefs": ["T1.4", "T5.1"], "repetition": "G17"},
+    {"id": "1726-Q3a", "paper": "1726", "qno": "Q3(a)", "marks": 7, "section": "B", "category": "in", "primary": "T3.10", "topicFocus": "Scripts", "text": "Prepare a script for \"Online shopping\" using appropriate script elements (roles, props, places, scenes, entry conditions and post conditions etc.).", "repetition": "G7"},
+    {"id": "1726-Q3b", "paper": "1726", "qno": "Q3(b)", "marks": 8, "section": "B", "category": "in", "primary": "T1.1", "topicFocus": "Turing test vs rational agent approach", "text": "Explain Turing Test approach to AI. How is Turing Test approach different from the rational Agent approach?"},
+    {"id": "1726-Q4a", "paper": "1726", "qno": "Q4(a)", "marks": 8, "section": "B", "category": "in", "primary": "T1.4", "topicFocus": "Environment properties + agent types", "text": "Differentiate between the following: (i) Fully observable vs. partially observable environment (ii) Deterministic vs. stochastic environment (iii) Model-based agent and Goal-based agent (iv) Goal-based agent and Utility-based agent.", "crossRefs": ["T1.5"], "repetition": "G19"},
+    {"id": "1726-Q4b", "paper": "1726", "qno": "Q4(b)", "marks": 7, "section": "B", "category": "in", "primary": "T3.12", "topicFocus": "Prolog list operations", "text": "Write a Prolog program to perform the following list operations: 1. Check whether an element is a member of a list. 2. Find the length of a list using recursion. 3. Concatenate two lists. 4. Find the sum of elements in a list."},
+    {"id": "1726-Q5a", "paper": "1726", "qno": "Q5(a)", "marks": 7, "section": "B", "category": "in", "primary": "T2.6", "topicFocus": "Heuristic search; A* admissibility", "text": "Define Heuristic Search technique. Why should a heuristic function of A* underestimate?", "repetition": "G2"},
+    {"id": "1726-Q5b", "paper": "1726", "qno": "Q5(b)", "marks": 8, "section": "B", "category": "ambiguous", "primary": null, "topicFocus": "Minimax / alpha-beta game tree (ply 2, MIN's view)", "text": "Consider the following game tree with ply depth 2 where the indicated scores are from the MIN player's point of view. Which move A should choose and why? Which nodes will be pruned according to the alpha-beta pruning procedure? Give justifications of each.", "diagram": "Root A (MIN ply); children B, C, D (MAX ply); leaves E(7), F(2) under B; G(-3), H(6), I(1) under C; J(8), K(0), L(-4) under D.", "ambiguityReason": "Unit II cites [1] Ch5 §5.1 'Game Theory' only. In AIMA 4th ed., minimax is §5.2.1 and alpha-beta pruning is §5.2.3 — outside the cited section. No other cited textbook chapter covers adversarial search. Examiners almost certainly intend this as syllabus material, but per the strict syllabus text it is flagged, not force-fit.", "repetition": "G22"},
+    {"id": "1726-Q6a", "paper": "1726", "qno": "Q6(a)", "marks": 7, "section": "B", "category": "in", "primary": "T2.3", "topicFocus": "CSP — cryptarithmetic", "text": "Using the Constraint Satisfaction approach, solve the following crypt-arithmetic problem (SEND + MORE = MONEY). Show all the steps.", "repetition": "G1"},
+    {"id": "1726-Q6b", "paper": "1726", "qno": "Q6(b)", "marks": 8, "section": "B", "category": "ambiguous", "primary": null, "topicFocus": "RTN vs ATN + parse tree construction", "text": "What are the differences between Recursive Transition Network (RTN) and Augmented Transition Network (ATN)? Given a grammar G = (VT, VN, S, P) where VT = set of terminal symbols, VN = set of non-terminal symbols, S = start symbol, P = production rules: S -> NP VP; NP -> DET N; VP -> V PP; PP -> PREP NP; N -> bird | tree; V -> flew; DET -> The | a; PREP -> over. Construct the parse tree for 'The bird flew over the tree.'", "ambiguityReason": "Partially covered: RTN and parse-tree construction fall inside [3] §12.4 (RTN is the last included topic, page-247 cutoff), but ATN lies beyond that cutoff, so the ATN half of this question is outside the cited syllabus.", "crossRefs": ["T4.2"], "repetition": "G5"},
+    {"id": "1726-Q7", "paper": "1726", "qno": "Q7", "marks": 15, "section": "B", "category": "in", "primary": "T3.6", "topicFocus": "FOPL + clausal form + resolution proof", "text": "Consider the following axioms: A1: Sneha likes all easy subjects. A2: Mathematics and Physics are easy subjects. A3: Anything that anyone studies and passes without extra help is an easy subject. A4: Rohan studies Chemistry and passes without extra help. A5: Anyone who takes extra help does not pass without extra help. A6: Meera studies every subject Rohan studies. Express the above axioms into First Order Predicate Logic (FOPL) statements and convert them into clausal form. Using resolution principle, prove the statement 'Sneha likes Chemistry.'", "crossRefs": ["T3.4", "T3.2"], "repetition": "G9"},
+    {"id": "5507-Q1a", "paper": "5507", "qno": "Q1(a)", "marks": 2, "section": "A", "category": "in", "primary": "T3.1", "topicFocus": "Limitations of propositional logic", "text": "Give two limitations of propositional logic."},
+    {"id": "5507-Q1b", "paper": "5507", "qno": "Q1(b)", "marks": 2, "section": "A", "category": "out", "primary": null, "topicFocus": "Weakly supervised learning", "text": "What is weakly supervised learning?", "exclusionReason": "No machine-learning chapter or section is cited anywhere in the syllabus (AIMA Ch19-22, Patterson ML chapters are not referenced). The concept cannot be mapped to any prescribed unit/topic.", "relatedTo": "Superficially related to Unit I §2.4.6 'Learning agents' (agent architecture) and to Unit II search heuristics, but neither covers supervised learning."},
+    {"id": "5507-Q1c", "paper": "5507", "qno": "Q1(c)", "marks": 3, "section": "A", "category": "in", "primary": "T2.6", "topicFocus": "Hill climbing limitations", "text": "What are the limitations of hill climbing search algorithm?", "repetition": "G10"},
+    {"id": "5507-Q1d", "paper": "5507", "qno": "Q1(d)", "marks": 3, "section": "A", "category": "in", "primary": "T2.6", "topicFocus": "A* definition + evaluation function", "text": "Define A* search algorithm and write its evaluation function.", "repetition": "G2"},
+    {"id": "5507-Q1e", "paper": "5507", "qno": "Q1(e)", "marks": 3, "section": "A", "category": "in", "primary": "T3.4", "topicFocus": "Normal form conversion (DNF)", "text": "Transform the following sentence into disjunctive normal form: ~(P ∨ ~Q) & (R → S).", "repetition": "G9"},
+    {"id": "5507-Q1f", "paper": "5507", "qno": "Q1(f)", "marks": 3, "section": "A", "category": "in", "primary": "T3.11", "topicFocus": "Prolog recursion — Fibonacci", "text": "Write a PROLOG program to generate the nth term of the Fibonacci series.", "repetition": "G13"},
+    {"id": "5507-Q1g", "paper": "5507", "qno": "Q1(g)", "marks": 3, "section": "A", "category": "in", "primary": "T4.2", "topicFocus": "Deterministic vs non-deterministic parser", "text": "Differentiate between deterministic and non-deterministic parser.", "repetition": "G20"},
+    {"id": "5507-Q1h", "paper": "5507", "qno": "Q1(h)", "marks": 3, "section": "A", "category": "in", "primary": "T3.5", "topicFocus": "Modus ponens", "text": "Define Modus ponens rule. Explain using an example.", "repetition": "G11"},
+    {"id": "5507-Q1i", "paper": "5507", "qno": "Q1(i)", "marks": 4, "section": "A", "category": "in", "primary": "T2.5", "topicFocus": "BFS vs DFS", "text": "Differentiate between breadth first search and depth first search algorithms.", "repetition": "G3"},
+    {"id": "5507-Q1j", "paper": "5507", "qno": "Q1(j)", "marks": 4, "section": "A", "category": "in", "primary": "T1.4", "topicFocus": "PEAS", "text": "Write the PEAS for vacuum cleaner agent.", "repetition": "G15"},
+    {"id": "5507-Q2a", "paper": "5507", "qno": "Q2(a)", "marks": 5, "section": "B", "category": "in", "primary": "T1.3", "topicFocus": "Rational agent + environment types", "text": "What is a rational agent? Differentiate between a partially observable and fully observable environment.", "crossRefs": ["T1.4"], "repetition": "G19"},
+    {"id": "5507-Q2b", "paper": "5507", "qno": "Q2(b)", "marks": 5, "section": "B", "category": "in", "primary": "T3.8", "topicFocus": "Associative network construction", "text": "Express the following concepts as an associative network structure with interconnected nodes and labeled arcs: \"TechSolutions Inc. is a hardware manufacturing company. The company has three main departments: Production, Marketing, and Finance. Alice is the head of the Production department. Bob and Carol are production engineers. Carol is married to Dave, who works as a journalist for The Daily Times. They have two children and reside on Maple Avenue. Carol has brown hair and is five feet six inches tall.\"", "repetition": "G18"},
+    {"id": "5507-Q2c", "paper": "5507", "qno": "Q2(c)", "marks": 5, "section": "B", "category": "in", "primary": "T4.1", "topicFocus": "Chomsky hierarchy (Types 1-2)", "text": "What is Chomsky hierarchy of grammars? Give the properties of Type 1 and Type 2 grammars.", "repetition": "G4"},
+    {"id": "5507-Q3a", "paper": "5507", "qno": "Q3(a)", "marks": 6, "section": "B", "category": "in", "primary": "T2.3", "topicFocus": "CSP — cryptarithmetic", "text": "Solve the following crypto arithmetic problem using constraint satisfaction: TWO + TWO = FOUR.", "repetition": "G1"},
+    {"id": "5507-Q3b", "paper": "5507", "qno": "Q3(b)", "marks": 9, "section": "B", "category": "in", "primary": "T3.6", "topicFocus": "Clausal form + resolution proof", "text": "Consider the following Knowledge Base: A1. If x is on top of y, y supports x. A2. If x is above y and they are touching each other, x is on top of y. A3. A cup is above a book. A4. A cup is touching a book. (1) Translate statements A1 through A4 into clausal form. (2) Show that the predicate supports(book, cup) is true.", "crossRefs": ["T3.4"], "repetition": "G9"},
+    {"id": "5507-Q4a", "paper": "5507", "qno": "Q4(a)", "marks": 5, "section": "B", "category": "in", "primary": "T4.2", "topicFocus": "Parse tree construction", "text": "Derive a parse tree for the sentence \"Mary slept on the chair\" using the following grammar: S -> NP VP; NP -> N; NP -> DET N; VP -> V PP; PP -> PREP NP; N -> Mary | Chair; V -> Slept; DET -> the; PREP -> on.", "repetition": "G6"},
+    {"id": "5507-Q4b", "paper": "5507", "qno": "Q4(b)", "marks": 5, "section": "B", "category": "in", "primary": "T4.2", "topicFocus": "RTN", "text": "What is a Recursive Transition Network (RTN)? Give an example.", "repetition": "G5"},
+    {"id": "5507-Q4c", "paper": "5507", "qno": "Q4(c)", "marks": 5, "section": "B", "category": "in", "primary": "T3.3", "topicFocus": "Properties of wffs — satisfiability", "text": "Define any three properties of a sentence. Determine whether the following sentence is satisfiable, contradictory or valid: S: P → Q → ~P."},
+    {"id": "5507-Q5a", "paper": "5507", "qno": "Q5(a)", "marks": 5, "section": "B", "category": "in", "primary": "T3.10", "topicFocus": "Scripts", "text": "Write a script for watching a movie in a cinema hall.", "repetition": "G7"},
+    {"id": "5507-Q5b", "paper": "5507", "qno": "Q5(b)", "marks": 5, "section": "B", "category": "in", "primary": "T3.4", "topicFocus": "Clausal form conversion", "text": "Transform the following into clausal form: ∀x[Brick(x) → (∃y[On(x, y) & ~Pyramid(y)] & ~∃y[On(x, y) & On(y, x)] & ∀y[~Brick(y) → ~Equal(x, y)])].", "repetition": "G9"},
+    {"id": "5507-Q5c", "paper": "5507", "qno": "Q5(c)", "marks": 5, "section": "B", "category": "in", "primary": "T2.6", "topicFocus": "Heuristic function; A* admissibility", "text": "Define a heuristic function? Why should the heuristic function of A* algorithm never overestimate the actual cost?", "repetition": "G2"},
+    {"id": "5507-Q6a", "paper": "5507", "qno": "Q6(a)", "marks": 5, "section": "B", "category": "ambiguous", "primary": null, "topicFocus": "Minimax game tree (ply 3)", "text": "What is MiniMax algorithm? Consider the following game tree with ply depth 3, in which the indicated scores are from the MAX player's point of view. What move should MAX(A) choose and why?", "diagram": "Root A (MAX); children B, C (MIN); MAX level D, E (under B), F, G (under C); shaded leaf boxes: D -> 3, 5; E -> 6, 9; F -> 1, 2; G -> 0, 1.", "ambiguityReason": "Same as 1726-Q5b: minimax is AIMA §5.2.1, outside the cited 'Ch5 §5.1 Game Theory'. No other cited chapter covers adversarial search.", "repetition": "G22"},
+    {"id": "5507-Q6b", "paper": "5507", "qno": "Q6(b)", "marks": 5, "section": "B", "category": "in", "primary": "T3.10", "topicFocus": "CD structures", "text": "Express the following sentences as conceptual dependency structure: (1) Joe is a professor. (2) Rohan gave Tina a box of chocolates. (3) John pushed the wall.", "repetition": "G8"},
+    {"id": "5507-Q6c", "paper": "5507", "qno": "Q6(c)", "marks": 5, "section": "B", "category": "in", "primary": "T1.5", "topicFocus": "Agent definition; goal-based vs utility-based", "text": "Define agent and differentiate between goal-based and utility-based agent.", "crossRefs": ["T1.3"], "repetition": "G16"},
+    {"id": "5961-Q1a", "paper": "5961", "qno": "Q1(a)", "marks": 2, "section": "A", "category": "in", "primary": "T2.6", "topicFocus": "Hill climbing limitations", "text": "Write any two limitations of Hill Climbing search method?", "repetition": "G10"},
+    {"id": "5961-Q1b", "paper": "5961", "qno": "Q1(b)", "marks": 2, "section": "A", "category": "in", "primary": "T3.11", "topicFocus": "Prolog arithmetic / comparison trace", "text": "What would be the output of the following statement in Prolog? (?- A is 6*9, B = 54, A == B)"},
+    {"id": "5961-Q1c", "paper": "5961", "qno": "Q1(c)", "marks": 2, "section": "A", "category": "in", "primary": "T5.1", "topicFocus": "Weak AI vs Strong AI", "text": "Differentiate between Weak AI and Strong AI.", "repetition": "G17"},
+    {"id": "5961-Q1d", "paper": "5961", "qno": "Q1(d)", "marks": 2, "section": "A", "category": "in", "primary": "T3.4", "topicFocus": "Clausal form conversion", "text": "Transform the logical statement ∀x (P(x) ↔ Q(x)) into clausal form.", "repetition": "G9"},
+    {"id": "5961-Q1e", "paper": "5961", "qno": "Q1(e)", "marks": 3, "section": "A", "category": "in", "primary": "T2.1", "topicFocus": "State space terminology", "text": "Define the terms: state space, initial state, and goal state."},
+    {"id": "5961-Q1f", "paper": "5961", "qno": "Q1(f)", "marks": 3, "section": "A", "category": "in", "primary": "T3.11", "topicFocus": "Prolog recursion — factorial", "text": "Write a program in Prolog to implement fact(N, F), where F is the factorial of a number N.", "repetition": "G12"},
+    {"id": "5961-Q1g", "paper": "5961", "qno": "Q1(g)", "marks": 4, "section": "A", "category": "in", "primary": "T4.2", "topicFocus": "RTN", "text": "Describe Recursive Transition Network (RTN). Give an example.", "repetition": "G5"},
+    {"id": "5961-Q1h", "paper": "5961", "qno": "Q1(h)", "marks": 4, "section": "A", "category": "in", "primary": "T2.6", "topicFocus": "Best-first vs DFS", "text": "Compare and contrast between Best First Search and Depth First Search algorithms.", "crossRefs": ["T2.5"], "repetition": "G3"},
+    {"id": "5961-Q1i", "paper": "5961", "qno": "Q1(i)", "marks": 4, "section": "A", "category": "in", "primary": "T1.4", "topicFocus": "PEAS", "text": "Give PEAS for Auto Driver Agent.", "repetition": "G15"},
+    {"id": "5961-Q1j", "paper": "5961", "qno": "Q1(j)", "marks": 4, "section": "A", "category": "in", "primary": "T3.2", "topicFocus": "Quantifiers + FOPL translation", "text": "What are the universal and existential quantifiers? Translate the sentence \"All employees of the AI-Software Company are programmers\" into First Order Predicate Logic (FOPL)."},
+    {"id": "5961-Q4a", "paper": "5961", "qno": "Q4(a)", "marks": 4, "section": "B", "category": "in", "primary": "T3.4", "topicFocus": "CNF conversion", "text": "Transform the following into Conjunctive Normal Form (CNF): (1) P ∨ (P ∧ Q) (2) P ∨ Q ∨ (P ∧ Q ∧ S).", "repetition": "G9"},
+    {"id": "5961-Q4b", "paper": "5961", "qno": "Q4(b)", "marks": 5, "section": "B", "category": "in", "primary": "T3.13", "topicFocus": "Cut & fail + Fibonacci program", "text": "What is cut and fail in PROLOG? Give an example. Write a PROLOG program to generate the nth term of the Fibonacci series.", "crossRefs": ["T3.11"], "repetition": "G14"},
+    {"id": "5961-Q4c", "paper": "5961", "qno": "Q4(c)", "marks": 6, "section": "B", "category": "in", "primary": "T4.1", "topicFocus": "Chomsky hierarchy Types 0-3", "text": "What is Chomsky Hierarchy of grammars? Give the properties of Type 0, Type 1, Type 2 and Type 3 grammar.", "repetition": "G4"},
+    {"id": "5961-Q5a", "paper": "5961", "qno": "Q5(a)", "marks": 4, "section": "B", "category": "in", "primary": "T3.8", "topicFocus": "Associative network drawing", "text": "Draw an associative network for the following sentences: (i) \"The bus is blue and has a powerful engine.\" (ii) \"The cake is delicious and has a creamy frosting.\"", "repetition": "G18"},
+    {"id": "5961-Q5b", "paper": "5961", "qno": "Q5(b)", "marks": 5, "section": "B", "category": "in", "primary": "T4.2", "topicFocus": "Parse tree construction", "text": "Given the following grammar: S -> NP VP; NP -> DET N; VP -> V PP; PP -> PREP NP; N -> cat | mat; V -> sat; DET -> The | the; PREP -> on. Derive a parse tree for the sentence \"The cat sat on the mat\" using the above grammar.", "repetition": "G6"},
+    {"id": "5961-Q5c", "paper": "5961", "qno": "Q5(c)", "marks": 6, "section": "B", "category": "in", "primary": "T4.2", "topicFocus": "Deterministic vs non-deterministic parser", "text": "Differentiate between deterministic and non-deterministic parser with the help of suitable diagrams.", "repetition": "G20"},
+    {"id": "5961-Q6a", "paper": "5961", "qno": "Q6(a)", "marks": 4, "section": "B", "category": "in", "primary": "T3.5", "topicFocus": "Modus ponens + chain rule", "text": "Define Modus ponen and Chain rule. Give an example for each.", "repetition": "G11"},
+    {"id": "5961-Q6b", "paper": "5961", "qno": "Q6(b)", "marks": 5, "section": "B", "category": "in", "primary": "T2.6", "topicFocus": "Uninformed vs informed; A* overestimation effect", "text": "(i) Distinguish between uninformed search and informed search. (ii) Let h' denote the estimate of h (the actual cost of getting from the current node to a final state node). Explain in what way the efficiency of A* algorithm and reaching of a goal state is affected if h' always overestimates h.", "crossRefs": ["T2.5"], "repetition": "G2"},
+    {"id": "5961-Q6c", "paper": "5961", "qno": "Q6(c)", "marks": 6, "section": "B", "category": "ambiguous", "primary": null, "topicFocus": "Alpha-beta game tree (ply 3)", "text": "Consider the following game tree in which the below given scores are all from the first player's point of view. What move should be chosen by the first player and why? Which nodes will be pruned according to alpha-beta pruning procedure? Give justification.", "diagram": "Root A (MAX); children B, C, D (MIN); MAX level E, F (under B), G, H (under C), I, J (under D); leaves: E -> K(2), L(3); F -> M(5), N(9); G -> O(0); H -> P(7), Q(4); I -> R(2), S(1); J -> T(5), U(6).", "ambiguityReason": "Same as 1726-Q5b: minimax is AIMA §5.2.1 and alpha-beta §5.2.3, outside the cited 'Ch5 §5.1 Game Theory'. No other cited chapter covers adversarial search.", "repetition": "G22"},
+    {"id": "5961-Q7a", "paper": "5961", "qno": "Q7(a)", "marks": 4, "section": "B", "category": "in", "primary": "T5.2", "topicFocus": "Short notes: Robot rights + Frames", "text": "Write short notes on the following terms: (i) Robot rights (ii) Frames.", "crossRefs": ["T3.9"], "repetition": "G17"},
+    {"id": "5961-Q7b", "paper": "5961", "qno": "Q7(b)", "marks": 5, "section": "B", "category": "in", "primary": "T3.10", "topicFocus": "Scripts", "text": "Write a script for going to a Museum.", "repetition": "G7"},
+    {"id": "5961-Q7c", "paper": "5961", "qno": "Q7(c)", "marks": 6, "section": "B", "category": "in", "primary": "T2.3", "topicFocus": "CSP — cryptarithmetic", "text": "Solve the following cryptarithmetic problem using constraint satisfaction: TWO + TWO = FOUR.", "repetition": "G1"}
+  ],
+  "repetitionGroups": {
+    "G1": {"topic": "Cryptarithmetic CSP (TWO+TWO=FOUR / SEND+MORE=MONEY)", "count": 3, "members": ["1726-Q6a", "5507-Q3a", "5961-Q7c"], "note": "Asked in ALL three papers — highest-priority topic."},
+    "G2": {"topic": "A* algorithm & heuristic admissibility (underestimate/overestimate)", "count": 4, "members": ["1726-Q5a", "5507-Q1d", "5507-Q5c", "5961-Q6b"], "note": "Asked in ALL three papers in some form."},
+    "G3": {"topic": "BFS vs DFS comparison (and uninformed vs informed)", "count": 3, "members": ["1726-Q1b", "5507-Q1i", "5961-Q1h"], "note": "1726/5507 ask BFS vs DFS directly; 5961 asks Best-First vs DFS (same family, [3] §9.4/§9.5)."},
+    "G4": {"topic": "Chomsky Hierarchy of grammars", "count": 3, "members": ["1726-Q1d", "5507-Q2c", "5961-Q4c"], "note": "Asked in ALL three papers; 5507 limits to Type 1-2."},
+    "G5": {"topic": "Recursive Transition Network (RTN)", "count": 3, "members": ["1726-Q6b", "5507-Q4b", "5961-Q1g"], "note": "1726-Q6b partially covered (ATN half outside syllabus cutoff)."},
+    "G6": {"topic": "Parse tree construction from a given grammar", "count": 3, "members": ["1726-Q6b", "5507-Q4a", "5961-Q5b"], "note": "1726-Q6b partially covered (see G5)."},
+    "G7": {"topic": "Script writing (Script element structure)", "count": 3, "members": ["1726-Q3a", "5507-Q5a", "5961-Q7b"], "note": "Asked in ALL three papers with different scenarios (online shopping / cinema hall / museum)."},
+    "G8": {"topic": "Conceptual Dependency structures", "count": 3, "members": ["1726-Q1f", "1726-Q2a", "5507-Q6b"], "note": "1726 twice, 5507 once."},
+    "G9": {"topic": "Conversion to clausal/normal form (CNF/DNF)", "count": 7, "members": ["1726-Q2a", "1726-Q7", "5507-Q1e", "5507-Q3b", "5507-Q5b", "5961-Q1d", "5961-Q4a"], "note": "MOST repeated topic across the set — 7 occurrences, all three papers."},
+    "G10": {"topic": "Hill climbing limitations", "count": 2, "members": ["5507-Q1c", "5961-Q1a"]},
+    "G11": {"topic": "Modus ponens (with/without chain rule)", "count": 2, "members": ["5507-Q1h", "5961-Q6a"]},
+    "G12": {"topic": "Prolog factorial program", "count": 2, "members": ["1726-Q1e", "5961-Q1f"]},
+    "G13": {"topic": "Prolog Fibonacci program", "count": 2, "members": ["5507-Q1f", "5961-Q4b"]},
+    "G14": {"topic": "Cut and fail in Prolog", "count": 2, "members": ["1726-Q1e", "5961-Q4b"]},
+    "G15": {"topic": "PEAS specification", "count": 2, "members": ["5507-Q1j", "5961-Q1i"], "note": "1726-Q2b(i) also touches agent components."},
+    "G16": {"topic": "Goal-based vs utility-based agents", "count": 2, "members": ["1726-Q4a", "5507-Q6c"]},
+    "G17": {"topic": "Weak AI vs Strong AI", "count": 2, "members": ["1726-Q2b", "5961-Q1c"]},
+    "G18": {"topic": "Associative networks", "count": 2, "members": ["5507-Q2b", "5961-Q5a"]},
+    "G19": {"topic": "Environment types (partial vs full observability, deterministic vs stochastic)", "count": 2, "members": ["1726-Q4a", "5507-Q2a"]},
+    "G20": {"topic": "Deterministic vs non-deterministic parser", "count": 2, "members": ["5507-Q1g", "5961-Q5c"]},
+    "G21": {"topic": "Resolution proofs (FOPL -> clausal form -> resolve)", "count": 2, "members": ["1726-Q7", "5507-Q3b"]},
+    "G22": {"topic": "Minimax / alpha-beta game trees (AMBIGUOUS — see Part 3)", "count": 3, "members": ["1726-Q5b", "5507-Q6a", "5961-Q6c"], "note": "Asked in ALL three papers but strictly outside the cited syllabus section; needs user decision."}
+  },
+  "stats": {
+    "totalQuestions": 18,
+    "totalLetterUnits": 63,
+    "inSyllabusUnits": 58,
+    "outOfSyllabusUnits": 1,
+    "ambiguousUnits": 4,
+    "unitCountsPrimary": {"U1": 8, "U2": 13, "U3": 26, "U4": 9, "U5": 2},
+    "unitCountsIncludingAmbiguous": {"U1": 8, "U2": 16, "U3": 26, "U4": 10, "U5": 2},
+    "perPaper": {
+      "1726": {"questions": 7, "units": 17, "in": 15, "out": 0, "ambiguous": 2},
+      "5507": {"questions": 6, "units": 24, "in": 22, "out": 1, "ambiguous": 1},
+      "5961": {"questions": 5, "units": 22, "in": 21, "out": 0, "ambiguous": 1}
+    },
+    "untouchedTopics": [
+      "Unit I: [1] §1.4 The State of the Art; §1.1.2 cognitive modeling; §1.1.3 laws of thought; §2.4.1/§2.4.2 agent programs & simple reflex agents",
+      "Unit II: [1] §3.2 Example Problems; §5.1 Game Theory (only ambiguous game-tree questions exist); [1] §6.2 constraint-propagation methods as such; [3] §9.1, §9.2, §9.3 (water-jug/other standard search problems were never asked)",
+      "Unit III: [3] §4.8 Nondeductive Inference Methods; §4.9 Representations Using Rules; §7.1 Introduction; [2] §1.1/§1.2 as theory questions; §5.3 Negation as failure; §6.7.2 Processing files of terms",
+      "Unit IV: [3] §12.1 Introduction; §12.2 Overview of Linguistics",
+      "Unit V: [1] §27.1 The Limits of AI; §27.3.1-27.3.5 & §27.3.7 (lethal weapons, surveillance, fairness, trust, future of work, AI safety); §27.2.1/§27.2.2 as direct questions; Ch28 (§28.1, §28.2) entirely"
+    ]
+  }
+}

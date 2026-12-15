@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Data Privacy — PYQ Study Checklist</title>
+<script>
+/* Apply theme before first paint (no flash of wrong theme). */
+(function () {
+  try {
+    var t = null;
+    try { t = JSON.parse(localStorage.getItem("dp-pyq-theme") || "null"); } catch (e) { t = null; }
+    if (t !== "dark" && t !== "light") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f2f4f7;
+    --surface: #ffffff;
+    --surface2: #f7f9fb;
+    --text: #182230;
+    --muted: #5b6875;
+    --border: #dce1e8;
+    --accent: #2563eb;
+    --accent-bg: #e8efff;
+    --fire: #92400e;
+    --fire-bg: #fef3c7;
+    --fire-border: #f0d48a;
+    --done: #15803d;
+    --done-bg: #ecfdf5;
+    --done-border: #bbe7cc;
+    --amb: #6d28d9;
+    --amb-bg: #f3e8ff;
+    --amb-border: #ddc9fb;
+    --bar-track: #e6eaef;
+    --bar-fill: #2563eb;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .07);
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e141b;
+    --surface: #161d27;
+    --surface2: #1c2530;
+    --text: #e7edf3;
+    --muted: #9aa8b6;
+    --border: #2b3844;
+    --accent: #7cb0ff;
+    --accent-bg: #1c2b46;
+    --fire: #fcd34d;
+    --fire-bg: #3a2d0d;
+    --fire-border: #6b5314;
+    --done: #5eead4;
+    --done-bg: #113028;
+    --done-border: #1f5a48;
+    --amb: #c4b5fd;
+    --amb-bg: #2a2140;
+    --amb-border: #4c3a75;
+    --bar-track: #232e3a;
+    --bar-fill: #7cb0ff;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  :is(header, main, section, .card, .q, .topic, .chip, .bar, .bar-fill, .btn, input, select, .qtext) {
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* ---------- Header ---------- */
+  .topbar {
+    padding: 20px 0 14px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .topbar h1 { font-size: 1.3rem; margin: 0; letter-spacing: -.01em; }
+  .topbar .sub { color: var(--muted); font-size: .85rem; margin-top: 2px; }
+  .topbar .actions { display: flex; gap: 8px; }
+  .btn {
+    font: inherit; font-size: .85rem; cursor: pointer;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 14px; box-shadow: var(--shadow);
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.danger { color: #b42318; }
+  :root[data-theme="dark"] .btn.danger { color: #ff9d92; }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: minmax(190px, 1fr) 2fr minmax(230px, 1fr); gap: 12px; margin-bottom: 12px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stat-big .pct { font-size: 2rem; font-weight: 700; letter-spacing: -.02em; }
+  .stat-big .label { color: var(--muted); font-size: .8rem; }
+  .unitbars { display: grid; gap: 7px; }
+  .ub { display: grid; grid-template-columns: minmax(80px, auto) 1fr auto; align-items: center; gap: 8px; font-size: .78rem; }
+  .ub .nm { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { height: 7px; border-radius: 99px; background: var(--bar-track); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0; background: var(--bar-fill); border-radius: 99px; transition: width .35s ease, background-color .35s ease; }
+  .ub .cnt { font-variant-numeric: tabular-nums; color: var(--muted); }
+  .examinfo { font-size: .82rem; display: grid; gap: 8px; align-content: start; }
+  .examinfo .h { font-weight: 600; font-size: .8rem; color: var(--muted); }
+  .examrow { display: flex; gap: 8px; }
+  .examrow .pill {
+    flex: 1; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px; line-height: 1.35;
+  }
+  .examrow b { font-size: .8rem; }
+
+  /* ---------- Controls ---------- */
+  .controls { margin-bottom: 16px; display: grid; gap: 10px; }
+  .controls .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .field { display: flex; align-items: center; gap: 6px; }
+  .field label { font-size: .78rem; color: var(--muted); }
+  select, .controls input[type="search"] {
+    font: inherit; font-size: .87rem; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 7px 10px;
+  }
+  .controls input[type="search"] { flex: 1 1 260px; min-width: 200px; }
+  .chk { display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; cursor: pointer; user-select: none; }
+  .chk input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+  .searchwrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .legend { color: var(--muted); font-size: .78rem; display: flex; gap: 14px; flex-wrap: wrap; margin-top: 2px; }
+
+  /* ---------- Sections ---------- */
+  .unit { margin-bottom: 14px; }
+  .unit-head, .topic-head {
+    width: 100%; text-align: left; font: inherit; cursor: pointer;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .unit-head { padding: 12px 14px; }
+  .unit-head:hover, .topic-head:hover { border-color: var(--accent); }
+  .caret { color: var(--muted); font-size: .75rem; width: 1em; flex: none; transition: transform .2s ease; }
+  [aria-expanded="false"] .caret { transform: rotate(-90deg); }
+  .unit-head .t { font-weight: 700; font-size: .95rem; flex: 1; }
+  .unit-head .hrs { color: var(--muted); font-size: .75rem; }
+  .unit-head .cnt, .topic-head .cnt {
+    font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--muted);
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+  }
+  .unit-body { padding: 10px 4px 4px 14px; display: grid; gap: 10px; }
+  .topic { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .topic-head { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  .topic-head .t { flex: 1; font-weight: 600; font-size: .87rem; }
+  .topic-body { padding: 4px 10px 10px; display: grid; gap: 8px; }
+  .empty-topic { padding: 10px 14px; color: var(--muted); font-size: .82rem; font-style: italic; }
+
+  /* ---------- Question cards ---------- */
+  .q {
+    display: flex; gap: 11px; align-items: flex-start;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px 12px; cursor: pointer; box-shadow: var(--shadow);
+  }
+  .q:hover { border-color: var(--accent); }
+  .q input[type="checkbox"] {
+    width: 18px; height: 18px; margin-top: 2px; flex: none;
+    accent-color: var(--accent); cursor: pointer;
+  }
+  .qbody { flex: 1; min-width: 0; }
+  .qmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .qno { font-weight: 700; font-size: .8rem; }
+  .yr { color: var(--muted); font-size: .74rem; }
+  .chip {
+    font-size: .72rem; padding: 1px 8px; border-radius: 99px;
+    border: 1px solid var(--border); background: var(--surface2); color: var(--muted);
+  }
+  .chip.fire { background: var(--fire-bg); color: var(--fire); border-color: var(--fire-border); }
+  .chip.amb { background: var(--amb-bg); color: var(--amb); border-color: var(--amb-border); }
+  .chip.donec { background: var(--done-bg); color: var(--done); border-color: var(--done-border); }
+  .qtext { white-space: pre-line; font-size: .89rem; }
+  .qfoot { margin-top: 5px; display: grid; gap: 2px; }
+  .qfoot .fnote { color: var(--muted); font-size: .76rem; font-style: italic; }
+  .q.done { background: var(--done-bg); border-color: var(--done-border); }
+  .q.done .qtext { color: var(--muted); }
+  .q.done .qtext.qdone-strike { text-decoration: line-through; text-decoration-color: var(--done); }
+
+  .ambnote { color: var(--muted); font-size: .82rem; background: var(--amb-bg); border: 1px solid var(--amb-border); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; }
+  footer { color: var(--muted); font-size: .78rem; margin-top: 26px; text-align: center; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr; }
+    .controls .row { align-items: stretch; }
+    .field { flex-wrap: wrap; }
+    .controls input[type="search"] { width: 100%; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div>
+      <h1>Data Privacy (DSE/GE6d) — PYQ Study Checklist</h1>
+      <div class="sub">B.Sc. (H) CS Sem V / GE Sem VI · NEP UGCF · Dec 2024 &amp; Dec 2025 papers · 42 questions/sub-parts</div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="themeBtn" aria-label="Toggle dark or light mode">🌗 Theme</button>
+      <button type="button" class="btn danger" id="resetBtn">Reset progress</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Progress statistics">
+    <div class="card stat-big">
+      <div class="pct" id="pctOverall">0%</div>
+      <div class="label" id="cntOverall">0 of 42 done</div>
+    </div>
+    <div class="card unitbars" id="unitBars"></div>
+    <div class="card examinfo">
+      <div class="h">Exam info</div>
+      <div class="examrow">
+        <div class="pill"><b>Dec 2024</b><br>90 marks · 3 hours</div>
+        <div class="pill"><b>Dec 2025</b><br>60 marks · 2 hours</div>
+      </div>
+      <div style="color:var(--muted); font-size:.76rem;">Both papers: Section A = Q1 (a)–(j) 10 × 3m; Section B = attempt any 4 (15m each). Note: 2025 header prints 60 total, but printed sub-marks sum to 90 for a full attempt — see bank note 3.</div>
+    </div>
+  </section>
+
+  <section class="controls card" aria-label="Filters and search">
+    <div class="row">
+      <input type="search" id="searchBox" placeholder="Search question text, number or topic…" aria-label="Search questions">
+    </div>
+    <div class="row">
+      <div class="field"><label for="unitSel">Unit</label>
+        <select id="unitSel">
+          <option value="all">All units</option>
+          <option value="1">Unit 1 — Intro &amp; Regulations</option>
+          <option value="2">Unit 2 — Attacks, Crypto &amp; Protection</option>
+          <option value="3">Unit 3 — Collection, Use &amp; Reuse</option>
+          <option value="4">Unit 4 — Ethics</option>
+          <option value="amb">Ambiguous / Partially covered</option>
+        </select>
+      </div>
+      <div class="field"><label for="yearSel">Year</label>
+        <select id="yearSel">
+          <option value="all">Both years</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+      <div class="field"><label for="statusSel">Status</label>
+        <select id="statusSel">
+          <option value="all">All</option>
+          <option value="done">Done</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+      <label class="chk"><input type="checkbox" id="repOnly"> Only repeated / linked 🔥</label>
+      <label class="chk"><input type="checkbox" id="ambToggle" checked> Show Ambiguous section</label>
+    </div>
+    <div class="legend">
+      <span>🔥 = part of a rephrased cross-paper pair</span>
+      <span><span class="chip amb">A</span> = ambiguous / partially covered (Part 3)</span>
+      <span>Green card = marked done</span>
+    </div>
+  </section>
+
+  <main id="app"></main>
+
+  <footer>Source: PYQ-Question-Bank.md — original printed wording preserved (OCR-corrected only). Checkboxes and theme are saved in this browser.</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ============================== DATA ============================== */
+/* 42 items = 34 in-syllabus (units 1-4) + 8 ambiguous (unit 0, Part 3).
+   Wording is copied verbatim from PYQ-Question-Bank.md. */
+
+const QUESTIONS = [
+  /* ---- Unit 1 ---- */
+  { id:"2024-Q1a", year:"2024", qno:"Q1(a)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.1 Notion of data privacy", category:"in",
+    text:"Differentiate between Privacy and Anonymity.",
+    crossRef:"Unit 3 — Topic 3.2 (Introduction to data anonymization).",
+    repetition:"Asked once; no 2025 counterpart." },
+  { id:"2024-Q1c", year:"2024", qno:"Q1(c)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.1 Notion of data privacy", category:"in",
+    text:"Explain the concept of the \"Right to Privacy\" and its relevance in the digital age.",
+    crossRef:"Unit 1 — Topic 1.2 (Historical context of data privacy).",
+    repetition:"Asked once." },
+  { id:"2024-Q4a", year:"2024", qno:"Q4(a)", marks:"7", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.3 Types of sensitive data", category:"in",
+    text:"What is personally identifiable information (PII), and why is it important to protect it in the context of data privacy and security? Which of the following examples would be considered personally identifiable information (PII)? Explain why or why not:\n• Name and address\n• IP address\n• Social media account information\n• Anonymous survey data.",
+    repetition:"Asked once. Related: 2025 Q1(d) & Q6(a) cover identifier classification — filed under Unit 3, Topic 3.2, cross-referenced here." },
+  { id:"2024-Q1g", year:"2024", qno:"Q1(g)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"What are the duties of Data Principal with respect to DPDPA?",
+    repetition:"Asked once." },
+  { id:"2024-Q4b", year:"2024", qno:"Q4(b)", marks:"8", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"List and briefly describe the main objectives of the GDPR. Also, explain the key responsibilities of a Data Protection Officer (DPO) in an organization.",
+    repetition:"Asked once." },
+  { id:"2025-Q1f", year:"2025", qno:"Q1(f)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"Discuss the Principle of Data Minimization under the General Data Protection Regulation (GDPR) or the Digital Personal Data Protection (DPDP) Act. Why is this principle considered foundational for privacy-by-design?",
+    note:"The second half touches privacy-by-design (see Ambiguous A-8), but the question's core — a GDPR/DPDP processing principle — is squarely Topic 1.4.",
+    repetition:"Asked once." },
+  { id:"2025-Q1g", year:"2025", qno:"Q1(g)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"Define a Personal Data Breach as per the DPDP Act. Briefly explain the timeline for reporting such a breach.",
+    crossRef:"Unit 2 — Topic 2.1 (attacks/data breaches) — but as a statutory definition it belongs here.",
+    repetition:"Asked once." },
+  { id:"2025-Q1h", year:"2025", qno:"Q1(h)", marks:"3", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"Define a Data Processor as per the DPDP Act. Briefly explain how its responsibilities differ from those of a Data Fiduciary.",
+    repetition:"Asked once." },
+  { id:"2025-Q2b", year:"2025", qno:"Q2(b)", marks:"4+4", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"Discuss the different lawful bases for processing personal data under General Data Protection Regulation (GDPR), focusing on Legitimate Interests and Contractual Necessity. Provide a relevant example for each.",
+    repetition:"Asked once." },
+  { id:"2025-Q3a", year:"2025", qno:"Q3(a)", marks:"8", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"Based on the case studies below, identify the relevant section(s) or key provision(s) of the DPDP Act that are violated or applicable. For each case, briefly describe the section(s) and explain why they apply. (4 × 2 marks)\n1. A health insurance company discovers that a third-party vendor it hired to process claims experienced a significant security incident exposing the health records of thousands of policyholders. The insurance company refuses to take responsibility, claiming the vendor is solely liable for the breach.\n2. A local e-governance portal automatically sets the language preference of a new user based on their IP address and stores this preference without informing the user or providing an easy opt-out mechanism for language tracking.\n3. A social media platform continues to store and process the chat history and personal details of users after the users explicitly withdrew their consent for data processing and requested their data be erased.\n4. A children's gaming app collects and tracks the precise location data of its young users, then uses this information to show them targeted ads for nearby stores.",
+    repetition:"Asked once." },
+  { id:"2025-Q7a", year:"2025", qno:"Q7(a)", marks:"7", unit:1, unitName:"Introduction to Data Privacy and Privacy Regulations", topic:"1.4 Privacy laws and regulations", category:"in",
+    text:"What is the composition and appointment process of the members of the Data Protection Board of India?",
+    note:"Marks reconstructed from the paper's arithmetic (each Section-B question = 15 marks; 4 attempted = 60).",
+    repetition:"Asked once." },
+  /* ---- Unit 2 ---- */
+  { id:"2024-Q1f", year:"2024", qno:"Q1(f)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.1 Type of Attacks / Data Breaches on Data Privacy", category:"in",
+    text:"Define a replay attack. Is it an active or a passive attack? Justify your answer.",
+    note:"Related (same paper, different angle): 2024 Q2(b) — attack taxonomy.",
+    repetition:"Asked once." },
+  { id:"2024-Q2b", year:"2024", qno:"Q2(b)", marks:"8", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.1 Type of Attacks / Data Breaches on Data Privacy", category:"in",
+    text:"Describe the active and passive attacks and their types.",
+    repetition:"Asked once." },
+  { id:"2025-Q1b", year:"2025", qno:"Q1(b)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.1 Type of Attacks / Data Breaches on Data Privacy", category:"in",
+    text:"Define a Trojan horse attack. Is this classified as a threat, vulnerability, or a risk? Justify your answer.",
+    note:"Threat/vulnerability/risk taxonomy read as a reasonable extension of attack classification under this topic.",
+    repetition:"Asked once." },
+  { id:"2024-Q1b", year:"2024", qno:"Q1(b)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.3 Introduction to cryptography (incl. data-protection methods)", category:"in",
+    text:"What is the importance of public key certificates and certificate authorities?",
+    crossRef:"Topic 2.4 (asymmetric encryption).",
+    pair:"2025-Q1i",
+    note:"Reasonably mapped to the cryptography topic; it extends into PKI, which is not named verbatim in the syllabus bullets (see the Part 3 note).",
+    repetition:"Rephrased pair with 2025 Q1(i)." },
+  { id:"2024-Q6b", year:"2024", qno:"Q6(b)", marks:"8", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.3 Introduction to cryptography (incl. data-protection methods)", category:"in",
+    text:"What are the different methods of protecting data? Explain each with the help of an example.",
+    note:"Primary: Unit 2 umbrella topic (\"…and Data Protection\"); mapped to Introduction to cryptography / data-protection methods.",
+    repetition:"Asked once." },
+  { id:"2025-Q5a", year:"2025", qno:"Q5(a)", marks:"3+4", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.3 Introduction to cryptography (incl. data-protection methods)", category:"in",
+    text:"Encrypt the plaintext message \"PRIVATE DATA\" using the following: (i) Caesar Cipher with a key shift of k = 7. (ii) Rail Fence cipher with a key of 3 rails. Show the resulting ciphertexts for both methods.",
+    note:"Numerical — unique to 2025.",
+    repetition:"Asked once." },
+  { id:"2024-Q1h", year:"2024", qno:"Q1(h)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.4 Symmetric and asymmetric encryption", category:"in",
+    text:"Compare and contrast Symmetric and Asymmetric encryption.",
+    pair:"2025-Q6b",
+    repetition:"Rephrased pair with 2025 Q6(b)." },
+  { id:"2025-Q6b", year:"2025", qno:"Q6(b)", marks:"8", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.4 Symmetric and asymmetric encryption", category:"in",
+    text:"Differentiate between Symmetric-Key and Asymmetric-Key encryption based on key management and speed. Explain why brute-force attacks against the key are generally more feasible for shorter symmetric keys compared to equivalent length asymmetric keys.",
+    pair:"2024-Q1h",
+    note:"Marks reconstructed from the paper's arithmetic.",
+    repetition:"Rephrased pair with 2024 Q1(h) — 2025 adds the brute-force/key-length angle." },
+  { id:"2025-Q1i", year:"2025", qno:"Q1(i)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.4 Symmetric and asymmetric encryption", category:"in",
+    text:"Explain how Public Key Infrastructure (PKI) is used to establish trust in the identity of a communicating party.",
+    pair:"2024-Q1b",
+    note:"PKI is not verbatim in the syllabus bullets — mapped as the natural infrastructure of asymmetric encryption; a stricter reading would move it to Part 3.",
+    repetition:"Rephrased pair with 2024 Q1(b)." },
+  { id:"2024-Q5a", year:"2024", qno:"Q5(a)", marks:"7", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.5 Hashing and digital signatures", category:"in",
+    text:"Define Digital signatures. How are digital signatures created and verified?",
+    crossRef:"2025 Q4(b) (collision resistance vs signature integrity).",
+    pair:"2025-Q4b",
+    repetition:"Complementary pair with 2025 Q4(b)." },
+  { id:"2025-Q1c", year:"2025", qno:"Q1(c)", marks:"3", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.5 Hashing and digital signatures", category:"in",
+    text:"Explain the concept of Collision Resistance in a cryptographic hash function. What is the minimum required output size (in bits) for a hash function to be practically collision-resistant?",
+    note:"Within-2025 overlap: Q1(c) ↔ Q4(b) — different aspects of the same concept.",
+    repetition:"Asked once." },
+  { id:"2025-Q4b", year:"2025", qno:"Q4(b)", marks:"3+3+1", unit:2, unitName:"Data Privacy Attacks, Cryptography and Data Protection", topic:"2.5 Hashing and digital signatures", category:"in",
+    text:"For any robust hash function, define Pre-image Resistance, Second Pre-image Resistance, and Collision Resistance. Also, explain why a weakness in Collision Resistance is particularly devastating for the integrity of a system that uses digital signatures.",
+    pair:"2024-Q5a",
+    repetition:"Superset of 2025 Q1(c); complements 2024 Q5(a)." },
+  /* ---- Unit 3 ---- */
+  { id:"2024-Q1d", year:"2024", qno:"Q1(d)", marks:"3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.1 Harms associated with data collections, use and reuse", category:"in",
+    text:"Differentiate between Insecure and Imprecise Use of Data.",
+    note:"Related (same paper): 2024 Q2(a) — harms of data use.",
+    repetition:"Asked once." },
+  { id:"2024-Q2a", year:"2024", qno:"Q2(a)", marks:"7", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.1 Harms associated with data collections, use and reuse", category:"in",
+    text:"Explain the problems encountered by the user with the use of their personal data with the help of an example.",
+    repetition:"Asked once." },
+  { id:"2025-Q1j", year:"2025", qno:"Q1(j)", marks:"3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.1 Harms associated with data collections, use and reuse", category:"in",
+    text:"Give three examples of societal harms that can arise from the aggregation and analysis of anonymized datasets.",
+    crossRef:"Topic 3.2 (anonymized datasets).",
+    note:"Printed as \"a)\" after Q1(i) — structurally Q1(j).",
+    repetition:"Asked once." },
+  { id:"2025-Q1d", year:"2025", qno:"Q1(d)", marks:"3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.2 Introduction to data anonymization", category:"in",
+    text:"Differentiate between Explicit Identifiers (EI) and Quasi-Identifiers (QI). Provide one example of each type of identifier from a typical customer database.",
+    crossRef:"Unit 1 — Topic 1.3 (types of sensitive data).",
+    pair:"2025-Q6a",
+    repetition:"Rephrased pair with 2025 Q6(a) (same paper)." },
+  { id:"2025-Q6a", year:"2025", qno:"Q6(a)", marks:"4+3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.2 Introduction to data anonymization", category:"in",
+    text:"Classify the following attributes into Explicit Identifiers (EI), Quasi-Identifiers (QI), or Sensitive Data (SD), and justify your classification: (i) Religious Affiliation (ii) First Name (iii) Age (in years) (iv) Vehicle Registration Number. Additionally, explain the concept of discrimination harm arising from poor data privacy practices.",
+    crossRef:"Unit 4 — Topic 4.3 (discrimination-harm half; counted once, here).",
+    pair:"2025-Q1d",
+    repetition:"Rephrased pair with 2025 Q1(d) (same paper)." },
+  { id:"2025-Q1e", year:"2025", qno:"Q1(e)", marks:"3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.3 Data Anonymization Techniques for anonymizing data", category:"in",
+    text:"Briefly explain the Homogeneity Attack and which specific privacy model (K-anonymity, L-diversity, or t-closeness) was designed to counter it.",
+    note:"Related (same paper): 2025 Q5(b) discusses the same attack as the known limitation of k-anonymity.",
+    repetition:"Asked once." },
+  { id:"2025-Q5b", year:"2025", qno:"Q5(b)", marks:"2+6", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.3 Data Anonymization Techniques for anonymizing data", category:"in",
+    text:"Define the concept of k-Anonymity in the context of data privacy. Specifically, explain how it relates to Quasi-Identifiers (QIs) in a dataset. Using the table provided below, demonstrate how a dataset is transformed to satisfy a k-anonymity requirement (e.g., k = 3) through the two primary techniques: Generalization and Suppression. What is the specific privacy vulnerability (or type of attack) that k-anonymity fails to fully address, and which therefore necessitates the use of more advanced techniques like L-Diversity?",
+    note:"The referenced table is an in-paper data table not reproduced by OCR.",
+    repetition:"Asked once." },
+  { id:"2024-Q1e", year:"2024", qno:"Q1(e)", marks:"3", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.4 Challenges in anonymizing data", category:"in",
+    text:"What are the challenges associated with privacy preservation of Time series Data?",
+    note:"Data-type-specific anonymization challenge from the prescribed text.",
+    repetition:"Asked once." },
+  { id:"2025-Q3b", year:"2025", qno:"Q3(b)", marks:"7", unit:3, unitName:"Data Collection, Use and Reuse", topic:"3.4 Challenges in anonymizing data", category:"in",
+    text:"How is de-anonymization prevented with respect to the following data types? (2+2+3)\nI. Location/spatial Data\nII. Text/Free-form Data\nIII. Relational Data (Tables)",
+    note:"Printed as \"Q3. a)\" — structurally Q3(b).",
+    repetition:"Asked once." },
+  /* ---- Unit 4 ---- */
+  { id:"2024-Q1i", year:"2024", qno:"Q1(i)", marks:"3", unit:4, unitName:"Ethical considerations in Data Privacy", topic:"4.2 Ethics of Data Collection and Use", category:"in",
+    text:"How can we differentiate between Law and ethics in cybersecurity?",
+    note:"Law-vs-ethics framing within ethics of data use.",
+    repetition:"Asked once." },
+  { id:"2025-Q7b", year:"2025", qno:"Q7(b)", marks:"8", unit:4, unitName:"Ethical considerations in Data Privacy", topic:"4.2 Ethics of Data Collection and Use", category:"in",
+    text:"Explain four Ethical considerations in Data collection. Describe how these ethical considerations can be addressed in practice.",
+    note:"Marks reconstructed from the paper's arithmetic.",
+    repetition:"Asked once." },
+  /* ---- Part 3: Ambiguous / Partially Covered (8) ---- */
+  { id:"2024-Q3a", year:"2024", qno:"Q3(a)", marks:"7", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-1 · CIA triad + authenticity/accountability", category:"ambiguous",
+    text:"Explain the CIA triad with respect to Information Security. Additionally, discuss how the concepts of authenticity and accountability complement these objectives.",
+    pair:"2025-Q1a",
+    note:"The CIA triad is not named in any syllabus bullet. Foundational information-security material from the prescribed Stallings Ch-1 range (Unit 2's chapter mapping). Superficially related to Unit 2 — Introduction to cryptography / data protection.",
+    repetition:"Rephrased pair with 2025 Q1(a)." },
+  { id:"2024-Q3b", year:"2024", qno:"Q3(b)", marks:"8", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-2 · Stakeholders in a data privacy organization", category:"ambiguous",
+    text:"Explain the role of the following stakeholders in data privacy organization: (i) Customer (ii) Data Analyst (iii) Business operation Employee (iv) Data Anonymizer.",
+    note:"Stakeholder roles are not a syllabus topic. \"Data Anonymizer\" loosely evokes Unit 3 (anonymization) — weak.",
+    repetition:"Asked once." },
+  { id:"2024-Q6a", year:"2024", qno:"Q6(a)", marks:"7", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-3 · Model Surveillance System (five steps)", category:"ambiguous",
+    text:"Briefly explain the five steps of the Model Surveillance System.",
+    pair:"2025-Q2a",
+    note:"The \"Model Surveillance System\" framework is not named in any syllabus bullet. Superficially related to Unit 4 — Privacy and Surveillance (by name only).",
+    repetition:"Rephrased pair with 2025 Q2(a)." },
+  { id:"2025-Q2a", year:"2025", qno:"Q2(a)", marks:"2+5", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-4 · Model Surveillance System (function, goal, monitoring stages)", category:"ambiguous",
+    text:"Describe the function and primary goal of the Model Surveillance System in the context of data management and privacy engineering. Explain the various monitoring stages involved in this system with the help of a conceptual diagram.",
+    pair:"2024-Q6a",
+    note:"Same framework as A-3 — a rephrased pair across the two papers. Not in any syllabus bullet.",
+    repetition:"Rephrased pair with 2024 Q6(a)." },
+  { id:"2024-Q5b", year:"2024", qno:"Q5(b)", marks:"8", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-5 · Security vs Privacy + objectives of cybersecurity", category:"ambiguous",
+    text:"What is the difference between Security and Privacy. What are the objectives of cybersecurity with the help of a diagram?",
+    note:"Partially covered: the Security-vs-Privacy distinction reasonably maps to Unit 1 — Notion of data privacy; the \"objectives of cybersecurity (with diagram)\" half is CIA-style material not in the syllabus bullets.",
+    repetition:"Asked once." },
+  { id:"2025-Q1a", year:"2025", qno:"Q1(a)", marks:"3", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-6 · CIA components + enforcement mechanisms", category:"ambiguous",
+    text:"Explain the difference between confidentiality and Integrity as components of the Confidentiality, Integrity and Availability (CIA) triad. Give one mechanism used to enforce each.",
+    pair:"2024-Q3a",
+    note:"Partially covered: the \"mechanism to enforce each\" half maps to Unit 2 — Introduction to cryptography; the triad itself is not a syllabus bullet.",
+    repetition:"Rephrased pair with 2024 Q3(a)." },
+  { id:"2025-Q4a", year:"2025", qno:"Q4(a)", marks:"4+4", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-7 · Privacy-by-Design vs Security-by-Design", category:"ambiguous",
+    text:"Compare and contrast Privacy-by-Design (PbD) and Security-by-Design (SbD). Highlight at least four key differences in their scope, objectives, and implementation approaches within an organization. Give an example of a practice that satisfies both PbD and SbD simultaneously.",
+    note:"Privacy-by-Design is not a named syllabus topic (it appears only implicitly via the reference book's title, Stallings' Information Privacy Engineering and Privacy by Design).",
+    repetition:"Asked once." },
+  { id:"2024-Q1j", year:"2024", qno:"Q1(j)", marks:"3", unit:0, unitName:"Ambiguous / Partially Covered", topic:"A-8 · Goal of privacy by design in PII", category:"ambiguous",
+    text:"What is the goal of privacy by design in PII?",
+    note:"Same PbD issue as A-7 — not a syllabus bullet. Cross-ref: Unit 1 — Types of sensitive data (the PII half).",
+    repetition:"Asked once." }
+];
+
+/* Syllabus structure (topics with no direct question are kept for completeness). */
+const UNITS = [
+  { n:1, name:"Introduction to Data Privacy and Privacy Regulations", hrs:"20 hrs", topics:[
+    { code:"1.1", name:"Notion of data privacy" },
+    { code:"1.2", name:"Historical context of data privacy", emptyNote:"No direct question in either paper — only touched by 2024 Q1(c), filed under Topic 1.1." },
+    { code:"1.3", name:"Types of sensitive data" },
+    { code:"1.4", name:"Privacy laws and regulations" }
+  ]},
+  { n:2, name:"Data Privacy Attacks, Cryptography and Data Protection", hrs:"12 hrs", topics:[
+    { code:"2.1", name:"Type of Attacks / Data Breaches on Data Privacy" },
+    { code:"2.2", name:"Impact of Data Breaches / Attacks", emptyNote:"No direct question in either paper — 2025 Q1(g) covers the statutory definition of a breach, filed under Topic 1.4." },
+    { code:"2.3", name:"Introduction to cryptography (incl. data-protection methods)" },
+    { code:"2.4", name:"Symmetric and asymmetric encryption" },
+    { code:"2.5", name:"Hashing and digital signatures" }
+  ]},
+  { n:3, name:"Data Collection, Use and Reuse", hrs:"8 hrs", topics:[
+    { code:"3.1", name:"Harms associated with data collections, use and reuse" },
+    { code:"3.2", name:"Introduction to data anonymization" },
+    { code:"3.3", name:"Data Anonymization Techniques for anonymizing data" },
+    { code:"3.4", name:"Challenges in anonymizing data" }
+  ]},
+  { n:4, name:"Ethical considerations in Data Privacy", hrs:"5 hrs", topics:[
+    { code:"4.1", name:"Privacy and Surveillance", emptyNote:"No direct in-syllabus question — both \"Model Surveillance System\" questions sit in the Ambiguous section (A-3, A-4)." },
+    { code:"4.2", name:"Ethics of Data Collection and Use" },
+    { code:"4.3", name:"Bias and discrimination in data analysis", emptyNote:"No standalone question — only the second half of 2025 Q6(a), filed under Topic 3.2 with a cross-ref." }
+  ]}
+];
+
+/* ============================== STATE ============================== */
+const LS = { theme:"dp-pyq-theme", done:"dp-pyq-done", collapse:"dp-pyq-collapse" };
+const byId = {};
+QUESTIONS.forEach(q => { byId[q.id] = q; });
+
+function load(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : JSON.parse(v);
+  } catch (e) { return fallback; }
+}
+function persist(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
+}
+
+let doneMap   = load(LS.done, {});
+let collapsed = load(LS.collapse, {});
+let filters   = { unit:"all", year:"all", status:"all", repeated:false, ambiguous:true, q:"" };
+
+function isDone(id) { return !!doneMap[id]; }
+
+/* ============================== THEME ============================== */
+const themeBtn = document.getElementById("themeBtn");
+const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+}
+function storedTheme() { return load(LS.theme, null); }
+applyTheme(document.documentElement.getAttribute("data-theme") || (mq.matches ? "dark" : "light"));
+mq.addEventListener("change", function (e) {
+  if (!storedTheme()) applyTheme(e.matches ? "dark" : "light");
+});
+themeBtn.addEventListener("click", function () {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  persist(LS.theme, next);
+});
+
+/* ============================== FILTERS ============================== */
+function matchesFilters(q) {
+  if (filters.year !== "all" && q.year !== filters.year) return false;
+  if (filters.status === "done" && !isDone(q.id)) return false;
+  if (filters.status === "pending" && isDone(q.id)) return false;
+  if (filters.repeated && !q.pair) return false;
+  if (filters.unit !== "all") {
+    if (filters.unit === "amb") { if (q.unit !== 0) return false; }
+    else if (q.unit !== Number(filters.unit)) return false;
+  }
+  const s = filters.q.trim().toLowerCase();
+  if (s) {
+    const hay = (q.id + " " + q.year + " " + q.qno + " " + q.text + " " + q.topic + " " +
+      (q.crossRef || "") + " " + (q.note || "") + " " + (q.repetition || "")).toLowerCase();
+    if (hay.indexOf(s) === -1) return false;
+  }
+  return true;
+}
+
+/* ============================== RENDER ============================== */
+const app = document.getElementById("app");
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+function buildQuestion(q) {
+  const card = el("label", "q");
+  card.setAttribute("data-id", q.id);
+  if (isDone(q.id)) card.classList.add("done");
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.setAttribute("data-id", q.id);
+  input.checked = isDone(q.id);
+  input.setAttribute("aria-label", "Mark " + q.year + " " + q.qno + " as done");
+
+  const body = el("div", "qbody");
+  const meta = el("div", "qmeta");
+
+  meta.appendChild(el("span", "qno", q.year + " · " + q.qno));
+  meta.appendChild(el("span", "chip", q.marks + " m"));
+  if (q.pair) {
+    const partner = byId[q.pair];
+    const fire = el("span", "chip fire", "🔥");
+    fire.title = "Rephrased / linked pair with " + (partner ? partner.year + " " + partner.qno : q.pair) +
+      ". Concepts recur across papers — high priority.";
+    meta.appendChild(fire);
+  }
+  if (q.category === "ambiguous") {
+    const a = el("span", "chip amb", "A");
+    a.title = "Ambiguous / partially covered (Part 3 of the question bank)";
+    meta.appendChild(a);
+  }
+  if (isDone(q.id)) meta.appendChild(el("span", "chip donec", "✓ done"));
+
+  body.appendChild(meta);
+  body.appendChild(el("div", "qtext", q.text));
+
+  const foot = el("div", "qfoot");
+  if (q.crossRef) foot.appendChild(el("div", "fnote", "↪ Cross-ref: " + q.crossRef));
+  if (q.note) foot.appendChild(el("div", "fnote", "✎ " + q.note));
+  if (q.repetition) foot.appendChild(el("div", "fnote", "⟳ " + q.repetition));
+  if (foot.childNodes.length) body.appendChild(foot);
+
+  card.appendChild(input);
+  card.appendChild(body);
+  return card;
+}
+
+function buildTopic(unit, topic) {
+  const qs = QUESTIONS.filter(q => q.topic.indexOf(topic.code + " ") === 0 && matchesFilters(q));
+  const total = QUESTIONS.filter(q => q.topic.indexOf(topic.code + " ") === 0).length;
+
+  if (topic.emptyNote && total === 0) {
+    if (filters.q.trim() !== "" || filters.year !== "all" || filters.status !== "all" || filters.repeated) return null;
+    const d = el("div", "empty-topic", topic.code + " " + topic.name + " — " + topic.emptyNote);
+    return d;
+  }
+  if (qs.length === 0) return null;
+
+  const block = el("div", "topic");
+  const dn = qs.filter(q => isDone(q.id)).length;
+  const key = "t" + topic.code;
+  const open = filters.q.trim() !== "" ? true : !collapsed[key];
+
+  const head = el("button", "topic-head");
+  head.type = "button";
+  head.setAttribute("aria-expanded", open ? "true" : "false");
+  head.setAttribute("data-collapse", key);
+  head.appendChild(el("span", "caret", "▼"));
+  head.appendChild(el("span", "t", topic.code + " " + topic.name));
+  const cnt = el("span", "cnt");
+  cnt.setAttribute("data-count", "topic-" + topic.code);
+  cnt.textContent = dn + "/" + total;
+  head.appendChild(cnt);
+  if (topic.emptyNote) head.title = topic.emptyNote;
+
+  const body = el("div", "topic-body");
+  if (!open) body.hidden = true;
+  qs.forEach(q => body.appendChild(buildQuestion(q)));
+
+  head.addEventListener("click", function () {
+    const nowOpen = body.hidden;
+    body.hidden = !nowOpen;
+    head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+    collapsed[key] = !nowOpen;
+    persist(LS.collapse, collapsed);
+  });
+
+  block.appendChild(head);
+  block.appendChild(body);
+  return block;
+}
+
+function buildUnit(unit) {
+  const qs = QUESTIONS.filter(q => q.unit === unit.n);
+  const visQs = qs.filter(matchesFilters);
+  const dn = qs.filter(q => isDone(q.id)).length;
+
+  const section = el("section", "unit");
+  const key = "u" + unit.n;
+  const open = filters.q.trim() !== "" ? true : !collapsed[key];
+
+  const head = el("button", "unit-head");
+  head.type = "button";
+  head.setAttribute("aria-expanded", open ? "true" : "false");
+  head.setAttribute("data-collapse", key);
+  head.appendChild(el("span", "caret", "▼"));
+  head.appendChild(el("span", "t", "Unit " + unit.n + " — " + unit.name));
+  head.appendChild(el("span", "hrs", unit.hrs));
+  const cnt = el("span", "cnt");
+  cnt.setAttribute("data-count", "unit-" + unit.n);
+  cnt.textContent = dn + "/" + qs.length;
+  head.appendChild(cnt);
+
+  const body = el("div", "unit-body");
+  if (!open) body.hidden = true;
+  unit.topics.forEach(t => {
+    const tb = buildTopic(unit, t);
+    if (tb) body.appendChild(tb);
+  });
+
+  head.addEventListener("click", function () {
+    const nowOpen = body.hidden;
+    body.hidden = !nowOpen;
+    head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+    collapsed[key] = !nowOpen;
+    persist(LS.collapse, collapsed);
+  });
+
+  section.appendChild(head);
+  section.appendChild(body);
+  return { section: section, visible: visQs.length > 0 };
+}
+
+function buildAmbiguous() {
+  const qs = QUESTIONS.filter(q => q.unit === 0);
+  const visQs = qs.filter(matchesFilters);
+  const dn = qs.filter(q => isDone(q.id)).length;
+  const key = "amb";
+  const open = filters.q.trim() !== "" ? true : !collapsed[key];
+
+  const section = el("section", "unit");
+  const head = el("button", "unit-head");
+  head.type = "button";
+  head.setAttribute("aria-expanded", open ? "true" : "false");
+  head.setAttribute("data-collapse", key);
+  head.appendChild(el("span", "caret", "▼"));
+  head.appendChild(el("span", "t", "Ambiguous / Partially Covered — Part 3"));
+  head.appendChild(el("span", "hrs", "8 questions"));
+  const cnt = el("span", "cnt");
+  cnt.setAttribute("data-count", "unit-0");
+  cnt.textContent = dn + "/" + qs.length;
+  head.appendChild(cnt);
+
+  const body = el("div", "unit-body");
+  if (!open) body.hidden = true;
+  body.appendChild(el("div", "ambnote",
+    "These 8 questions come from within the prescribed reference material (notably Stallings Ch-1 up to Sec 1.11, which Unit 2 maps) but test concepts not named in the syllabus topic bullets. They were not force-fitted into the units."));
+
+  /* Reason badges A-1..A-8 already embedded in topic labels; group into one flat list */
+  const list = el("div");
+  list.style.display = "grid";
+  list.style.gap = "8px";
+  qs.filter(matchesFilters).forEach(q => list.appendChild(buildQuestion(q)));
+  body.appendChild(list);
+
+  head.addEventListener("click", function () {
+    const nowOpen = body.hidden;
+    body.hidden = !nowOpen;
+    head.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+    collapsed[key] = !nowOpen;
+    persist(LS.collapse, collapsed);
+  });
+
+  section.appendChild(head);
+  section.appendChild(body);
+  return { section: section, visible: visQs.length > 0 };
+}
+
+function render() {
+  app.textContent = "";
+  let shown = 0;
+
+  UNITS.forEach(u => {
+    if (filters.unit !== "all" && filters.unit !== "amb" && Number(filters.unit) !== u.n) return;
+    const built = buildUnit(u);
+    if (built.visible) { app.appendChild(built.section); shown++; }
+  });
+
+  if (filters.unit === "all" || filters.unit === "amb") {
+    if (filters.ambiguous) {
+      const amb = buildAmbiguous();
+      if (amb.visible) { app.appendChild(amb.section); shown++; }
+    }
+  }
+
+  if (shown === 0) {
+    const empty = el("div", "card ambnote", "No questions match the current filters / search.");
+    app.appendChild(empty);
+  }
+}
+
+/* ============================== STATS ============================== */
+function updateStats() {
+  const total = QUESTIONS.length;
+  const dn = QUESTIONS.filter(q => isDone(q.id)).length;
+  document.getElementById("pctOverall").textContent = Math.round((dn / total) * 100) + "%";
+  document.getElementById("cntOverall").textContent = dn + " of " + total + " done";
+
+  const bars = document.getElementById("unitBars");
+  bars.textContent = "";
+  const rows = [];
+  UNITS.forEach(u => {
+    const qs = QUESTIONS.filter(q => q.unit === u.n);
+    const d = qs.filter(q => isDone(q.id)).length;
+    rows.push({ label: "Unit " + u.n, d: d, n: qs.length });
+  });
+  const amb = QUESTIONS.filter(q => q.unit === 0);
+  rows.push({ label: "Ambiguous", d: amb.filter(q => isDone(q.id)).length, n: amb.length });
+  rows.forEach(r => {
+    const row = el("div", "ub");
+    row.appendChild(el("span", "nm", r.label));
+    const bar = el("div", "bar");
+    const fill = el("div", "bar-fill");
+    fill.style.width = r.n ? Math.round((r.d / r.n) * 100) + "%" : "0";
+    bar.appendChild(fill);
+    row.appendChild(bar);
+    row.appendChild(el("span", "cnt", r.d + "/" + r.n));
+    bars.appendChild(row);
+  });
+
+  /* refresh in-place count chips */
+  QUESTIONS.forEach(q => {
+    const key = q.unit === 0 ? "unit-0" : "unit-" + q.unit;
+    const span = document.querySelector('[data-count="' + key + '"]');
+    if (span) {
+      const qs = QUESTIONS.filter(x => (x.unit === 0 ? "unit-0" : "unit-" + x.unit) === key);
+      span.textContent = qs.filter(x => isDone(x.id)).length + "/" + qs.length;
+    }
+    if (q.unit > 0) {
+      const code = q.topic.split(" ")[0];
+      const tspan = document.querySelector('[data-count="topic-' + code + '"]');
+      if (tspan) {
+        const tq = QUESTIONS.filter(x => x.topic.indexOf(code + " ") === 0);
+        tspan.textContent = tq.filter(x => isDone(x.id)).length + "/" + tq.length;
+      }
+    }
+  });
+}
+
+/* ============================== EVENTS ============================== */
+app.addEventListener("change", function (e) {
+  const t = e.target;
+  if (t && t.matches('input[type="checkbox"][data-id]')) {
+    const id = t.getAttribute("data-id");
+    if (t.checked) doneMap[id] = true; else delete doneMap[id];
+    persist(LS.done, doneMap);
+    const card = t.closest(".q");
+    if (card) {
+      card.classList.toggle("done", t.checked);
+      const meta = card.querySelector(".qmeta");
+      const existing = meta.querySelector(".donec");
+      if (t.checked && !existing) {
+        const chip = el("span", "chip donec", "✓ done");
+        meta.appendChild(chip);
+      } else if (!t.checked && existing) {
+        existing.remove();
+      }
+    }
+    updateStats();
+  }
+});
+
+document.getElementById("searchBox").addEventListener("input", function (e) {
+  filters.q = e.target.value;
+  render();
+});
+document.getElementById("unitSel").addEventListener("change", function (e) {
+  filters.unit = e.target.value;
+  render();
+});
+document.getElementById("yearSel").addEventListener("change", function (e) {
+  filters.year = e.target.value;
+  render();
+});
+document.getElementById("statusSel").addEventListener("change", function (e) {
+  filters.status = e.target.value;
+  render();
+});
+document.getElementById("repOnly").addEventListener("change", function (e) {
+  filters.repeated = e.target.checked;
+  render();
+});
+document.getElementById("ambToggle").addEventListener("change", function (e) {
+  filters.ambiguous = e.target.checked;
+  render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  if (window.confirm("Reset all checkmarks? Your progress for all 42 questions will be cleared.")) {
+    doneMap = {};
+    persist(LS.done, doneMap);
+    render();
+    updateStats();
+  }
+});
+
+/* ============================== INIT ============================== */
+render();
+updateStats();
+</script>
+</body>
+</html>

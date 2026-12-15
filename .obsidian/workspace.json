@@ -13,8 +13,8 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Sem5/software/PYQs/PYQ_Question_Bank.md",
-                "mode": "source",
+                "file": "Sem5/DSE/PYQs-main/PYQ_Question_Bank.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
@@ -80,7 +80,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 318.5692939758301,
+    "collapsed": true
   },
   "right": {
     "id": "3652f087c6afa460",
@@ -196,6 +197,8 @@
   },
   "active": "88ea5d01a14edade",
   "lastOpenFiles": [
+    "Sem5/DSE/PYQs/PYQ-Question-Bank.md",
+    "Sem5/DSE/PYQs-main/PYQ_Question_Bank.md",
     "Sem5/GE/GE_Assignment_Solution_Humanized.md",
     "Sem5/GE/GE_Assignment_Solution_Humanized.md.bak",
     "Sem5/DSE/Assignment-1_Solution.md",
